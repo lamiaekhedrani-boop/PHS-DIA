@@ -1,0 +1,22 @@
+.card {
+  inline-size: min(100%, 36rem);
+  padding: clamp(1.5rem, 6vw, 3rem);
+  border-radius: 1rem;
+  border-block-start: 0.25rem solid var(--color-violet);
+  background: var(--color-surface);
+  box-shadow: 0 12px 32px rgb(30 64 175 / 10%);
+}
+
+.card h1 {
+  margin: 0;
+  color: var(--color-royal-blue);
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1.1;
+}
+
+.status {
+  margin-block-end: 0;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 0.25rem solid var(--color-medical-teal);
+  font-weight: 600;
+}
