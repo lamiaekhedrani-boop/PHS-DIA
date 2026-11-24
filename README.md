@@ -34,3 +34,15 @@ Le SDD décrit les autres répertoires à ajouter lorsque les fonctionnalités c
 
 - [SRS v1.0](docs/specifications/SRS_PHS-DIA_v1.0.pdf)
 - [SDD v1.0](docs/specifications/SDD_PHS-DIA_v1.0.pdf)
+
+## Phase 1 — Design system Digital Health
+
+L’écran d’accueil présente la navigation responsive et des exemples interactifs de saisie et de chargement. Le sélecteur « Thème » propose les modes clair, sombre et système. Le mode système suit l’apparence du navigateur. Le choix est conservé lorsque le stockage local est disponible.
+
+Le test navigateur utilise Chrome installé localement. Depuis `frontend/`, exécuter :
+
+```sh
+PHS_DIA_CHROME=/usr/bin/google-chrome npm test
+```
+
+Le test contrôle les thèmes, le clavier, le menu mobile et l’absence de débordement horizontal à 320, 768 et 1280 px. Pour produire quatre captures (ordinateur et mobile, en modes clair et sombre), définir aussi `PHS_DIA_CAPTURE_DIR` avec le chemin d’un répertoire existant. Le test navigateur est ignoré si `PHS_DIA_CHROME` est absent.

@@ -1,0 +1,11 @@
+.state { display: flex; align-items: center; gap: var(--space-3); color: var(--muted); }
+.state span {
+  inline-size: var(--space-4);
+  block-size: var(--space-4);
+  border: 2px solid var(--control-border);
+  border-inline-end-color: var(--action);
+  border-radius: var(--radius-pill);
+  animation: spin calc(var(--motion) * 5) linear infinite;
+}
+@keyframes spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .state span { animation: none; } }
