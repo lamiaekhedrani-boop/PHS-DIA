@@ -1,0 +1,26 @@
+.navigation ul { display: grid; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+.navigation a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: var(--control-size);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color var(--motion), border-color var(--motion), color var(--motion);
+}
+.navigation a:hover, .navigation a:focus-visible { background: var(--selected); border-color: var(--border); color: var(--action); }
+.navigation a:active { background: var(--surface-subtle); }
+.navigation span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2rem;
+  block-size: 2rem;
+  border-radius: .5rem;
+  background: var(--selected);
+  color: var(--action);
+  font-size: 1.125rem;
+}

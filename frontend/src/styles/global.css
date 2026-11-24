@@ -1,19 +1,19 @@
+@import './tokens.css';
+
 :root {
-  --color-royal-blue: #1e40af;
-  --color-violet: #6d28d9;
-  --color-medical-teal: #0d9488;
-  --color-surface: #fff;
-
-  font-family: system-ui, sans-serif;
+  font-family: var(--font);
+  font-size: var(--text-base);
   line-height: 1.5;
-  color: #172554;
-  background: #f4f7ff;
+  color: var(--text);
+  background: var(--background);
 }
 
-* {
-  box-sizing: border-box;
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+button, input, select { font: inherit; }
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--space-1);
 }
-
-body {
-  margin: 0;
-}
+[tabindex="-1"]:focus { outline: var(--focus-width) solid var(--focus); }

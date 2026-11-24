@@ -1,0 +1,20 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--control-size);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 650;
+  transition: background-color var(--motion), box-shadow var(--motion), border-color var(--motion);
+}
+
+.primary { color: var(--on-action); background: var(--action); }
+.primary:hover:enabled { background: var(--action-hover); }
+.secondary { color: var(--text); background: var(--surface); border-color: var(--control-border); }
+.secondary:hover:enabled { background: var(--selected); }
+.button:disabled { opacity: .6; cursor: default; }
+
+.button:active:enabled, .button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px currentColor; }

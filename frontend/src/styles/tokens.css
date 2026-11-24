@@ -1,0 +1,62 @@
+:root {
+  --primary: #1e40af;
+  --secondary: #6d28d9;
+  --accent: #0d9488;
+  --light-background: #f8faff;
+  --dark-background: #111827;
+  --white: #fff;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-small: .875rem;
+  --text-base: 1rem;
+  --text-heading: 1.375rem;
+  --text-display: clamp(3rem, 6vw, 5.25rem);
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --radius: .625rem;
+  --radius-card: 1rem;
+  --radius-pill: 100vw;
+  --border-width: 1px;
+  --control-size: 2.75rem;
+  --sidebar-width: 16rem;
+  --content-width: 90rem;
+  --focus-width: 3px;
+  --motion: 160ms;
+}
+
+:root {
+  color-scheme: light dark;
+  --background: light-dark(var(--light-background), var(--dark-background));
+  --surface: light-dark(var(--white), #182337);
+  --surface-subtle: light-dark(#f3f7fe, #111c2f);
+  --text: light-dark(#15233a, #f1f5ff);
+  --muted: light-dark(#475569, #b9c7da);
+  --border: light-dark(#d8e1ef, #36455c);
+  --control-border: light-dark(#64748b, #8799b3);
+  --action: light-dark(var(--primary), #a9c1ff);
+  --action-hover: light-dark(#162f88, #c6d6ff);
+  --on-action: light-dark(var(--white), #101e42);
+  --focus: light-dark(var(--secondary), #d4baff);
+  --secondary-surface: light-dark(#f0e9fc, #39294e);
+  --selected: light-dark(#e8efff, #283957);
+  --success-text: light-dark(#115e59, #aaf1e3);
+  --success-surface: light-dark(#dff6f2, #16413f);
+  --hero: light-dark(#142e79, #172a60);
+  --hero-end: light-dark(#44308f, #392565);
+  --hero-text: var(--white);
+  --hero-muted: #e1ebff;
+  --overlay: rgb(10 20 40 / 66%);
+  --shadow-color: light-dark(rgb(20 42 85 / 6%), rgb(0 0 0 / 16%));
+  --shadow: 0 12px 32px var(--shadow-color);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0ms; }
+}
