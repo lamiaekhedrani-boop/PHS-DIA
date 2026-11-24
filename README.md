@@ -16,7 +16,15 @@ Le serveur de développement écoute sur `http://127.0.0.1:5173`. Aucune variabl
 
 Depuis `frontend/`, exécuter `npm run lint`, `npm run typecheck`, `npm test` et `npm run build`. Utiliser `npm run preview` pour servir le build sur `http://127.0.0.1:4173`.
 
+## Intégration continue du frontend
+
+Le workflow **CI frontend** s’exécute pour les pull requests ciblant `main` et les pushs sur `main`. Depuis `frontend/`, le runner Ubuntu 24.04 avec Node.js 24 LTS lance `npm ci`, le lint, le typage, les tests, le build et l’audit npm. Les tests utilisent le Chrome préinstallé sur le runner. Si son exécutable est introuvable, l’étape échoue. Le workflow dispose uniquement d’un accès en lecture au contenu du dépôt et ne déclenche aucun déploiement.
+
+Sur GitHub, ouvrir l’onglet **Actions**, sélectionner **CI frontend**, puis ouvrir l’exécution et l’étape à examiner pour consulter ses logs.
+
 ## Audit des dépendances du frontend
+
+La CI utilise `npm audit --audit-level=high` sur les dépendances de production et de développement. Les vulnérabilités de gravité élevée ou critique font échouer l’étape. Les niveaux inférieurs restent visibles dans le rapport.
 
 Exécuter `npm audit` depuis `frontend/`. L’override npm limite à `@typescript-eslint/typescript-estree` le remplacement de sa dépendance transitive `minimatch` 10.2.6 par la version 11.0.9, que la chaîne ESLint utilise également. L’override corrige [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), qui affecte les versions 7.0.0 à 11.0.0. Lors d’une mise à jour de TypeScript ESLint, réexaminer l’override et valider l’arbre avec `npm ls minimatch`, puis relancer le lint, le typage, les tests, le build et l’audit.
 
