@@ -1,3 +1,5 @@
+import { Button } from '../../components/ui/Button'
+import { SearchField } from '../../components/ui/SearchField'
 import { useState } from 'react'
 import type { SecurityService } from '../../api/security'
 import { Card } from '../../components/ui/Card'
@@ -15,10 +17,11 @@ export function AuditPage({ service, authentication, user }: { service: Security
     <PageTitle title={title} description="Filtrez le journal simulé par utilisateur, date ou action." />
     <Card>
       <div className={styles.filters}>
-        <Field label="Utilisateur ou cible"><input type="search" value={search} onChange={event => setSearch(event.target.value)} /></Field>
+        <SearchField label="Utilisateur ou cible" value={search} onChange={setSearch} />
         <Field label="Date (UTC)"><input type="date" value={date} onChange={event => setDate(event.target.value)} /></Field>
         <Field label="Action"><select value={action} onChange={event => setAction(event.target.value)}><option value="">Toutes</option>
           {[...new Set(events.map(item => item.action))].sort().map(value => <option key={value}>{value}</option>)}</select></Field>
+        {(search || date || action) && <Button variant="secondary" onClick={() => { setSearch(''); setDate(''); setAction('') }}>Réinitialiser</Button>}
       </div>
       <DataTable key={JSON.stringify([search, date, action])} label={title} columns={['Date', 'Utilisateur', 'Action', 'Cible']} rows={events
         .filter(item => (!action || item.action === action) && item.date.startsWith(date) && normalizeSearch(`${item.actor} ${item.target}`).includes(normalizeSearch(search)))

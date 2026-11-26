@@ -1,3 +1,5 @@
+import { RowActions } from '../../components/ui/RowActions'
+import { SearchField } from '../../components/ui/SearchField'
 import { useState } from 'react'
 import type { SecurityService } from '../../api/security'
 import { roleLabels } from '../../auth/roles'
@@ -16,18 +18,18 @@ export function UsersPage({ service, refresh }: { service: SecurityService; refr
   const [search, setSearch] = useState('')
   const { notice, pending, run } = useAction(refresh)
   return <>
-    <PageTitle title="Comptes utilisateurs" description="Gérez les profils, leurs rôles et l’état de leurs accès." />
+    <PageTitle title="Comptes utilisateurs" description="Gérez les profils, leurs rôles et l’état de leurs accès." actions={<Button onClick={() => setEditor('new')}>Créer un compte</Button>} />
     <Notice value={editor || confirm ? undefined : notice} />
     <Card>
-      <div className={styles.filters}><Field label="Rechercher un compte"><input type="search" value={search} onChange={event => setSearch(event.target.value)} /></Field>
-        <Button onClick={() => setEditor('new')}>Créer un compte</Button></div>
+      <div className={styles.filters}><SearchField label="Rechercher un compte" value={search} onChange={setSearch} />
+        {search && <Button variant="secondary" onClick={() => setSearch('')}>Réinitialiser</Button>}</div>
       <DataTable key={search} label="Comptes utilisateurs" columns={['Identifiant', 'Nom', 'Rôle', 'État', 'Actions']} rows={service.accounts()
         .filter(user => normalizeSearch(`${user.username} ${user.firstName} ${user.lastName} ${user.email}`).includes(normalizeSearch(search)))
         .map(user => ({ id: user.id, cells: [user.username, `${user.firstName} ${user.lastName}`, roleLabels[user.role],
           <Badge tone={user.status === 'Actif' ? 'success' : 'neutral'}>{user.status}</Badge>,
-          <div className={styles.actions}><Button variant="secondary" onClick={() => setEditor(user)}>Modifier</Button>
+          <RowActions label={`Actions pour ${user.username}`}><Button variant="secondary" onClick={() => setEditor(user)}>Modifier</Button>
             <Button variant="secondary" onClick={() => setConfirm(user)}>{user.status === 'Actif' ? 'Désactiver' : 'Débloquer'}</Button>
-            <a href={`#/auth?user=${encodeURIComponent(user.id)}`}>Événements</a></div>] }))} />
+            <a href={`#/auth?user=${encodeURIComponent(user.id)}`}>Événements</a></RowActions>] }))} />
     </Card>
     <Card><h2>Rôles et permissions</h2><dl>
       <dt>{roleLabels.ADMIN_SYS}</dt><dd>Comptes, sécurité, audit, alertes et modèles.</dd>

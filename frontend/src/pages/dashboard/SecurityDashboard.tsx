@@ -1,38 +1,52 @@
 import type { SecurityService } from '../../api/security'
-import { Bars } from '../../components/charts/Bars'
+import { ActivityChart, DonutChart } from '../../components/charts/ActivityCharts'
 import { Badge } from '../../components/ui/Badge'
 import { Card } from '../../components/ui/Card'
+import { SeverityBadge } from '../../components/ui/SeverityBadge'
 import { DataTable, Metrics, PageTitle } from '../../components/ui/Workspace'
-import styles from '../../components/ui/Workspace.module.css'
+import type { Alert } from '../../types/security'
+import { displayDate } from '../../utils/format'
+import { lastSevenDays } from './dashboardDates'
+import styles from './Dashboard.module.css'
+
+const severity: { label: Alert['severity']; tone: 'danger' | 'warning' | 'neutral' }[] = [
+  { label: 'Haute', tone: 'danger' }, { label: 'Moyenne', tone: 'warning' }, { label: 'Faible', tone: 'neutral' },
+]
 
 export function SecurityDashboard({ service }: { service: SecurityService }) {
   const events = service.events()
   const alerts = service.alerts()
   const success = events.filter(item => item.action === 'Connexion réussie').length
-  const days = [...new Set(events.map(item => item.date.slice(0, 10)))].reverse()
-  const formatter = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+  const days = lastSevenDays()
+  const sources = new Map(events.map(event => [event.id, event]))
+  const recent = [...alerts].sort((a, b) => (sources.get(b.eventId)?.date ?? '').localeCompare(sources.get(a.eventId)?.date ?? '')).slice(0, 5)
+
   return <>
-    <PageTitle title="Tableau de bord de sécurité" description="Suivez l’activité d’authentification et les alertes simulées." />
+    <PageTitle title="Supervision de la sécurité" description="Suivez les accès, les événements d’authentification et les alertes simulées." />
     <Metrics items={[
-      ['Comptes actifs', service.accounts().filter(item => item.status === 'Actif').length],
-      ['Connexions réussies', success], ['Échecs de connexion', events.length - success],
-      ['Alertes à traiter', alerts.filter(item => !item.handledAt).length],
+      ['Comptes actifs', service.accounts().filter(item => item.status === 'Actif').length, 'users'],
+      ['Connexions réussies', success, 'check'], ['Échecs de connexion', events.length - success, 'shield'],
+      ['Alertes à traiter', alerts.filter(item => !item.handledAt).length, 'alert'],
     ]} />
-    <div className={styles.grid}>
-      <Bars title="Connexions réussies par jour" values={days.map(day => ({
-        label: formatter.format(new Date(day)),
-        count: events.filter(item => item.date.startsWith(day) && item.action === 'Connexion réussie').length,
-      }))} />
-      <Bars title="Échecs par jour" values={days.map(day => ({
-        label: formatter.format(new Date(day)), tone: 'échecs',
-        count: events.filter(item => item.date.startsWith(day) && item.action === 'Échec de connexion').length,
-      }))} />
-      <Bars title="Alertes par sévérité" values={['Haute', 'Moyenne', 'Faible'].map(label => ({ label, count: alerts.filter(item => item.severity === label).length }))} />
+    <div className={styles.panels}>
+      <Card className={styles.panel}>
+        <div className={styles.heading}><div><h2>Activité d’authentification</h2><p>Sept derniers jours · UTC</p></div></div>
+        <ActivityChart labels={days.map(day => day.label)} series={['Connexion réussie', 'Échec de connexion'].map(label => ({
+          label, values: days.map(day => events.filter(item => item.date.startsWith(day.key) && item.action === label).length),
+        }))} />
+      </Card>
+      <Card className={styles.panel}>
+        <div className={styles.heading}><div><h2>Sévérité des alertes</h2><p>Répartition des alertes simulées</p></div></div>
+        <DonutChart items={severity.map(item => ({ ...item, count: alerts.filter(alert => alert.severity === item.label).length }))} />
+      </Card>
     </div>
-    <Card><div className={styles.row}><h2>Alertes simulées</h2><a href="#/alerts">Consulter les alertes</a></div>
-      <DataTable label="Alertes simulées" columns={['Identifiant', 'Déclencheur', 'Sévérité', 'État']} rows={alerts.map(alert => ({
-        id: alert.id, cells: [alert.id, alert.rule, alert.severity, <Badge tone={alert.handledAt ? 'success' : 'neutral'}>{alert.handledAt ? 'Traitée' : 'À traiter'}</Badge>],
-      }))} />
+    <Card><div className={styles.heading}><h2>Alertes récentes</h2><a href="#/alerts">Toutes les alertes</a></div>
+      <DataTable label="Alertes récentes" columns={['Alerte', 'Sévérité', 'Date de l’événement', 'État', 'Détail']} rows={recent.map(alert => {
+        const source = sources.get(alert.eventId)
+        return { id: alert.id, cells: [alert.rule, <SeverityBadge severity={alert.severity} />, source ? displayDate(source.date) : 'Indisponible',
+          <Badge tone={alert.handledAt ? 'success' : 'neutral'}>{alert.handledAt ? 'Traitée' : 'À traiter'}</Badge>,
+          <a href={`#/alerts?alert=${encodeURIComponent(alert.id)}`} aria-label={`Voir l’alerte ${alert.id}`}>Consulter</a>] }
+      })} />
     </Card>
   </>
 }

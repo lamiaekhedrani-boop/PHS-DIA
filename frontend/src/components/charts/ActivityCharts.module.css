@@ -1,0 +1,26 @@
+.chart { min-width: 0; }
+.plot { display: block; width: 100%; min-height: 7rem; }
+.plot line, .track { stroke: var(--border); }
+.plot text, .axis { fill: var(--muted); color: var(--muted); font-size: .72rem; }
+.axis, .legend { display: flex; justify-content: space-between; gap: .4rem; }
+.axis { padding-left: 4%; }
+.legend, .donutLegend { list-style: none; padding: 0; }
+.legend { justify-content: flex-start; flex-wrap: wrap; margin-bottom: .5rem; }
+.legend li, .donutLegend li { display: flex; align-items: center; gap: .45rem; font-size: .85rem; }
+.legend span, .donutLegend span { display: inline-block; width: .68rem; height: .68rem; flex: none; border-radius: 50%; background: currentColor; }
+.primary { color: var(--action); }
+.secondary, .warning { color: light-dark(#b45309, #fbbf24); }
+.danger { color: light-dark(#be123c, #fb7185); }
+.neutral { color: var(--muted); }
+.donut { display: grid; grid-template-columns: minmax(5rem, 9rem) minmax(5.5rem, 1fr); gap: .9rem; align-items: center; }
+.donut svg { display: block; width: 100%; }
+.total { fill: var(--text); font-weight: 800; font-size: 1.5rem; }
+.donutLegend { display: grid; gap: .65rem; }
+.donutLegend strong { margin-inline-start: auto; }
+.values { color: var(--muted); font-size: .82rem; }
+.values summary { cursor: pointer; }
+.values table { width: 100%; text-align: start; margin-top: .5rem; }
+.values th { text-align: start; }
+@media (max-width: 30rem) {
+  .axis span:nth-child(even) { visibility: hidden; }
+}

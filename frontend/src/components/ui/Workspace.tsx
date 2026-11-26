@@ -1,15 +1,17 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Button } from './Button'
+import { Icon } from './Icon'
+import type { IconName } from './Icon'
 import { Card } from './Card'
 import styles from './Workspace.module.css'
 
-export function PageTitle({ title, description }: { title: string; description: string }) {
-  return <header className={styles.hero}><h1>{title}</h1><p>{description}</p></header>
+export function PageTitle({ title, description, actions }: { title: string; description: string; actions?: ReactNode }) {
+  return <header className={styles.hero}><div><h1>{title}</h1><p>{description}</p></div>{actions && <div className={styles.titleActions}>{actions}</div>}</header>
 }
 
-export function Metrics({ items }: { items: readonly (readonly [string, number])[] }) {
-  return <div className={styles.grid}>{items.map(([label, value]) => <Card key={label} className={styles.metric}><span>{label}</span><strong>{value}</strong></Card>)}</div>
+export function Metrics({ items }: { items: readonly (readonly [string, number, IconName?])[] }) {
+  return <div className={styles.grid}>{items.map(([label, value, icon]) => <Card key={label} className={styles.metric}><div><span>{label}</span><strong>{value}</strong></div>{icon && <span className={styles.metricIcon}><Icon name={icon} /></span>}</Card>)}</div>
 }
 
 export function Field({ label, children }: { label: string; children: ReactNode }) {
@@ -21,7 +23,7 @@ export function DataTable({ label, columns, rows }: { label: string; columns: st
   const length = 8
   const last = Math.max(0, Math.ceil(rows.length / length) - 1)
   const current = Math.min(page, last)
-  if (!rows.length) return <p>Aucun résultat.</p>
+  if (!rows.length) return <p className={styles.empty}><Icon name="file" size={17} />Aucun résultat.</p>
   return <>
     <div className={styles.scroll} tabIndex={0} role="region" aria-label={label}>
       <table aria-label={label}><thead><tr>{columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
@@ -43,11 +45,15 @@ export function Modal({ title, close, children }: { title: string; close: () => 
   const titleId = useId()
   useEffect(() => {
     const panel = ref.current
+    const opener = document.activeElement
     panel?.showModal()
-    return () => panel?.close()
+    return () => {
+      panel?.close()
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true })
+    }
   }, [])
   return <dialog ref={ref} className={styles.dialog} aria-labelledby={titleId} onCancel={event => { event.preventDefault(); close() }}>
-    <div className={styles.stack}><h2 id={titleId}>{title}</h2>{children}<Button variant="secondary" onClick={close}>Fermer</Button></div>
+    <div className={styles.stack}><h2 id={titleId}>{title}</h2>{children}<Button className={styles.dialogClose} variant="secondary" onClick={close}>Fermer</Button></div>
   </dialog>
 }
 

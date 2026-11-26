@@ -14,7 +14,9 @@ npm run dev
 
 Le serveur de développement écoute sur `http://127.0.0.1:5173`. Aucune variable d’environnement n’est requise. Le fichier `frontend/.env.example` documente la configuration publique. Toute variable préfixée par `VITE_` est accessible dans le navigateur. Les fichiers `.env` locaux sont ignorés par Git.
 
-Ouvrir `http://127.0.0.1:5173/#/dashboard`, ou suivre « Ouvrir la démonstration métier » depuis l’accueil. Le sélecteur « Rôle de démo » permet de parcourir les quatre espaces. Utiliser exclusivement des données fictives. Les changements restent en mémoire pendant la session et sont réinitialisés au rechargement.
+Ouvrir `http://127.0.0.1:5173/` pour afficher directement le tableau de bord métier de démonstration. Le bouton de menu ou le logo ouvre la navigation. Dans le menu du profil, **Paramètres** permet de choisir le thème et le rôle de démonstration. Le rôle sélectionné est conservé au rechargement dans le même onglet. Utiliser exclusivement des données fictives. Les modifications métier restent en mémoire pendant la session et sont réinitialisées au rechargement.
+
+La galerie de composants est accessible en développement sur `/#/composants`.
 
 | Rôle | Parcours disponible |
 | --- | --- |
@@ -86,4 +88,4 @@ Le test navigateur utilise Chrome installé localement. Depuis `frontend/`, exé
 PHS_DIA_CHROME=/usr/bin/google-chrome npm test
 ```
 
-Le test contrôle les thèmes, le clavier, le menu mobile, les parcours des quatre rôles, le responsive et l’exclusion des mocks du build. Définir aussi `PHS_DIA_CAPTURE_DIR` avec le chemin d’un répertoire existant pour enregistrer les captures du design system et des quatre tableaux de bord. Le test navigateur est ignoré si `PHS_DIA_CHROME` est absent.
+Le test contrôle les thèmes, le clavier, le menu mobile, les parcours des quatre rôles, le responsive (320, 768, 1280 et 1920 px dans les deux thèmes) et l’exclusion des mocks du build. Définir aussi `PHS_DIA_CAPTURE_DIR` avec le chemin d’un répertoire existant pour enregistrer les captures du design system et des quatre tableaux de bord. Le test navigateur est ignoré si `PHS_DIA_CHROME` est absent.

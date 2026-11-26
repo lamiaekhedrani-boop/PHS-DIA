@@ -16,6 +16,12 @@ export function createRecordStore(patientStore: ReturnType<typeof createPatientS
     const access = patientStore.clinicalAccess(actor)
     return {
       patients: access.list,
+      authoredActivity() {
+        return access.list().flatMap(patient => (records.get(patient.id) ?? [])
+          .filter(item => item.authorId === actor.id)
+          .map(({ id, kind, createdAt }) => ({ id, kind, createdAt, patientId: patient.id })))
+          .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      },
       async read(id) {
         const { patient, assignments } = access.require(id)
         const entries = (records.get(id) ?? []).map(item => ({ ...item }))

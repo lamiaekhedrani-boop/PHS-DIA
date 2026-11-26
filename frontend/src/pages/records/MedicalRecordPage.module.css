@@ -1,0 +1,12 @@
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { border-inline-start: 3px solid var(--border); padding: .8rem 0 .8rem .9rem; overflow-wrap: anywhere; scroll-margin-top: 5rem; }
+.timeline li + li { margin-top: .55rem; }
+.timeline li[data-kind="Diagnostic"] { border-color: var(--action); }
+.timeline li[data-kind="Prescription"] { border-color: var(--accent); }
+.timeline li[data-kind="Observation"] { border-color: var(--focus); }
+.timeline li[data-selected="true"] { background: var(--selected); border-radius: .3rem; }
+.timeline header { display: flex; align-items: center; gap: .4rem .65rem; flex-wrap: wrap; }
+.timeline time, .timeline small { color: var(--muted); }
+.timeline p { margin: .5rem 0; white-space: pre-wrap; }
+.care h2 { font-size: 1.05rem; margin: 0 0 .45rem; }
+.care ul { padding-inline-start: 1.25rem; margin-bottom: 0; }

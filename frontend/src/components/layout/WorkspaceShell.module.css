@@ -1,0 +1,39 @@
+.shell { min-height: 100vh; }
+.skip { position: fixed; z-index: 4; inset: .5rem auto auto .5rem; padding: .75rem; background: var(--surface); translate: 0 -150%; }
+.skip:focus { translate: 0; }
+.topbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 4rem; padding: .45rem clamp(.65rem, 3vw, 2.5rem); background: var(--surface); border-bottom: 1px solid var(--border); }
+.identity, .brand, .profile summary { display: flex; align-items: center; gap: .55rem; }
+.brand, .iconButton { background: transparent; color: var(--text); border: 0; border-radius: .55rem; min-height: 2.65rem; font: inherit; }
+.brand { font-weight: 820; white-space: nowrap; padding: .15rem .3rem; }
+button.brand, .iconButton, .profile summary { cursor: pointer; }
+.iconButton { min-width: 2.65rem; display: inline-grid; place-items: center; }
+.iconButton:hover, button.brand:hover, .profile summary:hover { background: var(--surface-subtle); }
+.mark, .avatar { display: inline-grid; place-items: center; flex: none; width: 2.125rem; height: 2.125rem; font-weight: 800; border-radius: .65rem; }
+.mark { background: var(--primary); color: white; font-size: 1.4rem; }
+.avatar { background: var(--selected); color: var(--action); font-size: .8rem; border-radius: 50%; }
+.demo { color: var(--success-text); background: var(--success-surface); border-radius: 2rem; padding: .22rem .54rem; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.profile { position: relative; }
+.profile summary { list-style: none; border-radius: .65rem; padding: .28rem; }
+.profile summary::-webkit-details-marker { display: none; }
+.profileName { display: grid; line-height: 1.3; font-size: .83rem; }
+.profileName small, .drawerRole { color: var(--muted); }
+.profileLinks { position: absolute; right: 0; top: calc(100% + .4rem); width: 12rem; padding: .35rem; background: var(--surface); border: 1px solid var(--border); border-radius: .7rem; box-shadow: var(--shadow); }
+.profileLinks a, .drawer nav a { display: flex; align-items: center; gap: .65rem; padding: .65rem .75rem; border-radius: .5rem; text-decoration: none; color: var(--text); }
+.profileLinks a:hover, .drawer nav a:hover { background: var(--surface-subtle); }
+.main { max-width: 94rem; margin-inline: auto; padding: clamp(1rem, 3vw, 2.5rem); scroll-margin-top: 4rem; }
+.drawer { position: fixed; inset: 0 auto 0 0; margin: 0; width: min(19rem, calc(100vw - 2rem)); max-width: none; height: 100dvh; max-height: none; padding: 1rem; border: 0; border-inline-end: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.drawer[open] { animation: slide var(--motion) ease-out; }
+.drawer::backdrop { background: var(--overlay); }
+.drawerHeading { display: flex; justify-content: space-between; align-items: center; }
+.drawerRole { padding: .5rem .75rem; font-size: .85rem; }
+.drawer nav { display: grid; gap: .25rem; }
+.drawer nav a[aria-current="page"] { color: var(--action); background: var(--selected); font-weight: 700; }
+@keyframes slide { from { translate: -100% 0; } }
+@media (max-width: 39rem) { .profileName, .demo span { display: none; } }
+
+.main:focus { outline: none; }
+.profileAccount { display: none; }
+@media (max-width: 39rem) {
+  .profileAccount { display: grid; gap: .12rem; padding: .55rem .75rem; border-bottom: 1px solid var(--border); font-size: .85rem; }
+  .profileAccount small { color: var(--muted); }
+}

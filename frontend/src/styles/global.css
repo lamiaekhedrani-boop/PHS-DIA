@@ -17,3 +17,5 @@ button, input, select { font: inherit; }
   outline-offset: var(--space-1);
 }
 [tabindex="-1"]:focus { outline: var(--focus-width) solid var(--focus); }
+
+a { color: var(--action); }

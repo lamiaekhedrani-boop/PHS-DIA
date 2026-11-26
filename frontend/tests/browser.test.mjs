@@ -80,7 +80,7 @@ function luminance(color) {
   return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722
 }
 
-test('Chrome vérifie les thèmes, le focus et les trois largeurs de référence', {
+test('Chrome vérifie les thèmes, le focus et les parcours métier', {
   skip: !process.env.PHS_DIA_CHROME,
   timeout: 60000,
 }, async (context) => {
@@ -158,8 +158,13 @@ test('Chrome vérifie les thèmes, le focus et les trois largeurs de référence
     selector.dispatchEvent(new Event('change', { bubbles: true }))
   })()`)
 
+  if (originalNodeEnv === undefined) delete process.env.NODE_ENV
+  else process.env.NODE_ENV = originalNodeEnv
+  dev = await createServer({ logLevel: 'error', server: { host: '127.0.0.1', port: 0 } })
+  await dev.listen()
+  const devUrl = dev.resolvedUrls.local[0]
   await media('light')
-  await send('Page.navigate', { url })
+  await send('Page.navigate', { url: `${devUrl}#/composants` })
   await waitFor(() => evaluate('Boolean(document.querySelector("h1"))'), 'le titre principal après la navigation')
   assert.equal(await background(), 'rgb(248, 250, 255)')
   await media('dark')
@@ -248,21 +253,18 @@ test('Chrome vérifie les thèmes, le focus et les trois largeurs de référence
   await waitFor(() => evaluate('Boolean(document.querySelector("[role=status]"))'), 'le statut de chargement annoncé')
   assert.equal(await evaluate('getComputedStyle(document.querySelector("[role=status] span")).animationName'), 'none')
   await context.test('Le build de production bloque les routes métier et exclut la démonstration', async () => {
-    await evaluate(`location.hash = '/records?patient=PAT-2'`)
+    await send('Page.navigate', { url })
+    await waitFor(() => evaluate("document.querySelector('h1')?.textContent === 'Accès protégé'"), 'le refus à la racine')
+    await send('Page.navigate', { url: `${url}#/records?patient=PAT-2` })
     await waitFor(() => evaluate("document.querySelector('h1')?.textContent === 'Accès protégé'"), 'la page protégée')
-    assert.equal(await evaluate('document.querySelectorAll("select").length'), 1)
+    assert.equal(await evaluate('document.querySelectorAll("select").length'), 0)
     const assetsPath = join(output.outDir, 'assets')
     const assets = await readdir(assetsPath)
     const scripts = await Promise.all(assets.filter(name => name.endsWith('.js')).map(name => readFile(join(assetsPath, name), 'utf8')))
-    assert.doesNotMatch(scripts.join(' '), /Rôle de démo|Synthétique 01|Tableau de bord médical|demo-4-1/)
+    assert.doesNotMatch(scripts.join(' '), /Rôle de démo|Synthétique 01|Tableau de bord médical|demo-4-1|Interface initialisée|Rôle de démo/)
   })
 
   await context.test('Chrome parcourt les quatre espaces métier et vérifie leurs restrictions', async () => {
-    if (originalNodeEnv === undefined) delete process.env.NODE_ENV
-    else process.env.NODE_ENV = originalNodeEnv
-    dev = await createServer({ logLevel: 'error', server: { host: '127.0.0.1', port: 0 } })
-    await dev.listen()
-    const devUrl = dev.resolvedUrls.local[0]
     const navigate = hash => evaluate(`location.hash = ${JSON.stringify(hash)}`)
     const title = text => waitFor(() => evaluate(`document.querySelector('h1')?.textContent === ${JSON.stringify(text)}`), text)
     const click = (text, scope = 'main') => evaluate(`(() => {
@@ -277,17 +279,59 @@ test('Chrome vérifie les thèmes, le focus et les trois largeurs de référence
       Object.getOwnPropertyDescriptor(Object.getPrototypeOf(field), 'value').set.call(field, ${JSON.stringify(value)})
       field.dispatchEvent(new Event(field.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }))
     })()`)
-    const role = value => fill('header label:last-child select', value)
+    const link = href => evaluate(`document.querySelector(${JSON.stringify('a[href="' + href + '"]')}).click()`)
+    const role = async value => {
+      await navigate('/settings')
+      await title('Paramètres')
+      await fill('main select[name=demo-role]', value)
+    }
+    const captureDashboard = async name => {
+      for (const scheme of ['light', 'dark']) {
+        await media(scheme)
+        await screenshot(`refonte-${name}-${scheme}.png`)
+      }
+      await media('light')
+    }
 
     await media('light')
     await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1024, deviceScaleFactor: 1, mobile: false })
-    await send('Page.navigate', { url: `${devUrl}#/dashboard` })
-    await title('Tableau de bord de sécurité').catch(async error => {
+    await send('Page.navigate', { url: devUrl })
+    await title('Supervision de la sécurité').catch(async error => {
       assert.fail(`${error.message} ${await evaluate('location.href + " " + document.body.innerText')}`)
     })
-    await screenshot('dashboard-admin-system.png')
-    await navigate('/users')
+    await captureDashboard('admin-system')
+    await evaluate('window.scrollTo(0, document.body.scrollHeight)')
+    assert.equal(await evaluate('Math.round(document.querySelector("#root > div > header").getBoundingClientRect().top)'), 0)
+    assert.equal(await evaluate('document.querySelector("dialog").open'), false)
+    assert.equal(await evaluate('document.querySelector("header select")'), null)
+    await evaluate('document.querySelector("[aria-haspopup=dialog]").focus()')
+    await key('Enter')
+    await waitFor(() => evaluate('document.querySelector("dialog").open'), 'tiroir ouvert')
+    await key('Escape')
+    await waitFor(() => evaluate('!document.querySelector("dialog").open'), 'tiroir fermé par Échap')
+    assert.equal(await activeLabel(), 'Ouvrir la navigation')
+    await evaluate('document.querySelector("header button:nth-child(2)").click()')
+    await waitFor(() => evaluate('document.querySelector("dialog").open'), 'tiroir ouvert par le logo')
+    for (const type of ['mousePressed', 'mouseReleased']) {
+      await send('Input.dispatchMouseEvent', { type, x: 600, y: 200, button: 'left', clickCount: 1 })
+    }
+    await waitFor(() => evaluate('!document.querySelector("dialog").open'), 'tiroir fermé par le fond')
+    await evaluate('document.querySelector("header details summary").click()')
+    await link('#/profile')
+    await title('Mon profil')
+    await expectText('demo-1-1@example.invalid')
+    await evaluate('document.querySelector("header details summary").click()')
+    await link('#/settings')
+    await title('Paramètres')
+    await fill('main label select', 'dark')
+    assert.equal(await background(), 'rgb(17, 24, 39)')
+    await fill('main label select', 'system')
+    await evaluate('document.querySelector("[aria-haspopup=dialog]").click()')
+    await link('#/users')
     await title('Comptes utilisateurs')
+    assert.equal(await evaluate('document.querySelector("dialog").open'), false)
+    assert.equal(await evaluate('document.activeElement.id'), 'contenu')
+    assert.equal(await evaluate('window.scrollY'), 0)
     await click('Créer un compte')
     for (const [name, value] of Object.entries({ username: 'profil-test', email: 'profil-test@example.invalid', firstName: 'Profil', lastName: 'Test' })) {
       await fill(`dialog input[name=${name}]`, value)
@@ -297,22 +341,50 @@ test('Chrome vérifie les thèmes, le focus et les trois largeurs de référence
     await fill('input[type=search]', 'profil-test')
     await expectText('profil-test')
     assert.equal(await evaluate('document.querySelectorAll("tbody tr").length'), 1)
-    await navigate('/alerts')
+    await click('Réinitialiser')
+    await navigate('/auth')
+    await title('Événements Keycloak')
+    await navigate('/audit')
+    await title('Traçabilité métier')
+    await navigate('/models')
+    await title('Modèles de détection')
+    await evaluate(`(() => {
+      const transfer = new DataTransfer()
+      transfer.items.add(new File(['connexions,is_anomaly\\n1,0\\n40,1'], 'demo.csv'))
+      const input = document.querySelector('input[type=file]')
+      input.files = transfer.files
+      input.dispatchEvent(new Event('change', { bubbles: true }))
+    })()`)
+    await click('Importer')
+    await expectText('Dataset synthétique importé.')
+    await click('Réentraîner')
+    await expectText('Réentraînement simulé terminé.')
+    await click('Valider')
+    await click('Confirmer la décision', 'dialog[open]')
+    await expectText('Décision enregistrée.')
+    await navigate('/dashboard')
+    await title('Supervision de la sécurité')
+    await link('#/alerts?alert=ALT-1')
     await title('Alertes de sécurité')
-    await click('Consulter')
+    await waitFor(() => evaluate('Boolean(document.querySelector("dialog[open]"))'), 'détail de l’alerte ouvert')
     await click('Acquitter l’alerte', 'dialog[open]')
     await expectText('Alerte acquittée.')
 
     await role('ADMIN_HOSP')
     await title('Tableau de bord hospitalier')
-    await screenshot('dashboard-admin-hospital.png')
+    await captureDashboard('admin-hospital')
+    assert.equal(await evaluate('document.querySelectorAll("table").length'), 0)
+    await navigate('/patients')
+    await title('Dossiers administratifs')
     await click('Suivant')
     await expectText('Page 2 sur 3')
     await navigate('/records?patient=PAT-2')
     await title('Page indisponible pour ce rôle')
     await navigate('/dashboard')
     await title('Tableau de bord hospitalier')
-    await click('Créer un dossier')
+    await link('#/patients?create=1')
+    await title('Dossiers administratifs')
+    await waitFor(() => evaluate('Boolean(document.querySelector("dialog[open]"))'), 'création depuis le dashboard')
     await fill('dialog input[name=firstName]', 'Patient')
     await fill('dialog input[name=lastName]', 'Intégration')
     await fill('dialog input[name=birthDate]', '1990-01-01')
@@ -330,7 +402,7 @@ test('Chrome vérifie les thèmes, le focus et les trois largeurs de référence
 
     await role('ASSISTANT')
     await title('Mon tableau de bord administratif')
-    await screenshot('dashboard-assistant.png')
+    await captureDashboard('assistant')
     assert.equal(await bodyHas('Patient Intégration'), false)
     await navigate('/assignments?patient=PAT-20')
     await expectText('Dossier indisponible pour ce rôle.')
@@ -339,12 +411,15 @@ test('Chrome vérifie les thèmes, le focus et les trois largeurs de référence
 
     await role('MEDECIN')
     await title('Tableau de bord médical')
-    await screenshot('dashboard-doctor.png')
+    await captureDashboard('doctor')
     assert.equal(await bodyHas('Créer un dossier'), false)
+    assert.equal(await evaluate(`document.querySelectorAll('main table[aria-label="Patients affectés"]').length`), 0)
+    await navigate('/clinical-patients')
+    await title('Mes patients affectés')
     assert.equal(await evaluate('document.querySelector("tbody tr td")?.textContent'), 'PAT-20')
     await navigate('/records?patient=PAT-2')
     await title('Dossier médical · PAT-2')
-    assert.equal(await evaluate('[...document.querySelectorAll("tbody button")].length'), 1)
+    assert.equal(await evaluate('[...document.querySelectorAll("ol[aria-label] button")].length'), 1)
     await click('Ajouter une entrée')
     await fill('dialog select[name=kind]', 'Prescription')
     await fill('dialog textarea', 'Prescription fictive pour le test Chrome.')
@@ -355,19 +430,35 @@ test('Chrome vérifie les thèmes, le focus et les trois largeurs de référence
     await navigate('/dashboard')
     await title('Tableau de bord médical')
 
-    for (const width of [320, 768, 1440]) {
+    await send('Page.reload')
+    await title('Tableau de bord médical')
+
+    for (const width of [320, 768, 1280, 1920]) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false })
       for (const scheme of ['light', 'dark']) {
         await media(scheme)
         for (const [value, heading] of [
-          ['ADMIN_SYS', 'Tableau de bord de sécurité'],
+          ['ADMIN_SYS', 'Supervision de la sécurité'],
           ['ADMIN_HOSP', 'Tableau de bord hospitalier'],
           ['ASSISTANT', 'Mon tableau de bord administratif'],
           ['MEDECIN', 'Tableau de bord médical'],
         ]) {
           await role(value)
           await title(heading)
+          assert.equal(await evaluate('document.querySelector("dialog").open'), false)
           assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `${value} / ${width}px / ${scheme}`)
+          const pages = {
+            ADMIN_SYS: [['users', 'Comptes utilisateurs'], ['auth', 'Événements Keycloak'], ['audit', 'Traçabilité métier'], ['alerts', 'Alertes de sécurité'], ['models', 'Modèles de détection']],
+            ADMIN_HOSP: [['patients', 'Dossiers administratifs'], ['assignments', 'Affectations']],
+            ASSISTANT: [['patients', 'Mes dossiers administratifs'], ['assignments', 'Affectations']],
+            MEDECIN: [['clinical-patients', 'Mes patients affectés'], ['records?patient=PAT-2', 'Dossier médical · PAT-2']],
+          }
+          for (const [path, pageTitle] of pages[value]) {
+            await navigate('/' + path)
+            await title(pageTitle)
+            assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `${path} / ${width}px / ${scheme}`)
+            if (width === 1280) await screenshot(`verification-${value.toLowerCase()}-${path.split('?')[0]}-${scheme}.png`)
+          }
         }
       }
     }

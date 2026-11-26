@@ -4,7 +4,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 
-test('L’interface initiale affiche le titre et le statut en français', async (context) => {
+test('Le rendu sans la démonstration affiche l’accès protégé en français', async (context) => {
   const vite = await createServer({ server: { middlewareMode: true, ws: false } })
   context.after(() => vite.close())
 
@@ -12,17 +12,21 @@ test('L’interface initiale affiche le titre et le statut en français', async 
   const html = renderToStaticMarkup(createElement(App))
 
   assert.match(html, /<main\b/)
-  assert.match(html, /<h1 id="bootstrap-title">PHS-DIA<\/h1>/)
-  assert.match(html, /Interface initialisée/)
+  assert.match(html, /<h1>Accès protégé<\/h1>/)
+  assert.doesNotMatch(html, /Rôle de démo|Interface initialisée/)
 })
 
 test('Les composants essentiels exposent leurs éléments natifs et leurs libellés', async (context) => {
   const vite = await createServer({ server: { middlewareMode: true, ws: false } })
   context.after(() => vite.close())
 
-  const { App } = await vite.ssrLoadModule('/src/app/App.tsx')
+  const { AppShell } = await vite.ssrLoadModule('/src/components/layout/AppShell.tsx')
+  const { ThemeSelector } = await vite.ssrLoadModule('/src/components/ui/ThemeSelector.tsx')
+  const { BootstrapPage } = await vite.ssrLoadModule('/src/pages/bootstrap/BootstrapPage.tsx')
   const { LoadingState } = await vite.ssrLoadModule('/src/components/ui/LoadingState.tsx')
-  const html = renderToStaticMarkup(createElement(App))
+  const html = renderToStaticMarkup(createElement(AppShell,
+    { navigation: [], actions: createElement(ThemeSelector, { value: 'system', onChange() {} }) },
+    createElement(BootstrapPage)))
 
   assert.match(html, /href="#contenu"[^>]*>Aller au contenu principal/)
   assert.match(html, /<main id="contenu" tabindex="-1"/)

@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import type { SecurityService } from '../../api/security'
+import { Icon } from '../../components/ui/Icon'
+import importStyles from './ModelsPage.module.css'
 import { Badge } from '../../components/ui/Badge'
 import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
@@ -12,6 +14,8 @@ const percent = new Intl.NumberFormat('fr-FR', { style: 'percent' })
 
 export function ModelsPage({ service, refresh }: { service: SecurityService; refresh: () => void }) {
   const [decision, setDecision] = useState<{ version: number; approve: boolean }>()
+  const [file, setFile] = useState<File>()
+  const [dragging, setDragging] = useState(false)
   const { notice, pending, run } = useAction(refresh)
   const datasets = service.datasets()
   return <>
@@ -19,21 +23,35 @@ export function ModelsPage({ service, refresh }: { service: SecurityService; ref
     <Notice value={decision ? undefined : notice} />
     <Card><h2>Importer un dataset</h2>
       <p>CSV numérique séparé par des virgules, avec une colonne is_anomaly (0 ou 1). Limite de 2 Mo.</p>
-      <form className={styles.row} onSubmit={event => {
+      <form className={styles.stack} onSubmit={event => {
         event.preventDefault()
         const form = event.currentTarget
-        const file = new FormData(form).get('dataset')
-        if (file instanceof File) void run(() => service.importDataset(file), 'Dataset synthétique importé.', () => form.reset())
+        if (file) void run(() => service.importDataset(file), 'Dataset synthétique importé.', () => {
+          form.reset()
+          setFile(undefined)
+        })
       }}>
-        <Field label="Fichier CSV synthétique"><input type="file" name="dataset" accept=".csv,text/csv" required /></Field>
-        <Button type="submit" disabled={pending}>{pending ? 'Traitement…' : 'Importer'}</Button>
+        <div className={importStyles.drop} data-active={dragging} onDragOver={event => {
+          event.preventDefault()
+          if (!pending) setDragging(true)
+        }} onDragLeave={() => setDragging(false)} onDrop={event => {
+          event.preventDefault()
+          setDragging(false)
+          if (!pending) setFile(event.dataTransfer.files[0])
+        }}>
+          <strong><Icon name="upload" /> Déposer un fichier CSV</strong>
+          <Field label="Ou sélectionner un fichier CSV"><input type="file" name="dataset" accept=".csv,text/csv" disabled={pending}
+            onChange={event => setFile(event.currentTarget.files?.[0])} /></Field>
+          <p aria-live="polite">{file ? `Fichier sélectionné · ${file.name} · ${file.size} octets` : 'Aucun fichier sélectionné.'}</p>
+        </div>
+        <div><Button type="submit" disabled={pending || !file}>{pending ? 'Traitement…' : 'Importer'}</Button></div>
       </form>
     </Card>
     <Card><h2>Datasets importés</h2><DataTable label="Datasets importés" columns={['Fichier', 'Taille', 'Lignes', 'Importé le', 'Importateur', 'Action']} rows={datasets.map(item => ({
       id: item.id, cells: [item.name, `${item.size} octets`, item.rows, displayDate(item.date), item.actor,
         <Button variant="secondary" disabled={pending} onClick={() => void run(() => service.train(item.id), 'Réentraînement simulé terminé.')}>Réentraîner</Button>],
     }))} /></Card>
-    <Card><h2>Historique des versions simulées</h2><DataTable label="Versions" columns={['Version', 'Dataset', 'Date', 'Accuracy entraînement', 'Accuracy test', 'État', 'Décision']} rows={service.models().map(model => ({
+    <Card><h2>Historique des versions simulées</h2><DataTable label="Versions" columns={['Version', 'Dataset', 'Date', 'Exactitude (entraînement)', 'Exactitude (test)', 'État', 'Décision']} rows={service.models().map(model => ({
       id: String(model.version), cells: [`v${model.version}`, datasets.find(item => item.id === model.datasetId)?.name, displayDate(model.date),
         percent.format(model.train), percent.format(model.test), <Badge tone={model.status === 'Actif' ? 'success' : 'neutral'}>{model.status}</Badge>,
         model.status === 'Entraîné' && <div className={styles.actions}>
