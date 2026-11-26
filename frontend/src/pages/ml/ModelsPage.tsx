@@ -1,0 +1,51 @@
+import { useState } from 'react'
+import type { SecurityService } from '../../api/security'
+import { Badge } from '../../components/ui/Badge'
+import { Button } from '../../components/ui/Button'
+import { Card } from '../../components/ui/Card'
+import { DataTable, Field, Modal, Notice, PageTitle } from '../../components/ui/Workspace'
+import styles from '../../components/ui/Workspace.module.css'
+import { useAction } from '../../hooks/useAction'
+import { displayDate } from '../../utils/format'
+
+const percent = new Intl.NumberFormat('fr-FR', { style: 'percent' })
+
+export function ModelsPage({ service, refresh }: { service: SecurityService; refresh: () => void }) {
+  const [decision, setDecision] = useState<{ version: number; approve: boolean }>()
+  const { notice, pending, run } = useAction(refresh)
+  const datasets = service.datasets()
+  return <>
+    <PageTitle title="Modèles de détection" description="Importez un CSV synthétique et examinez les métriques simulées avant de décider de son activation." />
+    <Notice value={decision ? undefined : notice} />
+    <Card><h2>Importer un dataset</h2>
+      <p>CSV numérique séparé par des virgules, avec une colonne is_anomaly (0 ou 1). Limite de 2 Mo.</p>
+      <form className={styles.row} onSubmit={event => {
+        event.preventDefault()
+        const form = event.currentTarget
+        const file = new FormData(form).get('dataset')
+        if (file instanceof File) void run(() => service.importDataset(file), 'Dataset synthétique importé.', () => form.reset())
+      }}>
+        <Field label="Fichier CSV synthétique"><input type="file" name="dataset" accept=".csv,text/csv" required /></Field>
+        <Button type="submit" disabled={pending}>{pending ? 'Traitement…' : 'Importer'}</Button>
+      </form>
+    </Card>
+    <Card><h2>Datasets importés</h2><DataTable label="Datasets importés" columns={['Fichier', 'Taille', 'Lignes', 'Importé le', 'Importateur', 'Action']} rows={datasets.map(item => ({
+      id: item.id, cells: [item.name, `${item.size} octets`, item.rows, displayDate(item.date), item.actor,
+        <Button variant="secondary" disabled={pending} onClick={() => void run(() => service.train(item.id), 'Réentraînement simulé terminé.')}>Réentraîner</Button>],
+    }))} /></Card>
+    <Card><h2>Historique des versions simulées</h2><DataTable label="Versions" columns={['Version', 'Dataset', 'Date', 'Accuracy entraînement', 'Accuracy test', 'État', 'Décision']} rows={service.models().map(model => ({
+      id: String(model.version), cells: [`v${model.version}`, datasets.find(item => item.id === model.datasetId)?.name, displayDate(model.date),
+        percent.format(model.train), percent.format(model.test), <Badge tone={model.status === 'Actif' ? 'success' : 'neutral'}>{model.status}</Badge>,
+        model.status === 'Entraîné' && <div className={styles.actions}>
+          <Button onClick={() => setDecision({ version: model.version, approve: true })}>Valider</Button>
+          <Button variant="secondary" onClick={() => setDecision({ version: model.version, approve: false })}>Rejeter</Button>
+        </div>],
+    }))} /></Card>
+    {decision && <Modal title={`${decision.approve ? 'Valider' : 'Rejeter'} la version v${decision.version}`} close={() => setDecision(undefined)}>
+      <p>{decision.approve ? 'Cette version remplacera le modèle actif dans la simulation.' : 'Cette version sera conservée dans l’historique avec le statut Rejeté.'}</p>
+      <Notice value={notice?.error ? notice : undefined} /><Button disabled={pending} onClick={() => void run(
+        () => service.decide(decision.version, decision.approve), 'Décision enregistrée.', () => setDecision(undefined),
+      )}>Confirmer la décision</Button>
+    </Modal>}
+  </>
+}
