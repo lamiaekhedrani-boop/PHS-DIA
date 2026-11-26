@@ -1,6 +1,8 @@
 import type { SecurityService } from '../../api/security'
 import { Bars } from '../../components/charts/Bars'
-import { Metrics, PageTitle } from '../../components/ui/Workspace'
+import { Badge } from '../../components/ui/Badge'
+import { Card } from '../../components/ui/Card'
+import { DataTable, Metrics, PageTitle } from '../../components/ui/Workspace'
 import styles from '../../components/ui/Workspace.module.css'
 
 export function SecurityDashboard({ service }: { service: SecurityService }) {
@@ -27,5 +29,10 @@ export function SecurityDashboard({ service }: { service: SecurityService }) {
       }))} />
       <Bars title="Alertes par sévérité" values={['Haute', 'Moyenne', 'Faible'].map(label => ({ label, count: alerts.filter(item => item.severity === label).length }))} />
     </div>
+    <Card><div className={styles.row}><h2>Alertes simulées</h2><a href="#/alerts">Consulter les alertes</a></div>
+      <DataTable label="Alertes simulées" columns={['Identifiant', 'Déclencheur', 'Sévérité', 'État']} rows={alerts.map(alert => ({
+        id: alert.id, cells: [alert.id, alert.rule, alert.severity, <Badge tone={alert.handledAt ? 'success' : 'neutral'}>{alert.handledAt ? 'Traitée' : 'À traiter'}</Badge>],
+      }))} />
+    </Card>
   </>
 }

@@ -6,7 +6,7 @@ import { BootstrapPage } from '../pages/bootstrap/BootstrapPage'
 import { bootstrapNavigation } from '../routes/bootstrapNavigation'
 import { useTheme } from './theme/useTheme'
 
-const DemoWorkspace = import.meta.env.DEV ? lazy(() => import('./DemoWorkspace')) : undefined
+const DemoWorkspace = import.meta.env.DEV && import.meta.hot ? lazy(() => import('./DemoWorkspace')) : undefined
 const initialWorkspace = () => globalThis.location?.hash.startsWith('#/') ?? false
 
 export function App() {

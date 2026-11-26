@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { setTimeout as delay } from 'node:timers/promises'
-import { build, preview } from 'vite'
+import { build, createServer, preview } from 'vite'
 
 async function waitFor(check, expected) {
   for (let attempt = 0; attempt < 100; attempt++) {
@@ -82,21 +82,24 @@ function luminance(color) {
 
 test('Chrome vérifie les thèmes, le focus et les trois largeurs de référence', {
   skip: !process.env.PHS_DIA_CHROME,
-  timeout: 30000,
+  timeout: 60000,
 }, async (context) => {
   const temporaryDirectory = await mkdtemp(join(tmpdir(), 'phs-dia-browser-'))
   const output = { outDir: join(temporaryDirectory, 'dist') }
   const profile = join(temporaryDirectory, 'chrome')
   let vite
+  let dev
   let chrome
   let chromeExit
   context.after(async () => {
     chrome?.kill()
     await chromeExit
     await vite?.close()
+    await dev?.close()
     await rm(temporaryDirectory, { recursive: true, force: true })
   })
 
+  const originalNodeEnv = process.env.NODE_ENV
   await build({ build: output, logLevel: 'error' })
   vite = await preview({ build: output, preview: { host: '127.0.0.1', port: 0 } })
   const url = vite.resolvedUrls.local[0]
@@ -244,5 +247,130 @@ test('Chrome vérifie les thèmes, le focus et les trois largeurs de référence
   await key(' ')
   await waitFor(() => evaluate('Boolean(document.querySelector("[role=status]"))'), 'le statut de chargement annoncé')
   assert.equal(await evaluate('getComputedStyle(document.querySelector("[role=status] span")).animationName'), 'none')
+  await context.test('Le build de production bloque les routes métier et exclut la démonstration', async () => {
+    await evaluate(`location.hash = '/records?patient=PAT-2'`)
+    await waitFor(() => evaluate("document.querySelector('h1')?.textContent === 'Accès protégé'"), 'la page protégée')
+    assert.equal(await evaluate('document.querySelectorAll("select").length'), 1)
+    const assetsPath = join(output.outDir, 'assets')
+    const assets = await readdir(assetsPath)
+    const scripts = await Promise.all(assets.filter(name => name.endsWith('.js')).map(name => readFile(join(assetsPath, name), 'utf8')))
+    assert.doesNotMatch(scripts.join(' '), /Rôle de démo|Synthétique 01|Tableau de bord médical|demo-4-1/)
+  })
+
+  await context.test('Chrome parcourt les quatre espaces métier et vérifie leurs restrictions', async () => {
+    if (originalNodeEnv === undefined) delete process.env.NODE_ENV
+    else process.env.NODE_ENV = originalNodeEnv
+    dev = await createServer({ logLevel: 'error', server: { host: '127.0.0.1', port: 0 } })
+    await dev.listen()
+    const devUrl = dev.resolvedUrls.local[0]
+    const navigate = hash => evaluate(`location.hash = ${JSON.stringify(hash)}`)
+    const title = text => waitFor(() => evaluate(`document.querySelector('h1')?.textContent === ${JSON.stringify(text)}`), text)
+    const click = (text, scope = 'main') => evaluate(`(() => {
+      const button = [...document.querySelectorAll(${JSON.stringify(scope + ' button')})].find(item => item.textContent.trim() === ${JSON.stringify(text)})
+      if (!button) throw new Error('Bouton indisponible')
+      button.click()
+    })()`)
+    const bodyHas = text => evaluate(`document.querySelector('main').textContent.includes(${JSON.stringify(text)})`)
+    const expectText = text => waitFor(() => bodyHas(text), text)
+    const fill = (selector, value) => evaluate(`(() => {
+      const field = document.querySelector(${JSON.stringify(selector)})
+      Object.getOwnPropertyDescriptor(Object.getPrototypeOf(field), 'value').set.call(field, ${JSON.stringify(value)})
+      field.dispatchEvent(new Event(field.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }))
+    })()`)
+    const role = value => fill('header label:last-child select', value)
+
+    await media('light')
+    await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1024, deviceScaleFactor: 1, mobile: false })
+    await send('Page.navigate', { url: `${devUrl}#/dashboard` })
+    await title('Tableau de bord de sécurité').catch(async error => {
+      assert.fail(`${error.message} ${await evaluate('location.href + " " + document.body.innerText')}`)
+    })
+    await screenshot('dashboard-admin-system.png')
+    await navigate('/users')
+    await title('Comptes utilisateurs')
+    await click('Créer un compte')
+    for (const [name, value] of Object.entries({ username: 'profil-test', email: 'profil-test@example.invalid', firstName: 'Profil', lastName: 'Test' })) {
+      await fill(`dialog input[name=${name}]`, value)
+    }
+    await click('Enregistrer le compte', 'dialog[open]')
+    await expectText('Compte enregistré.')
+    await fill('input[type=search]', 'profil-test')
+    await expectText('profil-test')
+    assert.equal(await evaluate('document.querySelectorAll("tbody tr").length'), 1)
+    await navigate('/alerts')
+    await title('Alertes de sécurité')
+    await click('Consulter')
+    await click('Acquitter l’alerte', 'dialog[open]')
+    await expectText('Alerte acquittée.')
+
+    await role('ADMIN_HOSP')
+    await title('Tableau de bord hospitalier')
+    await screenshot('dashboard-admin-hospital.png')
+    await click('Suivant')
+    await expectText('Page 2 sur 3')
+    await navigate('/records?patient=PAT-2')
+    await title('Page indisponible pour ce rôle')
+    await navigate('/dashboard')
+    await title('Tableau de bord hospitalier')
+    await click('Créer un dossier')
+    await fill('dialog input[name=firstName]', 'Patient')
+    await fill('dialog input[name=lastName]', 'Intégration')
+    await fill('dialog input[name=birthDate]', '1990-01-01')
+    await fill('dialog select[name=sex]', 'Non renseigné')
+    await click('Enregistrer le dossier', 'dialog[open]')
+    await expectText('Dossier enregistré.')
+    await fill('input[type=search]', 'integration')
+    await expectText('Patient Intégration')
+    assert.equal(await evaluate('document.querySelectorAll("tbody tr").length'), 1)
+    await navigate('/assignments?patient=PAT-20')
+    await title('Affectations')
+    await fill('select[name=target]', 'demo-4-1')
+    await click('Affecter')
+    await expectText('Affectation enregistrée.')
+
+    await role('ASSISTANT')
+    await title('Mon tableau de bord administratif')
+    await screenshot('dashboard-assistant.png')
+    assert.equal(await bodyHas('Patient Intégration'), false)
+    await navigate('/assignments?patient=PAT-20')
+    await expectText('Dossier indisponible pour ce rôle.')
+    await navigate('/audit')
+    await title('Page indisponible pour ce rôle')
+
+    await role('MEDECIN')
+    await title('Tableau de bord médical')
+    await screenshot('dashboard-doctor.png')
+    assert.equal(await bodyHas('Créer un dossier'), false)
+    assert.equal(await evaluate('document.querySelector("tbody tr td")?.textContent'), 'PAT-20')
+    await navigate('/records?patient=PAT-2')
+    await title('Dossier médical · PAT-2')
+    assert.equal(await evaluate('[...document.querySelectorAll("tbody button")].length'), 1)
+    await click('Ajouter une entrée')
+    await fill('dialog select[name=kind]', 'Prescription')
+    await fill('dialog textarea', 'Prescription fictive pour le test Chrome.')
+    await click('Enregistrer l’entrée', 'dialog[open]')
+    await expectText('Prescription fictive pour le test Chrome.')
+    await navigate('/records?patient=PAT-1')
+    await title('Dossier médical indisponible')
+    await navigate('/dashboard')
+    await title('Tableau de bord médical')
+
+    for (const width of [320, 768, 1440]) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false })
+      for (const scheme of ['light', 'dark']) {
+        await media(scheme)
+        for (const [value, heading] of [
+          ['ADMIN_SYS', 'Tableau de bord de sécurité'],
+          ['ADMIN_HOSP', 'Tableau de bord hospitalier'],
+          ['ASSISTANT', 'Mon tableau de bord administratif'],
+          ['MEDECIN', 'Tableau de bord médical'],
+        ]) {
+          await role(value)
+          await title(heading)
+          assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `${value} / ${width}px / ${scheme}`)
+        }
+      }
+    }
+  })
   assert.deepEqual(errors, [])
 })

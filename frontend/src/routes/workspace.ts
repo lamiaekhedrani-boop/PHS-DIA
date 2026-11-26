@@ -23,3 +23,8 @@ export const administrativeNavigation = [
   { href: '#/patients', label: 'Dossiers administratifs', icon: '▤' },
   { href: '#/assignments', label: 'Affectations', icon: '↳' },
 ]
+
+export const clinicalNavigation = [
+  { href: '#/dashboard', label: 'Tableau de bord', icon: '◈' },
+  { href: '#/clinical-patients', label: 'Mes patients', icon: '▤' },
+]

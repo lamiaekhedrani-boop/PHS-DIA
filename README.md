@@ -2,7 +2,7 @@
 
 Plateforme hospitalière sécurisée avec détection intelligente des anomalies.
 
-## Phase 0
+## Lancer le frontend
 
 Depuis la racine du dépôt, avec npm et une version compatible de Node.js (20.19+ sur la branche 20, 22.13+ sur la branche 22, ou 24+) :
 
@@ -14,7 +14,36 @@ npm run dev
 
 Le serveur de développement écoute sur `http://127.0.0.1:5173`. Aucune variable d’environnement n’est requise. Le fichier `frontend/.env.example` documente la configuration publique. Toute variable préfixée par `VITE_` est accessible dans le navigateur. Les fichiers `.env` locaux sont ignorés par Git.
 
-Depuis `frontend/`, exécuter `npm run lint`, `npm run typecheck`, `npm test` et `npm run build`. Utiliser `npm run preview` pour servir le build sur `http://127.0.0.1:4173`.
+Ouvrir `http://127.0.0.1:5173/#/dashboard`, ou suivre « Ouvrir la démonstration métier » depuis l’accueil. Le sélecteur « Rôle de démo » permet de parcourir les quatre espaces. Utiliser exclusivement des données fictives. Les changements restent en mémoire pendant la session et sont réinitialisés au rechargement.
+
+| Rôle | Parcours disponible |
+| --- | --- |
+| Administrateur système | Tableau de bord de sécurité, comptes, événements Keycloak et audit métier, alertes, imports CSV et décisions sur les modèles simulés |
+| Administrateur hospitalier | Tableau de bord, dossiers administratifs et gestion des affectations de tous les patients |
+| Assistant administratif | Tableau de bord personnel, dossiers créés par le profil courant et leurs affectations |
+| Médecin | Patients actuellement affectés, historique médical, ajout d’entrées et modification de ses propres entrées |
+
+Pour tester l’import CSV, enregistrer les lignes suivantes dans un fichier `demo.csv`.
+
+```csv
+connexions,is_anomaly
+1,0
+40,1
+```
+
+Le build de production exclut les écrans de démonstration, le sélecteur de rôle et les données synthétiques. Ses routes protégées affichent un refus d’accès jusqu’à l’intégration de l’authentification réelle. Les contrôles des services mock servent aux scénarios de démonstration. L’authentification et les contrôles RBAC et ABAC seront appliqués par Keycloak et le backend.
+
+Depuis `frontend/`, exécuter les vérifications suivantes.
+
+```sh
+npm run lint
+npm run typecheck
+PHS_DIA_CHROME=/usr/bin/google-chrome npm test
+npm run build
+npm audit --audit-level=high
+```
+
+Utiliser `npm run preview` pour servir le build sur `http://127.0.0.1:4173`.
 
 ## Intégration continue du frontend
 
@@ -32,6 +61,10 @@ Exécuter `npm audit` depuis `frontend/`. L’override npm limite à `@typescrip
 
 - `src/main.tsx` monte React dans le navigateur.
 - `src/app/` compose l’application et ses écrans.
+- `src/api/` définit les contrats des trois services métier.
+- `src/auth/` définit les libellés de rôle et `src/routes/` la navigation accessible par espace.
+- `src/mocks/` contient les données synthétiques et les implémentations de démonstration.
+- `src/hooks/`, `src/types/` et `src/utils/` regroupent la gestion des actions, les modèles typés et les fonctions de formatage.
 - `src/pages/` contient les écrans par fonctionnalité.
 - `src/components/` contient les composants réutilisables.
 - `src/styles/` contient les styles globaux et les variables de la palette Digital Health. Les styles propres aux écrans et composants restent dans leurs fichiers CSS Modules.
@@ -53,4 +86,4 @@ Le test navigateur utilise Chrome installé localement. Depuis `frontend/`, exé
 PHS_DIA_CHROME=/usr/bin/google-chrome npm test
 ```
 
-Le test contrôle les thèmes, le clavier, le menu mobile et l’absence de débordement horizontal à 320, 768 et 1280 px. Pour produire quatre captures (ordinateur et mobile, en modes clair et sombre), définir aussi `PHS_DIA_CAPTURE_DIR` avec le chemin d’un répertoire existant. Le test navigateur est ignoré si `PHS_DIA_CHROME` est absent.
+Le test contrôle les thèmes, le clavier, le menu mobile, les parcours des quatre rôles, le responsive et l’exclusion des mocks du build. Définir aussi `PHS_DIA_CAPTURE_DIR` avec le chemin d’un répertoire existant pour enregistrer les captures du design system et des quatre tableaux de bord. Le test navigateur est ignoré si `PHS_DIA_CHROME` est absent.

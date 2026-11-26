@@ -82,5 +82,25 @@ export function createPatientStore(listAccounts: () => readonly Account[], log: 
     }
   }
 
-  return { forActor }
+  function clinicalAccess(actor: Actor) {
+    const list = () => {
+      if (actor.role !== 'MEDECIN' || !listAccounts().some(item => item.id === actor.id && item.role === 'MEDECIN' && item.status === 'Actif')) {
+        throw new Error('Accès refusé aux dossiers médicaux.')
+      }
+      return patients.flatMap(({ id, firstName, lastName }) => {
+        const match = assignments.get(id)?.find(item => item.kind === 'doctor' && item.targetId === actor.id && !item.end)
+        return match ? [{ id, firstName, lastName, assignedAt: match.start }] : []
+      }).sort((a, b) => b.assignedAt.localeCompare(a.assignedAt))
+    }
+    return {
+      list,
+      require(id: string) {
+        const patient = list().find(item => item.id === id)
+        if (!patient) throw new Error('Accès refusé au dossier médical.')
+        return { patient, assignments: (assignments.get(id) ?? []).map(item => ({ ...item })) }
+      },
+    }
+  }
+
+  return { forActor, clinicalAccess }
 }

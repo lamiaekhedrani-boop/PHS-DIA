@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export function useAction(refresh: () => void) {
+export function useAction(refresh: () => void | Promise<void>) {
   const [notice, setNotice] = useState<{ message: string; error: boolean }>()
   const [pending, setPending] = useState(false)
 
@@ -9,7 +9,7 @@ export function useAction(refresh: () => void) {
     setNotice(undefined)
     try {
       await action()
-      refresh()
+      await refresh()
       onSuccess?.()
       setNotice({ message, error: false })
     } catch (error) {
