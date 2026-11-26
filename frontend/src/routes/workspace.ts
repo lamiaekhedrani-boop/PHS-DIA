@@ -17,3 +17,9 @@ export function workspaceLocation() {
   const [path = 'dashboard', query] = (globalThis.location?.hash.slice(2) || 'dashboard').split('?')
   return { path, params: new URLSearchParams(query) }
 }
+
+export const administrativeNavigation = [
+  { href: '#/dashboard', label: 'Tableau de bord', icon: '◈' },
+  { href: '#/patients', label: 'Dossiers administratifs', icon: '▤' },
+  { href: '#/assignments', label: 'Affectations', icon: '↳' },
+]
