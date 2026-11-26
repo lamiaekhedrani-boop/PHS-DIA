@@ -1,19 +1,42 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { setTimeout as delay } from 'node:timers/promises'
 import { build, preview } from 'vite'
 
-async function waitFor(check) {
+async function waitFor(check, expected) {
   for (let attempt = 0; attempt < 100; attempt++) {
     const result = await check()
     if (result) return result
     await delay(50)
   }
-  assert.fail('Le navigateur n’a pas atteint l’état attendu.')
+  assert.fail(`État attendu dans le navigateur : ${expected}.`)
+}
+
+async function waitForDevTools(chrome) {
+  let stderr = ''
+  let timer
+  try {
+    return await new Promise((resolve, reject) => {
+      const fail = (reason) => reject(new Error(
+        `Chrome n’a pas annoncé son adresse DevTools (${reason}).\n${stderr.trim() || 'Aucune sortie stderr.'}`,
+      ))
+      timer = setTimeout(() => fail('15 s écoulées'), 15_000)
+      chrome.stderr.setEncoding('utf8')
+      chrome.stderr.on('data', (chunk) => {
+        stderr = (stderr + chunk).slice(-8192)
+        const address = stderr.match(/DevTools listening on (ws:\/\/(?:127\.0\.0\.1|\[::1\]):\d+)\/devtools\/browser\/[^\s]+\r?\n/)
+        if (address) resolve(address[1].replace('ws:', 'http:'))
+      })
+      chrome.once('error', (error) => fail(error.message))
+      chrome.once('close', (code, signal) => fail(signal ? `signal ${signal}` : `code de sortie ${code}`))
+    })
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 async function connect(socketUrl, errors) {
@@ -80,18 +103,17 @@ test('Chrome vérifie les thèmes, le focus et les trois largeurs de référence
   chrome = spawn(process.env.PHS_DIA_CHROME, [
     '--headless', '--disable-dev-shm-usage', '--no-first-run', '--no-default-browser-check',
     '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank',
-  ], { stdio: 'ignore' })
+  ], { stdio: ['ignore', 'ignore', 'pipe'] })
   chromeExit = new Promise((resolve) => chrome.once('close', resolve))
-  let launchError
-  chrome.on('error', (error) => { launchError = error })
-  const port = await waitFor(async () => {
-    if (launchError) throw launchError
-    if (chrome.exitCode !== null) assert.fail(`Chrome s’est arrêté (${chrome.exitCode}).`)
-    return readFile(join(profile, 'DevToolsActivePort'), 'utf8').then((value) => value.split('\n')[0], () => null)
-  })
-  const targets = await fetch(`http://127.0.0.1:${port}/json/list`).then((response) => response.json())
+  const devToolsUrl = await waitForDevTools(chrome)
+  const page = await waitFor(async () => {
+    const response = await fetch(`${devToolsUrl}/json/list`, { signal: context.signal })
+    assert.ok(response.ok, `DevTools a répondu HTTP ${response.status} à /json/list.`)
+    const targets = await response.json()
+    return targets.find((target) => target.type === 'page' && target.webSocketDebuggerUrl)
+  }, 'une page avec une adresse WebSocket dans la liste des cibles DevTools')
   const errors = []
-  const { send, close } = await connect(targets.find((target) => target.type === 'page').webSocketDebuggerUrl, errors)
+  const { send, close } = await connect(page.webSocketDebuggerUrl, errors)
   context.after(close)
   await send('Runtime.enable')
   await send('Page.enable')
@@ -112,6 +134,7 @@ test('Chrome vérifie les thèmes, le focus et les trois largeurs de référence
         windowsVirtualKeyCode: virtualKey,
         modifiers,
         ...(type === 'keyDown' && name === 'Enter' ? { text: '\r' } : {}),
+        ...(type === 'keyDown' && name === ' ' ? { text: ' ' } : {}),
       })
     }
   }
@@ -134,7 +157,7 @@ test('Chrome vérifie les thèmes, le focus et les trois largeurs de référence
 
   await media('light')
   await send('Page.navigate', { url })
-  await waitFor(() => evaluate('Boolean(document.querySelector("h1"))'))
+  await waitFor(() => evaluate('Boolean(document.querySelector("h1"))'), 'le titre principal après la navigation')
   assert.equal(await background(), 'rgb(248, 250, 255)')
   await media('dark')
   assert.equal(await background(), 'rgb(17, 24, 39)')
@@ -149,7 +172,7 @@ test('Chrome vérifie les thèmes, le focus et les trois largeurs de référence
     const selector = document.querySelector('select')
     return selector?.value === 'dark' && !selector.dataset.beforeReload &&
       getComputedStyle(document.documentElement).backgroundColor === 'rgb(17, 24, 39)'
-  })()`))
+  })()`), 'le thème sombre restauré après rechargement')
   assert.equal(await background(), 'rgb(17, 24, 39)')
   await select('system')
   assert.equal(await background(), 'rgb(248, 250, 255)')
@@ -194,29 +217,32 @@ test('Chrome vérifie les thèmes, le focus et les trois largeurs de référence
   await key('Tab')
   assert.equal(await activeLabel(), 'Aller au contenu principal')
   await key('Enter')
-  await waitFor(() => evaluate('document.activeElement.id === "contenu"'))
+  await waitFor(() => evaluate('document.activeElement.id === "contenu"'), 'le focus sur le contenu principal')
   await evaluate('document.querySelector("[aria-haspopup=dialog]").focus()')
   assert.equal(await activeLabel(), 'Ouvrir le menu')
   await key('Enter')
-  await waitFor(() => evaluate('document.querySelector("dialog").open'))
+  await waitFor(() => evaluate('document.querySelector("dialog").open'), 'le menu mobile ouvert')
   assert.equal(await activeLabel(), 'Fermer le menu')
   await key('Tab', 8)
   assert.equal(await activeLabel(), '◫Composants')
   await key('Tab')
   assert.equal(await activeLabel(), 'Fermer le menu')
   await key('Escape')
-  await waitFor(() => evaluate('document.querySelector("[aria-haspopup=dialog]").getAttribute("aria-expanded") === "false"'))
+  await waitFor(() => evaluate('document.querySelector("[aria-haspopup=dialog]").getAttribute("aria-expanded") === "false"'),
+    'le menu mobile fermé après Échap')
   assert.equal(await activeLabel(), 'Ouvrir le menu')
 
   await key('Enter')
   await key('Tab')
   await key('Tab')
   await key('Enter')
-  await waitFor(() => evaluate('!document.querySelector("dialog").open && document.activeElement.id === "composants"'))
+  await waitFor(() => evaluate('!document.querySelector("dialog").open && document.activeElement.id === "composants"'),
+    'le menu fermé et le focus sur la section des composants')
   await key('Tab')
   await key('Tab')
+  assert.equal(await activeLabel(), 'Aperçu du chargement')
   await key(' ')
-  await waitFor(() => evaluate('Boolean(document.querySelector("[role=status]"))'))
+  await waitFor(() => evaluate('Boolean(document.querySelector("[role=status]"))'), 'le statut de chargement annoncé')
   assert.equal(await evaluate('getComputedStyle(document.querySelector("[role=status] span")).animationName'), 'none')
   assert.deepEqual(errors, [])
 })
