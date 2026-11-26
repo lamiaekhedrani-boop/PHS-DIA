@@ -62,11 +62,22 @@ async function connect(socketUrl, errors) {
     send(method, params = {}) {
       const id = ++nextId
       return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          pending.delete(id)
+          reject(new Error(`Chrome DevTools n’a pas répondu à ${method}.`))
+        }, 8_000)
         pending.set(id, (message) => {
+          clearTimeout(timer)
           if (message.error) reject(new Error(message.error.message))
           else resolve(message.result)
         })
-        socket.send(JSON.stringify({ id, method, params }))
+        try {
+          socket.send(JSON.stringify({ id, method, params }))
+        } catch (error) {
+          clearTimeout(timer)
+          pending.delete(id)
+          reject(error)
+        }
       })
     },
   }
@@ -152,6 +163,39 @@ test('Chrome vérifie les thèmes, le focus et les parcours métier', {
     const { data } = await send('Page.captureScreenshot', { format: 'png' })
     await writeFile(join(process.env.PHS_DIA_CAPTURE_DIR, name), Buffer.from(data, 'base64'))
   }
+  async function browserCase(name, captureId, run) {
+    await context.test(name, async subtest => {
+      try {
+        await run()
+      } catch (error) {
+        try {
+          const state = await evaluate(`(() => {
+            const active = document.activeElement
+            return {
+              route: location.pathname + location.hash,
+              title: document.querySelector('h1')?.textContent,
+              focus: active?.tagName,
+              focusId: active?.id,
+              focusLabel: active?.getAttribute('aria-label'),
+              dialogOpen: Boolean(document.querySelector('dialog[open]')),
+              viewport: [innerWidth, innerHeight],
+              theme: document.documentElement.dataset.theme,
+            }
+          })()`)
+          subtest.diagnostic(JSON.stringify(state))
+          // Les deux serveurs du test ne desservent que le build ou les données synthétiques.
+          const origin = await evaluate('location.origin')
+          if ([url, devUrl].some(address => new URL(address).origin === origin)) {
+            await screenshot(`echec-chrome-${captureId}.png`)
+          }
+        } catch (diagnosticError) {
+          subtest.diagnostic(`Diagnostic Chrome indisponible. ${diagnosticError.message}`)
+        }
+        throw error
+      }
+    })
+  }
+
   const select = (value) => evaluate(`(() => {
     const selector = document.querySelector('select')
     selector.value = '${value}'
@@ -163,108 +207,116 @@ test('Chrome vérifie les thèmes, le focus et les parcours métier', {
   dev = await createServer({ logLevel: 'error', server: { host: '127.0.0.1', port: 0 } })
   await dev.listen()
   const devUrl = dev.resolvedUrls.local[0]
-  await media('light')
-  await send('Page.navigate', { url: `${devUrl}#/composants` })
-  await waitFor(() => evaluate('Boolean(document.querySelector("h1"))'), 'le titre principal après la navigation')
-  assert.equal(await background(), 'rgb(248, 250, 255)')
-  await media('dark')
-  assert.equal(await background(), 'rgb(17, 24, 39)')
-  await select('light')
-  assert.equal(await background(), 'rgb(248, 250, 255)')
-  await media('light')
-  await select('dark')
-  assert.equal(await background(), 'rgb(17, 24, 39)')
-  await evaluate('document.querySelector("select").dataset.beforeReload = "true"')
-  await send('Page.reload')
-  await waitFor(() => evaluate(`(() => {
-    const selector = document.querySelector('select')
-    return selector?.value === 'dark' && !selector.dataset.beforeReload &&
-      getComputedStyle(document.documentElement).backgroundColor === 'rgb(17, 24, 39)'
-  })()`), 'le thème sombre restauré après rechargement')
-  assert.equal(await background(), 'rgb(17, 24, 39)')
-  await select('system')
-  assert.equal(await background(), 'rgb(248, 250, 255)')
+  await browserCase('Chrome vérifie la galerie de développement, les thèmes et le clavier', 'galerie', async () => {
+    await media('light')
+    await send('Page.navigate', { url: `${devUrl}#/composants` })
+    await waitFor(() => evaluate('location.hash === "#/composants" && Boolean(document.getElementById("bootstrap-title"))'), 'la galerie de développement rendue par React')
+    assert.equal(await background(), 'rgb(248, 250, 255)')
+    await media('dark')
+    assert.equal(await background(), 'rgb(17, 24, 39)')
+    await select('light')
+    assert.equal(await background(), 'rgb(248, 250, 255)')
+    await media('light')
+    await select('dark')
+    assert.equal(await background(), 'rgb(17, 24, 39)')
+    await evaluate('document.querySelector("select").dataset.beforeReload = "true"')
+    await send('Page.reload')
+    await waitFor(() => evaluate(`(() => {
+      const selector = document.querySelector('select')
+      return selector?.value === 'dark' && !selector.dataset.beforeReload &&
+        getComputedStyle(document.documentElement).backgroundColor === 'rgb(17, 24, 39)'
+    })()`), 'le thème sombre restauré après rechargement')
+    assert.equal(await background(), 'rgb(17, 24, 39)')
+    await select('system')
+    assert.equal(await background(), 'rgb(248, 250, 255)')
 
-  for (const width of [320, 768, 1280]) {
-    await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false })
+    for (const width of [320, 768, 1280]) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false })
+      for (const scheme of ['light', 'dark']) {
+        await media(scheme)
+        assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `${width}px / ${scheme}`)
+      }
+      assert.equal(await evaluate('getComputedStyle(document.querySelector("aside")).display !== "none"'), width === 1280)
+    }
     for (const scheme of ['light', 'dark']) {
       await media(scheme)
-      assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `${width}px / ${scheme}`)
+      const pairs = await evaluate(`(() => {
+        const style = (selector) => getComputedStyle(document.querySelector(selector))
+        return [
+          ['Texte principal', style('html').color, style('html').backgroundColor, 4.5],
+          ['Bouton', style('[aria-pressed]').color, style('[aria-pressed]').backgroundColor, 4.5],
+          ['Saisie', style('input').color, style('input').backgroundColor, 4.5],
+          ['Bordure de saisie', style('input').borderColor, style('input').backgroundColor, 3],
+          ['Thème', style('select').color, style('select').backgroundColor, 4.5],
+          ['Statut', style('#apercu div span').color, style('#apercu div span').backgroundColor, 4.5],
+        ]
+      })()`)
+      for (const [name, foreground, backgroundColor, threshold] of pairs) {
+        const colors = [foreground, backgroundColor].map(luminance).sort((first, second) => second - first)
+        const ratio = (colors[0] + 0.05) / (colors[1] + 0.05)
+        assert.ok(ratio >= threshold, `${name} / ${scheme} : ${ratio.toFixed(2)} < ${threshold}`)
+      }
     }
-    assert.equal(await evaluate('getComputedStyle(document.querySelector("aside")).display !== "none"'), width === 1280)
-  }
-  for (const scheme of ['light', 'dark']) {
-    await media(scheme)
-    const pairs = await evaluate(`(() => {
-      const style = (selector) => getComputedStyle(document.querySelector(selector))
-      return [
-        ['Texte principal', style('html').color, style('html').backgroundColor, 4.5],
-        ['Bouton', style('[aria-pressed]').color, style('[aria-pressed]').backgroundColor, 4.5],
-        ['Saisie', style('input').color, style('input').backgroundColor, 4.5],
-        ['Bordure de saisie', style('input').borderColor, style('input').backgroundColor, 3],
-        ['Thème', style('select').color, style('select').backgroundColor, 4.5],
-        ['Statut', style('#apercu div span').color, style('#apercu div span').backgroundColor, 4.5],
-      ]
-    })()`)
-    for (const [name, foreground, backgroundColor, threshold] of pairs) {
-      const colors = [foreground, backgroundColor].map(luminance).sort((first, second) => second - first)
-      const ratio = (colors[0] + 0.05) / (colors[1] + 0.05)
-      assert.ok(ratio >= threshold, `${name} / ${scheme} : ${ratio.toFixed(2)} < ${threshold}`)
+    for (const scheme of ['light', 'dark']) {
+      await media(scheme)
+      await screenshot(`phs-dia-desktop-${scheme}.png`)
     }
-  }
-  for (const scheme of ['light', 'dark']) {
-    await media(scheme)
-    await screenshot(`phs-dia-desktop-${scheme}.png`)
-  }
 
-  await send('Emulation.setDeviceMetricsOverride', { width: 320, height: 900, deviceScaleFactor: 1, mobile: false })
-  for (const scheme of ['light', 'dark']) {
-    await media(scheme)
-    await screenshot(`phs-dia-mobile-${scheme}.png`)
-  }
-  await key('Tab')
-  assert.equal(await activeLabel(), 'Aller au contenu principal')
-  await key('Enter')
-  await waitFor(() => evaluate('document.activeElement.id === "contenu"'), 'le focus sur le contenu principal')
-  await evaluate('document.querySelector("[aria-haspopup=dialog]").focus()')
-  assert.equal(await activeLabel(), 'Ouvrir le menu')
-  await key('Enter')
-  await waitFor(() => evaluate('document.querySelector("dialog").open'), 'le menu mobile ouvert')
-  assert.equal(await activeLabel(), 'Fermer le menu')
-  await key('Tab', 8)
-  assert.equal(await activeLabel(), '◫Composants')
-  await key('Tab')
-  assert.equal(await activeLabel(), 'Fermer le menu')
-  await key('Escape')
-  await waitFor(() => evaluate('document.querySelector("[aria-haspopup=dialog]").getAttribute("aria-expanded") === "false"'),
-    'le menu mobile fermé après Échap')
-  assert.equal(await activeLabel(), 'Ouvrir le menu')
+    await send('Emulation.setDeviceMetricsOverride', { width: 320, height: 900, deviceScaleFactor: 1, mobile: false })
+    for (const scheme of ['light', 'dark']) {
+      await media(scheme)
+      await screenshot(`phs-dia-mobile-${scheme}.png`)
+    }
+    await key('Tab')
+    assert.equal(await activeLabel(), 'Aller au contenu principal')
+    await key('Enter')
+    await waitFor(() => evaluate('document.activeElement.id === "contenu"'), 'le focus sur le contenu principal')
+    await evaluate('document.querySelector("[aria-haspopup=dialog]").focus()')
+    assert.equal(await activeLabel(), 'Ouvrir le menu')
+    await key('Enter')
+    await waitFor(() => evaluate('document.querySelector("dialog").open'), 'le menu mobile ouvert')
+    assert.equal(await activeLabel(), 'Fermer le menu')
+    await key('Tab', 8)
+    assert.equal(await activeLabel(), '◫Composants')
+    await key('Tab')
+    assert.equal(await activeLabel(), 'Fermer le menu')
+    await key('Escape')
+    await waitFor(() => evaluate('document.querySelector("[aria-haspopup=dialog]").getAttribute("aria-expanded") === "false"'),
+      'le menu mobile fermé après Échap')
+    assert.equal(await activeLabel(), 'Ouvrir le menu')
 
-  await key('Enter')
-  await key('Tab')
-  await key('Tab')
-  await key('Enter')
-  await waitFor(() => evaluate('!document.querySelector("dialog").open && document.activeElement.id === "composants"'),
-    'le menu fermé et le focus sur la section des composants')
-  await key('Tab')
-  await key('Tab')
-  assert.equal(await activeLabel(), 'Aperçu du chargement')
-  await key(' ')
-  await waitFor(() => evaluate('Boolean(document.querySelector("[role=status]"))'), 'le statut de chargement annoncé')
-  assert.equal(await evaluate('getComputedStyle(document.querySelector("[role=status] span")).animationName'), 'none')
-  await context.test('Le build de production bloque les routes métier et exclut la démonstration', async () => {
+    await key('Enter')
+    await key('Tab')
+    await key('Tab')
+    await key('Enter')
+    await waitFor(() => evaluate('!document.querySelector("dialog").open && document.activeElement.id === "composants"'),
+      'le menu fermé et le focus sur la section des composants')
+    // Le focus de la section est vérifié ci-dessus. Ancrer le parcours séquentiel
+    // sur un contrôle natif donne le même point de départ aux versions de Chrome.
+    await evaluate('document.querySelector("#composants input").focus()')
+    assert.equal(await evaluate('document.activeElement === document.querySelector("#composants input")'), true)
+    await key('Tab')
+    await waitFor(async () => await activeLabel() === 'Aperçu du chargement', 'le focus clavier sur le bouton de chargement')
+    await key(' ')
+    await waitFor(() => evaluate('Boolean(document.querySelector("[role=status]"))'), 'le statut de chargement annoncé')
+    assert.equal(await evaluate('document.activeElement.getAttribute("aria-pressed")'), 'true')
+    assert.match(await evaluate('document.querySelector("[role=status]").textContent'), /Chargement de démonstration/)
+    assert.equal(await evaluate('getComputedStyle(document.querySelector("[role=status] span")).animationName'), 'none')
+  })
+
+  await browserCase('Le build de production bloque les routes métier et exclut la démonstration', 'production', async () => {
     await send('Page.navigate', { url })
     await waitFor(() => evaluate("document.querySelector('h1')?.textContent === 'Accès protégé'"), 'le refus à la racine')
     await send('Page.navigate', { url: `${url}#/records?patient=PAT-2` })
-    await waitFor(() => evaluate("document.querySelector('h1')?.textContent === 'Accès protégé'"), 'la page protégée')
+    await waitFor(() => evaluate(`location.href === ${JSON.stringify(url + '#/records?patient=PAT-2')} && document.querySelector('h1')?.textContent === 'Accès protégé'`), 'la page protégée à son URL directe')
     assert.equal(await evaluate('document.querySelectorAll("select").length'), 0)
     const assetsPath = join(output.outDir, 'assets')
     const assets = await readdir(assetsPath)
     const scripts = await Promise.all(assets.filter(name => name.endsWith('.js')).map(name => readFile(join(assetsPath, name), 'utf8')))
-    assert.doesNotMatch(scripts.join(' '), /Rôle de démo|Synthétique 01|Tableau de bord médical|demo-4-1|Interface initialisée|Rôle de démo/)
+    assert.doesNotMatch(scripts.join(' '), /Rôle de démo|Synthétique 01|Tableau de bord médical|demo-4-1|Interface initialisée|Aperçu du chargement/)
   })
 
-  await context.test('Chrome parcourt les quatre espaces métier et vérifie leurs restrictions', async () => {
+  await browserCase('Chrome parcourt les quatre espaces métier et vérifie leurs restrictions', 'metier', async () => {
     const navigate = hash => evaluate(`location.hash = ${JSON.stringify(hash)}`)
     const title = text => waitFor(() => evaluate(`document.querySelector('h1')?.textContent === ${JSON.stringify(text)}`), text)
     const click = (text, scope = 'main') => evaluate(`(() => {
@@ -430,8 +482,10 @@ test('Chrome vérifie les thèmes, le focus et les parcours métier', {
     await navigate('/dashboard')
     await title('Tableau de bord médical')
 
+    await evaluate('document.documentElement.dataset.beforeReload = "true"')
     await send('Page.reload')
-    await title('Tableau de bord médical')
+    await waitFor(() => evaluate('!document.documentElement.dataset.beforeReload && document.querySelector("h1")?.textContent === "Tableau de bord médical"'),
+      'le dashboard du médecin restauré dans le nouveau document')
 
     for (const width of [320, 768, 1280, 1920]) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false })
