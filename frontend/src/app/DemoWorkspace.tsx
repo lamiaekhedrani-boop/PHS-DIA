@@ -45,8 +45,8 @@ export default function DemoWorkspace({ actions }: { actions: React.ReactNode })
     alerts: <AlertsPage service={service} refresh={refresh} />,
     models: <ModelsPage service={service} refresh={refresh} />,
   } : {
-    dashboard: <PatientsPage service={patientService} refresh={refresh} dashboard />,
-    patients: <PatientsPage service={patientService} refresh={refresh} dashboard={false} />,
+    dashboard: <PatientsPage service={patientService} refresh={refresh} dashboard personal={role === 'ASSISTANT'} />,
+    patients: <PatientsPage service={patientService} refresh={refresh} dashboard={false} personal={role === 'ASSISTANT'} />,
     assignments: <AssignmentsPage key={patientId} service={patientService} patientId={patientId} refresh={refresh} />,
   }
   const page = Object.hasOwn(pages, route.path) ? pages[route.path as keyof typeof pages] : <h1>Page indisponible pour ce rôle</h1>
@@ -57,7 +57,7 @@ export default function DemoWorkspace({ actions }: { actions: React.ReactNode })
       window.location.hash = '/dashboard'
       setRoute({ path: 'dashboard', params: new URLSearchParams() })
     }}>
-      {(['ADMIN_SYS', 'ADMIN_HOSP'] as const).map(value => <option key={value} value={value}>{roleLabels[value]}</option>)}
+      {(['ADMIN_SYS', 'ADMIN_HOSP', 'ASSISTANT'] as const).map(value => <option key={value} value={value}>{roleLabels[value]}</option>)}
     </select></label>
   </div>}>
     <div className={styles.stack}>

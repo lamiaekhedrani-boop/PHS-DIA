@@ -24,3 +24,23 @@ test('Le service administratif conserve l’historique des affectations et trace
   assert.equal(sys.audit()[0].action, 'Retrait d’affectation')
   assert.equal(sys.audit()[0].target, id)
 })
+
+test('Chaque assistant accède uniquement aux dossiers dont il est le créateur', async context => {
+  const vite = await createServer({ server: { middlewareMode: true, ws: false } })
+  context.after(() => vite.close())
+  const { createPatientStore } = await vite.ssrLoadModule('/src/mocks/patients.ts')
+  const store = createPatientStore(() => [], () => {})
+  const assistant = store.forActor({ role: 'ASSISTANT', id: 'demo-3-1' })
+  const other = store.forActor({ role: 'ASSISTANT', id: 'demo-3-2' })
+  const foreign = other.list()[0]
+  const input = { firstName: 'Patient', lastName: 'Test', birthDate: '1990-01-01', sex: 'Non renseigné', information: '' }
+  assert.ok(assistant.list().every(patient => patient.createdBy === 'demo-3-1'))
+  assert.throws(() => assistant.save(input, foreign.id), /Accès refusé/)
+  assert.throws(() => assistant.assignments(foreign.id), /Accès refusé/)
+  assert.throws(() => assistant.assign(foreign.id, 'service', 's1'), /Accès refusé/)
+  assert.throws(() => assistant.removeAssignment(foreign.id, 'autre'), /Accès refusé/)
+  const id = assistant.save(input)
+  assistant.assign(id, 'service', 's1')
+  assert.equal(assistant.assignments(id)[0].targetId, 's1')
+  assert.ok(!other.list().some(patient => patient.id === id))
+})
