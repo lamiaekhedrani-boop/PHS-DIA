@@ -39,14 +39,11 @@ jobs:
       - name: Vérifier le typage
         run: npm run typecheck
 
-      - name: Exécuter les tests avec Chrome
-        run: |
-          if ! chrome_path="$(command -v google-chrome)" || [[ ! -x "$chrome_path" ]]; then
-            echo "::error::Google Chrome est requis pour les tests navigateur."
-            exit 1
-          fi
-          "$chrome_path" --version
-          PHS_DIA_CHROME="$chrome_path" npm test
+      - name: Installer Chromium et ses dépendances système
+        run: npx playwright install --with-deps --no-shell chromium
+
+      - name: Exécuter les tests avec Chromium
+        run: npm test
 
       - name: Compiler le frontend
         run: npm run build

@@ -40,7 +40,8 @@ Depuis `frontend/`, exécuter les vérifications suivantes.
 ```sh
 npm run lint
 npm run typecheck
-PHS_DIA_CHROME=/usr/bin/google-chrome npm test
+npx playwright install --no-shell chromium
+npm test
 npm run build
 npm audit --audit-level=high
 ```
@@ -49,7 +50,7 @@ Utiliser `npm run preview` pour servir le build sur `http://127.0.0.1:4173`.
 
 ## Intégration continue du frontend
 
-Le workflow **CI frontend** s’exécute pour les pull requests ciblant `main` et les pushs sur `main`. Depuis `frontend/`, le runner Ubuntu 24.04 avec Node.js 24 LTS lance `npm ci`, le lint, le typage, les tests, le build et l’audit npm. Les tests utilisent le Chrome préinstallé sur le runner. Si son exécutable est introuvable, l’étape échoue. Le workflow dispose uniquement d’un accès en lecture au contenu du dépôt et ne déclenche aucun déploiement.
+Le workflow **CI frontend** s’exécute pour les pull requests ciblant `main` et les pushs sur `main`. Depuis `frontend/`, le runner Ubuntu 24.04 avec Node.js 24 LTS lance `npm ci`, le lint, le typage, les tests, le build et l’audit npm. Le workflow installe Chromium avec Playwright. La version de Playwright est fixée dans le fichier de verrouillage npm et détermine la révision de Chromium. Le workflow dispose uniquement d’un accès en lecture au contenu du dépôt et ne déclenche aucun déploiement.
 
 Sur GitHub, ouvrir l’onglet **Actions**, sélectionner **CI frontend**, puis ouvrir l’exécution et l’étape à examiner pour consulter ses logs.
 
@@ -82,10 +83,11 @@ Le SDD décrit les autres répertoires à ajouter lorsque les fonctionnalités c
 
 L’écran d’accueil présente la navigation responsive et des exemples interactifs de saisie et de chargement. Le sélecteur « Thème » propose les modes clair, sombre et système. Le mode système suit l’apparence du navigateur. Le choix est conservé lorsque le stockage local est disponible.
 
-Le test navigateur utilise Chrome installé localement. Depuis `frontend/`, exécuter :
+Le test navigateur utilise la version de Chromium associée à Playwright. Depuis `frontend/`, exécuter les commandes suivantes après `npm ci`.
 
 ```sh
-PHS_DIA_CHROME=/usr/bin/google-chrome npm test
+npx playwright install --no-shell chromium
+npm test
 ```
 
-Le test contrôle les thèmes, le clavier, le menu mobile, les parcours des quatre rôles, le responsive (320, 768, 1280 et 1920 px dans les deux thèmes) et l’exclusion des mocks du build. Définir aussi `PHS_DIA_CAPTURE_DIR` avec le chemin d’un répertoire existant pour enregistrer les captures du design system et des quatre tableaux de bord. Le test navigateur est ignoré si `PHS_DIA_CHROME` est absent.
+Le test contrôle les thèmes, le clavier, le menu mobile, les parcours des quatre rôles, le responsive (320, 768, 1280 et 1920 px dans les deux thèmes) et l’exclusion des mocks du build. Définir aussi `PHS_DIA_CAPTURE_DIR` avec le chemin d’un répertoire existant pour enregistrer les captures du design system et des quatre tableaux de bord.
