@@ -1,7 +1,7 @@
 export type Role = 'ADMIN_SYS' | 'ADMIN_HOSP' | 'ASSISTANT' | 'MEDECIN'
 export type Actor = { role: Role; id: string }
 export type AccountInput = { username: string; email: string; firstName: string; lastName: string; role: Role }
-export type Account = AccountInput & { id: string; status: 'Actif' | 'Désactivé' | 'Verrouillé' }
+export type Account = AccountInput & { id: string; status: 'Actif' | 'Désactivé' | 'Verrouillé' | 'Synchronisation requise' }
 export type Event = { id: string; date: string; actor: string; action: string; target: string }
 export type Alert = { id: string; eventId: string; severity: 'Haute' | 'Moyenne' | 'Faible'; rule: string; handledAt?: string }
 export type Dataset = { id: string; name: string; size: number; date: string; actor: string; rows: number }

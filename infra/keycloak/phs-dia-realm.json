@@ -1,0 +1,190 @@
+{
+  "realm": "phs-dia",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": false,
+  "editUsernameAllowed": true,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 28800,
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA1",
+  "otpPolicyDigits": 6,
+  "otpPolicyPeriod": 30,
+  "otpPolicyLookAheadWindow": 1,
+  "eventsEnabled": true,
+  "eventsExpiration": 2592000,
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "fr"
+  ],
+  "defaultLocale": "fr",
+  "passwordPolicy": "length(12) and notUsername",
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMIN_SYS",
+        "composite": true,
+        "composites": {
+          "realm": [
+            "MFA_REQUIRED"
+          ]
+        }
+      },
+      {
+        "name": "ADMIN_HOSP",
+        "composite": true,
+        "composites": {
+          "realm": [
+            "MFA_REQUIRED"
+          ]
+        }
+      },
+      {
+        "name": "ASSISTANT"
+      },
+      {
+        "name": "MEDECIN"
+      },
+      {
+        "name": "MFA_REQUIRED"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "phs-web",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "${PHS_PUBLIC_ORIGIN}/"
+      ],
+      "webOrigins": [
+        "${PHS_PUBLIC_ORIGIN}"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${PHS_PUBLIC_ORIGIN}/"
+      },
+      "protocolMappers": [
+        {
+          "name": "Audience API",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "phs-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "phs-api",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": true,
+      "secret": "${KEYCLOAK_CLIENT_SECRET}"
+    }
+  ],
+  "users": [
+    {
+      "id": "66017c2b-29f2-4550-8657-19c403f14c3b",
+      "username": "${PHS_ADMIN_USERNAME}",
+      "email": "${PHS_ADMIN_EMAIL}",
+      "firstName": "Administration",
+      "lastName": "Système",
+      "enabled": true,
+      "realmRoles": [
+        "ADMIN_SYS"
+      ],
+      "requiredActions": ["UPDATE_PASSWORD"],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${PHS_ADMIN_PASSWORD}",
+          "temporary": true
+        }
+      ]
+    },
+    {
+      "username": "service-account-phs-api",
+      "enabled": true,
+      "serviceAccountClientId": "phs-api",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-realm"
+        ]
+      }
+    }
+  ],
+  "browserFlow": "PHS navigateur",
+  "authenticationFlows": [
+    {
+      "alias": "PHS navigateur",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "priority": 10,
+          "requirement": "REQUIRED",
+          "authenticatorFlow": false,
+          "userSetupAllowed": false,
+          "authenticator": "auth-username-password-form"
+        },
+        {
+          "priority": 20,
+          "requirement": "CONDITIONAL",
+          "authenticatorFlow": true,
+          "userSetupAllowed": false,
+          "flowAlias": "PHS TOTP administrateurs"
+        }
+      ]
+    },
+    {
+      "alias": "PHS TOTP administrateurs",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "priority": 10,
+          "requirement": "REQUIRED",
+          "authenticatorFlow": false,
+          "userSetupAllowed": false,
+          "authenticator": "conditional-user-role",
+          "authenticatorConfig": "PHS rôle MFA"
+        },
+        {
+          "priority": 20,
+          "requirement": "REQUIRED",
+          "authenticatorFlow": false,
+          "userSetupAllowed": false,
+          "authenticator": "auth-otp-form"
+        }
+      ]
+    }
+  ],
+  "authenticatorConfig": [
+    {
+      "alias": "PHS rôle MFA",
+      "config": {
+        "condUserRole": "MFA_REQUIRED",
+        "negate": "false"
+      }
+    }
+  ]
+}

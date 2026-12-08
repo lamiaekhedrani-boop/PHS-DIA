@@ -2,7 +2,47 @@
 
 Plateforme hospitalière sécurisée avec détection intelligente des anomalies.
 
-## Lancer le frontend
+## Lancer la pile d’authentification locale
+
+Avec Docker et Docker Compose, copier le modèle vers `.env` et renseigner les cinq secrets avec des valeurs distinctes. Utiliser `openssl rand -hex 24` pour générer chaque valeur. Choisir un identifiant et une adresse de test en minuscules pour le compte initial.
+
+```sh
+cp .env.example .env
+docker compose config --quiet
+docker compose up --build --wait
+curl --fail http://localhost:8080/health
+```
+
+Ouvrir `http://localhost:8080/`. Keycloak demande de configurer un TOTP et de remplacer le mot de passe initial. Depuis le tableau de bord de l’administrateur système, ouvrir **Comptes utilisateurs** pour créer, modifier, désactiver ou débloquer un compte. Le mot de passe temporaire généré à la création s’affiche une seule fois. Transmettre ce mot de passe par un canal sécurisé. Le déblocage efface également le verrouillage anti-bruteforce de Keycloak.
+
+Après le premier changement de mot de passe, utiliser le nouveau mot de passe avec le TOTP déjà associé au compte. La valeur `PHS_ADMIN_PASSWORD` sert à l’import initial du realm et ne met pas à jour un compte existant. Ouvrir exactement l’origine configurée dans `PHS_PUBLIC_ORIGIN` (par défaut `http://localhost:8080/`).
+
+La pile est réservée à l’exécution locale avec des identités synthétiques. Nginx publie uniquement sur la boucle locale. Pour changer le port au premier démarrage, mettre à jour `PHS_BIND_PORT` et `PHS_PUBLIC_ORIGIN` ensemble. Les deux bases PostgreSQL utilisent des comptes distincts. Le realm Keycloak et le compte initial sont importés lors de la première initialisation. Une modification du fichier `.env` sur un volume existant ne fait pas tourner les identifiants ni les secrets déjà enregistrés. Le déploiement de référence du SDD passe par HTTPS. Avec Docker Compose 2.24.4 ou plus récent, l’option suivante active TLS dans Nginx et le mode serveur de Keycloak. Renseigner `PHS_TLS_ORIGIN`, `PHS_TLS_PORT`, `PHS_TLS_CERT_FILE` et `PHS_TLS_KEY_FILE` dans `.env` avant le premier import du realm et fournir un certificat reconnu par le navigateur.
+
+```sh
+docker compose -f compose.yaml -f compose.tls.yaml up --build --wait
+```
+
+Le flux OIDC utilise Authorization Code et PKCE S256. React conserve les jetons en mémoire et propose une reconnexion à expiration. FastAPI valide la signature RS256 avec JWKS, l’émetteur, l’audience, le type du jeton et le client autorisé. Il confirme la session auprès de Keycloak et vérifie l’état et le rôle du compte en base. La gestion des comptes est réservée à `ADMIN_SYS`. Le contrat OpenAPI est accessible sur `/api/openapi.json`. Les changements de rôle révoquent les sessions existantes. L’audit PostgreSQL conserve le résultat des mutations et les refus d’accès des identités connues. En cas d’échec de synchronisation d’un changement de rôle ou d’état, réenregistrer le profil complet depuis un autre compte d’administration système. Si la création d’un compte échoue et que la compensation Keycloak échoue aussi, le compte doit être réconcilié dans Keycloak avant de relancer la création.
+
+Le backend couvre le socle des exigences EF-01 à EF-11 et les événements d’audit liés aux comptes et aux droits. Les politiques ABAC de création, d’affectation et d’auteur sont isolées dans `backend/app/core/abac.py` pour les futurs modules cliniques. Le périmètre connecté expose le profil et la gestion des comptes. Les autres parcours sont disponibles dans le frontend de démonstration.
+
+### Vérifier le socle d’authentification
+
+```sh
+cd backend
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+Le test d’intégration suivant utilise une pile de test neuve, des comptes synthétiques et le navigateur installé par Playwright. Il consomme le mot de passe initial et configure le TOTP du compte d’amorçage. Depuis la racine et après démarrage de cette pile, charger sa configuration locale avec Node.js.
+
+```sh
+node --env-file=.env --test frontend/integration/auth.mjs
+```
+
+## Lancer le frontend de démonstration
 
 Depuis la racine du dépôt, avec npm et une version compatible de Node.js (20.19+ sur la branche 20, 22.13+ sur la branche 22, ou 24+) :
 
@@ -33,7 +73,7 @@ connexions,is_anomaly
 40,1
 ```
 
-Le build de production exclut les écrans de démonstration, le sélecteur de rôle et les données synthétiques. Ses routes protégées affichent un refus d’accès jusqu’à l’intégration de l’authentification réelle. Les contrôles des services mock servent aux scénarios de démonstration. L’authentification et les contrôles RBAC et ABAC seront appliqués par Keycloak et le backend.
+Le build de production exclut les écrans de démonstration, le sélecteur de rôle et les données synthétiques. Docker active la connexion réelle avec `VITE_AUTH_ENABLED=true`. Le build autonome, sans cette option, affiche un écran d’accès protégé.
 
 Depuis `frontend/`, exécuter les vérifications suivantes.
 

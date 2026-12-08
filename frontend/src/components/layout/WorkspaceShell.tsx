@@ -5,9 +5,9 @@ import type { IconName } from '../ui/Icon'
 import styles from './WorkspaceShell.module.css'
 
 type Link = { href: string; label: string; icon: IconName }
-type Props = { account: { name: string; initials: string; role: string }; navigation: readonly Link[]; current: string; children: ReactNode }
+type Props = { account: { name: string; initials: string; role: string }; navigation: readonly Link[]; current: string; children: ReactNode; demo?: boolean; logout?: () => void }
 
-export function WorkspaceShell({ account, navigation, current, children }: Props) {
+export function WorkspaceShell({ account, navigation, current, children, demo = true, logout }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const menu = useRef<HTMLDetailsElement>(null)
   const main = useRef<HTMLElement>(null)
@@ -32,7 +32,7 @@ export function WorkspaceShell({ account, navigation, current, children }: Props
         <button type="button" className={styles.brand} aria-label="PHS-DIA, ouvrir la navigation" onClick={event => openDrawer(event.currentTarget)}><span className={styles.mark} aria-hidden="true">+</span> PHS-DIA</button>
       </div>
       <div className={styles.identity}>
-        <span className={styles.demo}>Démo <span>locale</span></span>
+        {demo && <span className={styles.demo}>Démo <span>locale</span></span>}
         <details ref={menu} className={styles.profile} onBlur={event => {
           if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
         }} onKeyDown={event => {
@@ -44,8 +44,15 @@ export function WorkspaceShell({ account, navigation, current, children }: Props
           <summary aria-label={`Menu du profil, ${account.name}, ${account.role}`}><span className={styles.avatar}>{account.initials}</span><span className={styles.profileName}><strong>{account.name}</strong><small>{account.role}</small></span><Icon name="chevron" size={16} /></summary>
           <div className={styles.profileLinks}>
             <div className={styles.profileAccount}><strong>{account.name}</strong><small>{account.role}</small></div>
-            {[['profile', 'Mon profil'], ['settings', 'Paramètres'], ['logout', 'Déconnexion']].map(([path, label]) =>
-              <a key={path} href={`#/${path}`} onClick={() => { if (menu.current) menu.current.open = false }}>{label}</a>)}
+            <a href="#/profile" onClick={() => { if (menu.current) menu.current.open = false }}>Mon profil</a>
+            {demo && <a href="#/settings" onClick={() => { if (menu.current) menu.current.open = false }}>Paramètres</a>}
+            <a href="#/logout" onClick={event => {
+              if (menu.current) menu.current.open = false
+              if (logout) {
+                event.preventDefault()
+                logout()
+              }
+            }}>Déconnexion</a>
           </div>
         </details>
       </div>

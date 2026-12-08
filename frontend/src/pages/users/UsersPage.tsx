@@ -1,7 +1,6 @@
 import { RowActions } from '../../components/ui/RowActions'
 import { SearchField } from '../../components/ui/SearchField'
 import { useState } from 'react'
-import type { SecurityService } from '../../api/security'
 import { roleLabels } from '../../auth/roles'
 import { Badge } from '../../components/ui/Badge'
 import { Button } from '../../components/ui/Button'
@@ -12,9 +11,20 @@ import { useAction } from '../../hooks/useAction'
 import type { Account, AccountInput } from '../../types/security'
 import { normalizeSearch } from '../../utils/format'
 
-export function UsersPage({ service, refresh }: { service: SecurityService; refresh: () => void }) {
+type AccountService = {
+  accounts(): readonly Account[]
+  saveAccount(input: AccountInput, id?: string): void | string | Promise<void | string>
+  setAccountStatus(id: string, status: Account['status']): void | Promise<void>
+}
+
+export function UsersPage({ service, refresh, demo = true }: {
+  service: AccountService
+  refresh: () => void | Promise<void>
+  demo?: boolean
+}) {
   const [editor, setEditor] = useState<Account | 'new'>()
-  const [confirm, setConfirm] = useState<Account>()
+  const [confirm, setConfirm] = useState<{ user: Account; deactivate: boolean }>()
+  const [temporaryPassword, setTemporaryPassword] = useState<string>()
   const [search, setSearch] = useState('')
   const { notice, pending, run } = useAction(refresh)
   return <>
@@ -28,8 +38,9 @@ export function UsersPage({ service, refresh }: { service: SecurityService; refr
         .map(user => ({ id: user.id, cells: [user.username, `${user.firstName} ${user.lastName}`, roleLabels[user.role],
           <Badge tone={user.status === 'Actif' ? 'success' : 'neutral'}>{user.status}</Badge>,
           <RowActions label={`Actions pour ${user.username}`}><Button variant="secondary" onClick={() => setEditor(user)}>Modifier</Button>
-            <Button variant="secondary" onClick={() => setConfirm(user)}>{user.status === 'Actif' ? 'Désactiver' : 'Débloquer'}</Button>
-            <a href={`#/auth?user=${encodeURIComponent(user.id)}`}>Événements</a></RowActions>] }))} />
+            {user.status !== 'Synchronisation requise' && <Button variant="secondary" onClick={() => setConfirm({ user, deactivate: user.status === 'Actif' })}>{user.status === 'Actif' ? 'Désactiver' : 'Débloquer'}</Button>}
+            {!demo && user.status === 'Actif' && <Button variant="secondary" onClick={() => setConfirm({ user, deactivate: false })}>Débloquer</Button>}
+            {demo && <a href={`#/auth?user=${encodeURIComponent(user.id)}`}>Événements</a>}</RowActions>] }))} />
     </Card>
     <Card><h2>Rôles et permissions</h2><dl>
       <dt>{roleLabels.ADMIN_SYS}</dt><dd>Comptes, sécurité, audit, alertes et modèles.</dd>
@@ -47,7 +58,13 @@ export function UsersPage({ service, refresh }: { service: SecurityService; refr
           firstName: String(data.get('firstName')).trim(), lastName: String(data.get('lastName')).trim(),
           role: data.get('role') as AccountInput['role'],
         }
-        void run(() => service.saveAccount(input, editor === 'new' ? undefined : editor.id), 'Compte enregistré.', () => setEditor(undefined))
+        void run(async () => {
+          const password = await service.saveAccount(input, editor === 'new' ? undefined : editor.id)
+          if (password) {
+            setEditor(undefined)
+            setTemporaryPassword(password)
+          }
+        }, 'Compte enregistré.', () => setEditor(undefined))
       }}>
         {([['username', 'Identifiant'], ['email', 'Adresse e-mail'], ['firstName', 'Prénom'], ['lastName', 'Nom']] as const).map(([key, label]) =>
           <Field key={key} label={label}><input name={key} required maxLength={120} pattern={key === 'email' ? undefined : '.*\\S.*'} type={key === 'email' ? 'email' : 'text'} defaultValue={editor === 'new' ? '' : editor[key]} /></Field>,
@@ -58,9 +75,14 @@ export function UsersPage({ service, refresh }: { service: SecurityService; refr
         <Button type="submit" disabled={pending}>Enregistrer le compte</Button>
       </form>
     </Modal>}
-    {confirm && <Modal title={confirm.status === 'Actif' ? 'Désactiver le compte' : 'Débloquer le compte'} close={() => setConfirm(undefined)}>
-      <p>Confirmer cette action pour {confirm.username} ?</p><Notice value={notice?.error ? notice : undefined} />
-      <Button disabled={pending} onClick={() => void run(() => service.setAccountStatus(confirm.id, confirm.status === 'Actif' ? 'Désactivé' : 'Actif'),
+    {temporaryPassword && <Modal title="Mot de passe temporaire" close={() => setTemporaryPassword(undefined)}>
+      <p>Transmettez ce mot de passe par un canal sécurisé. Keycloak demandera de le changer à la première connexion.</p>
+      <Field label="Mot de passe temporaire"><input value={temporaryPassword} readOnly /></Field>
+      <Button onClick={() => setTemporaryPassword(undefined)}>Terminer</Button>
+    </Modal>}
+    {confirm && <Modal title={confirm.deactivate ? 'Désactiver le compte' : 'Débloquer le compte'} close={() => setConfirm(undefined)}>
+      <p>Confirmer cette action pour {confirm.user.username} ?</p><Notice value={notice?.error ? notice : undefined} />
+      <Button disabled={pending} onClick={() => void run(() => service.setAccountStatus(confirm.user.id, confirm.deactivate ? 'Désactivé' : 'Actif'),
         'État du compte mis à jour.', () => setConfirm(undefined))}>Confirmer</Button>
     </Modal>}
   </>

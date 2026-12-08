@@ -6,8 +6,8 @@ import type { IconName } from './Icon'
 import { Card } from './Card'
 import styles from './Workspace.module.css'
 
-export function PageTitle({ title, description, actions }: { title: string; description: string; actions?: ReactNode }) {
-  return <header className={styles.hero}><div><h1>{title}</h1><p>{description}</p></div>{actions && <div className={styles.titleActions}>{actions}</div>}</header>
+export function PageTitle({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
+  return <header className={styles.hero}><div><h1>{title}</h1>{description && <p>{description}</p>}</div>{actions && <div className={styles.titleActions}>{actions}</div>}</header>
 }
 
 export function Metrics({ items }: { items: readonly (readonly [string, number, IconName?])[] }) {
