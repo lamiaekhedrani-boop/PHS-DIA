@@ -29,6 +29,16 @@ Les tableaux de bord, les listes et les formulaires métier partagent les mêmes
 
 La collecte Keycloak s’exécute toutes les 60 secondes. Sur un realm existant, attribuer au compte de service du client `phs-api` le rôle client `realm-management / view-events` avec un compte d’administration Keycloak autorisé. Ce droit de lecture est inclus à la première importation d’un realm. Les événements antérieurs sont collectés dans la limite de leur rétention Keycloak. La page Événements Keycloak signale si la collecte est indisponible.
 
+Un opérateur disposant d’un jeton d’administration valide peut appliquer cette attribution sans réimporter le realm. Après reconstruction du backend, fournir le jeton via l’entrée standard. La commande cible le compte de service configuré, vérifie le droit effectif avec ses identifiants existants et peut être relancée.
+
+```sh
+read -r -s phs_admin_token
+printf '%s\n' "$phs_admin_token" |
+  docker compose -p phs-dia-dev exec -T backend python -m app.modules.audit.provision
+unset phs_admin_token
+```
+
+
 Le journal métier est en ajout seul grâce aux déclencheurs PostgreSQL. Le chaînage SHA-256 se vérifie sur `GET /api/audit/integrity` avec le rôle ADMIN_SYS. La protection couvre les mutations ordinaires. Un administrateur PostgreSQL capable de modifier le schéma peut désactiver les protections. Aucun ancrage externe n’est configuré.
 
 ### Scénario de démonstration synthétique

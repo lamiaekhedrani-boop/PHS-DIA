@@ -11,3 +11,8 @@
 - [ ] Realm préexistant `phs-dia-dev`. Attribuer au compte de service de `phs-api` le rôle client `realm-management / view-events`. La pile isolée avec import neuf a validé la collecte.
 
 Les références SRS et SDD ont été relues à partir de leur extraction locale. Le SRS régit les permissions. La validation locale a couvert les quatre rôles, le JWT et le TOTP, les opérations métier et ML, les migrations, les 11 tests frontend et les 6 tests backend.
+
+## Reprise après redémarrage
+
+- Pile permanente saine sur le port 8080 et migration `0007_ml` à la tête.
+- Le compte de service existant reçoit toujours HTTP 403 sur la lecture des événements. La commande documentée permet d’attribuer et de vérifier le droit avec un jeton d’administration autorisé.
