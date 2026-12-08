@@ -12,17 +12,26 @@ import { displayDate } from '../../utils/format'
 
 const percent = new Intl.NumberFormat('fr-FR', { style: 'percent' })
 
-export function ModelsPage({ service, refresh }: { service: SecurityService; refresh: () => void }) {
+export function ModelsPage({ service, refresh }: { service: SecurityService; refresh: () => void | Promise<void> }) {
   const [decision, setDecision] = useState<{ version: number; approve: boolean }>()
   const [file, setFile] = useState<File>()
   const [dragging, setDragging] = useState(false)
   const { notice, pending, run } = useAction(refresh)
   const datasets = service.datasets()
   return <>
-    <PageTitle title="Modèles de détection" description="Importez un CSV synthétique et examinez les métriques simulées avant de décider de son activation." />
+    <PageTitle title="Modèles de détection" description="Importez un CSV synthétique et examinez les métriques avant de décider de son activation." />
     <Notice value={decision ? undefined : notice} />
     <Card><h2>Importer un dataset</h2>
       <p>CSV numérique séparé par des virgules, avec une colonne is_anomaly (0 ou 1). Limite de 2 Mo.</p>
+      {service.downloadSynthetic && <Button variant="secondary" disabled={pending} onClick={() => void run(async () => {
+        if (!service.downloadSynthetic) return
+        const url = URL.createObjectURL(await service.downloadSynthetic())
+        const link = document.createElement('a')
+        link.href = url
+        link.download = 'phs-dia-synthetique.csv'
+        link.click()
+        setTimeout(() => URL.revokeObjectURL(url), 1000)
+      }, 'Dataset synthétique téléchargé.')}>Télécharger un exemple synthétique</Button>}
       <form className={styles.stack} onSubmit={event => {
         event.preventDefault()
         const form = event.currentTarget
@@ -49,9 +58,9 @@ export function ModelsPage({ service, refresh }: { service: SecurityService; ref
     </Card>
     <Card><h2>Datasets importés</h2><DataTable label="Datasets importés" columns={['Fichier', 'Taille', 'Lignes', 'Importé le', 'Importateur', 'Action']} rows={datasets.map(item => ({
       id: item.id, cells: [item.name, `${item.size} octets`, item.rows, displayDate(item.date), item.actor,
-        <Button variant="secondary" disabled={pending} onClick={() => void run(() => service.train(item.id), 'Réentraînement simulé terminé.')}>Réentraîner</Button>],
+        <Button variant="secondary" disabled={pending} onClick={() => void run(() => service.train(item.id), service.downloadSynthetic ? 'Réentraînement terminé.' : 'Réentraînement simulé terminé.')}>Réentraîner</Button>],
     }))} /></Card>
-    <Card><h2>Historique des versions simulées</h2><DataTable label="Versions" columns={['Version', 'Dataset', 'Date', 'Exactitude (entraînement)', 'Exactitude (test)', 'État', 'Décision']} rows={service.models().map(model => ({
+    <Card><h2>Historique des versions</h2><DataTable label="Versions" columns={['Version', 'Dataset', 'Date', 'Exactitude (entraînement)', 'Exactitude (test)', 'État', 'Décision']} rows={service.models().map(model => ({
       id: String(model.version), cells: [`v${model.version}`, datasets.find(item => item.id === model.datasetId)?.name, displayDate(model.date),
         percent.format(model.train), percent.format(model.test), <Badge tone={model.status === 'Actif' ? 'success' : 'neutral'}>{model.status}</Badge>,
         model.status === 'Entraîné' && <div className={styles.actions}>

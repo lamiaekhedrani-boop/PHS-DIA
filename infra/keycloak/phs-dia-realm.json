@@ -125,7 +125,8 @@
       "clientRoles": {
         "realm-management": [
           "manage-users",
-          "view-realm"
+          "view-realm",
+          "view-events"
         ]
       }
     }

@@ -170,6 +170,49 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   await login(doctorPage, doctor.username, (await doctorCreation.json()).temporaryPassword, false)
   assert.equal((await api(doctorPage, '/users')).status(), 403)
   await verifyDashboard(doctorPage, 'Tableau de bord médical', 'MEDECIN')
+  if (process.env.PHS_TEST_BUSINESS === '1') {
+    const input = { firstName: 'Dossier', lastName: 'Synthétique', birthDate: '1980-01-01', sex: 'Autre', information: '' }
+    const creation = await api(hospitalPage, '/patients', 'POST', input)
+    assert.equal(creation.status(), 201)
+    const patient = await creation.json()
+    const path = `/patients/${patient.id}`
+    assert.equal((await api(assistantPage, path)).status(), 401)
+    assert.equal((await api(adminPage, path)).status(), 403)
+    assert.equal((await api(doctorPage, path)).status(), 403)
+    assert.equal((await api(doctorPage, `/records/${patient.id}`)).status(), 403)
+    const physician = await (await api(doctorPage, '/auth/me')).json()
+    const appointment = await api(hospitalPage, `${path}/assignments`, 'POST', { kind: 'doctor', targetId: physician.id })
+    assert.equal(appointment.status(), 201)
+    const assignment = await appointment.json()
+    const record = `/records/${patient.id}`
+    const entry = { kind: 'Observation', content: 'Entrée de démonstration synthétique' }
+    const entryCreation = await api(doctorPage, `${record}/entries`, 'POST', entry)
+    assert.equal(entryCreation.status(), 201)
+    const persisted = await entryCreation.json()
+    assert.equal((await api(hospitalPage, record)).status(), 403)
+    assert.equal((await api(doctorPage, `${record}/entries/${persisted.id}`, 'PUT', { ...entry, content: 'Observation vérifiée' })).status(), 200)
+    assert.equal((await (await api(doctorPage, record)).json()).entries[0].content, 'Observation vérifiée')
+    assert.equal((await api(hospitalPage, `${path}/assignments/${assignment.id}`, 'DELETE')).status(), 204)
+    assert.equal((await api(doctorPage, record)).status(), 403)
+    assert.equal((await (await api(adminPage, '/audit/integrity')).json()).valid, true)
+    const dataset = await api(adminPage, '/ml/datasets/synthetic.csv')
+    assert.equal(dataset.status(), 200)
+    const imported = await api(adminPage, '/ml/datasets', 'POST', { name: 'synthetique.csv', content: await dataset.text() })
+    assert.equal(imported.status(), 201)
+    const datasetId = (await imported.json()).id
+    const trained = await api(adminPage, `/ml/datasets/${datasetId}/train`, 'POST')
+    assert.equal(trained.status(), 201)
+    const version = (await trained.json()).version
+    assert.equal((await api(doctorPage, '/ml/models')).status(), 403)
+    assert.equal((await api(adminPage, `/ml/models/${version}/decision`, 'PUT', { approve: true })).status(), 204)
+    const model = (await (await api(adminPage, '/ml/models')).json()).find(item => item.version === version)
+    assert.equal(model.status, 'Actif')
+    assert.ok(model.train >= 0 && model.train <= 1)
+    assert.ok(model.test >= 0 && model.test <= 1)
+    assert.equal((await api(adminPage, '/alerts')).status(), 200)
+
+  }
+
 
 
   await adminPage.locator('summary[aria-label^="Menu du profil"]').click()

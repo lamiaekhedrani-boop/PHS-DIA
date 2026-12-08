@@ -127,3 +127,17 @@ def update(db: Session, user_id: UUID, actor: Account, request: Request, *,
     result = account(user)
     db.commit()
     return result
+
+
+def record_success(db: Session, actor: UUID, request: Request, action: str, resource: UUID):
+    repository.audit(db, actor, action, "succes", client_ip(request), resource)
+
+
+def active_doctors(db: Session) -> dict[UUID, str]:
+    doctors = db.scalars(select(User).where(User.role == Role.MEDECIN, User.active, User.synchronized))
+    return {doctor.id: f"{doctor.first_name} {doctor.last_name}" for doctor in doctors}
+
+
+def display_name(db: Session, user_id: UUID) -> str:
+    user = db.get(User, user_id)
+    return f"{user.first_name} {user.last_name}" if user else "Compte indisponible"

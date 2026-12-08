@@ -12,7 +12,7 @@ import type { Patient } from '../../types/patients'
 import { normalizeSearch } from '../../utils/format'
 import { PatientEditor } from './PatientEditor'
 
-export function PatientsPage({ service, refresh, create, patientId, personal = false }: { service: PatientService; refresh: () => void; create: boolean; patientId: string; personal?: boolean }) {
+export function PatientsPage({ service, refresh, create, patientId, personal = false }: { service: PatientService; refresh: () => void | Promise<void>; create: boolean; patientId: string; personal?: boolean }) {
   const [editor, setEditor] = useState<Patient | 'new' | undefined>(() => create ? 'new' : undefined)
   const [detail, setDetail] = useState<Patient | undefined>(() => patientId ? service.list().find(item => item.id === patientId) : undefined)
   const [search, setSearch] = useState('')
@@ -45,7 +45,7 @@ export function PatientsPage({ service, refresh, create, patientId, personal = f
     </Card>
     {editor && <PatientEditor patient={editor} close={() => setEditor(undefined)} pending={pending}
       error={<Notice value={notice?.error ? notice : undefined} />}
-      submit={input => void run(() => { service.save(input, editor === 'new' ? undefined : editor.id) }, 'Dossier enregistré.', () => setEditor(undefined))} />}
+      submit={input => void run(async () => { await service.save(input, editor === 'new' ? undefined : editor.id) }, 'Dossier enregistré.', () => setEditor(undefined))} />}
     {detail && <Modal title={`Dossier ${detail.id}`} close={() => setDetail(undefined)}>
       <dl><dt>Patient</dt><dd>{detail.firstName} {detail.lastName}</dd>
         <dt>Date de naissance</dt><dd>{new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(detail.birthDate))}</dd>

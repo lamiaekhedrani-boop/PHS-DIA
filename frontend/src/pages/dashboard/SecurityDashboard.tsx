@@ -13,7 +13,7 @@ const severity: { label: Alert['severity']; tone: 'danger' | 'warning' | 'neutra
   { label: 'Haute', tone: 'danger' }, { label: 'Moyenne', tone: 'warning' }, { label: 'Faible', tone: 'neutral' },
 ]
 
-export function SecurityDashboard({ service, accounts }: { service?: SecurityService; accounts?: ReturnType<SecurityService["accounts"]> }) {
+export function SecurityDashboard({ service, accounts, authenticationAvailable = true }: { authenticationAvailable?: boolean; service?: SecurityService; accounts?: ReturnType<SecurityService["accounts"]> }) {
   const events = (service?.events() ?? [])
   const alerts = (service?.alerts() ?? [])
   const success = events.filter(item => item.action === 'Connexion réussie').length
@@ -25,13 +25,13 @@ export function SecurityDashboard({ service, accounts }: { service?: SecuritySer
     <PageTitle title="Supervision de la sécurité" description="Suivez les accès, les événements d’authentification et les alertes." />
     <Metrics items={[
       ['Comptes actifs', (service?.accounts() ?? accounts)?.filter(item => item.status === 'Actif').length ?? '—', 'users'],
-      ['Connexions réussies', service ? success : '—', 'check'], ['Échecs de connexion', service ? events.length - success : '—', 'shield'],
+      ['Connexions réussies', service && authenticationAvailable ? success : '—', 'check'], ['Échecs de connexion', service && authenticationAvailable ? events.filter(item => item.action === 'Échec de connexion').length : '—', 'shield'],
       ['Alertes à traiter', service ? alerts.filter(item => !item.handledAt).length : '—', 'alert'],
     ]} />
     <div className={styles.panels}>
       <Card className={styles.panel}>
         <div className={styles.heading}><div><h2>Activité d’authentification</h2><p>Sept derniers jours · UTC</p></div></div>
-        {service ? <ActivityChart labels={days.map(day => day.label)} series={['Connexion réussie', 'Échec de connexion'].map(label => ({
+        {service && authenticationAvailable ? <ActivityChart labels={days.map(day => day.label)} series={['Connexion réussie', 'Échec de connexion'].map(label => ({
           label, values: days.map(day => events.filter(item => item.date.startsWith(day.key) && item.action === label).length),
         }))} /> : <p>Journal d’authentification indisponible.</p>}
       </Card>

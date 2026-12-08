@@ -1,0 +1,13 @@
+# Suivi de la mission finale PHS-DIA
+
+- [x] Checkpoint du Lot 2 et restauration du frontend dans `e860eaa`.
+- [x] Branche d’intégration `feat/complete-business-security-ml`.
+- [x] Reconstruction des images Docker et test Keycloak sur une pile isolée.
+- [x] Patients, affectations, dossiers médicaux et raccordement des pages existantes.
+- [x] Journal métier chaîné, collecte Keycloak, règles et alertes.
+- [x] CSV synthétique, Isolation Forest, inférence et décisions sur les versions.
+- [x] Documentation, scénario de démonstration et matrice SRS.
+- [x] CI GitHub consultée en lecture seule. La PR nº 4 est ouverte et ne présente aucun contrôle pour `161cb5f`.
+- [ ] Realm préexistant `phs-dia-dev`. Attribuer au compte de service de `phs-api` le rôle client `realm-management / view-events`. La pile isolée avec import neuf a validé la collecte.
+
+Les références SRS et SDD ont été relues à partir de leur extraction locale. Le SRS régit les permissions. La validation locale a couvert les quatre rôles, le JWT et le TOTP, les opérations métier et ML, les migrations, les 11 tests frontend et les 6 tests backend.

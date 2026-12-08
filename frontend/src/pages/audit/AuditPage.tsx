@@ -14,7 +14,7 @@ export function AuditPage({ service, authentication, user }: { service: Security
   const title = authentication ? 'Événements Keycloak' : 'Traçabilité métier'
   const events = authentication ? service.events() : service.audit()
   return <>
-    <PageTitle title={title} description="Filtrez le journal simulé par utilisateur, date ou action." />
+    <PageTitle title={title} description="Filtrez le journal par utilisateur, date ou action." />
     <Card>
       <div className={styles.filters}>
         <SearchField label="Utilisateur ou cible" value={search} onChange={setSearch} />
@@ -23,9 +23,9 @@ export function AuditPage({ service, authentication, user }: { service: Security
           {[...new Set(events.map(item => item.action))].sort().map(value => <option key={value}>{value}</option>)}</select></Field>
         {(search || date || action) && <Button variant="secondary" onClick={() => { setSearch(''); setDate(''); setAction('') }}>Réinitialiser</Button>}
       </div>
-      <DataTable key={JSON.stringify([search, date, action])} label={title} columns={['Date', 'Utilisateur', 'Action', 'Cible']} rows={events
+      <DataTable key={JSON.stringify([search, date, action])} label={title} columns={['Date', 'Utilisateur', 'Action', 'Cible', 'Résultat', 'Adresse IP']} rows={events
         .filter(item => (!action || item.action === action) && item.date.startsWith(date) && normalizeSearch(`${item.actor} ${item.target}`).includes(normalizeSearch(search)))
-        .map(item => ({ id: item.id, cells: [displayDate(item.date), item.actor, item.action, item.target] }))} />
+        .map(item => ({ id: item.id, cells: [displayDate(item.date), item.actor, item.action, item.target, item.result ?? '—', item.ip ?? '—'] }))} />
     </Card>
   </>
 }

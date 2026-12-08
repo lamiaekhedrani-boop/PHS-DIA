@@ -25,7 +25,23 @@ docker compose -f compose.yaml -f compose.tls.yaml up --build --wait
 
 Le flux OIDC utilise Authorization Code et PKCE S256. React conserve les jetons en mémoire et propose une reconnexion à expiration. FastAPI valide la signature RS256 avec JWKS, l’émetteur, l’audience, le type du jeton et le client autorisé. Il confirme la session auprès de Keycloak et vérifie l’état et le rôle du compte en base. La gestion des comptes est réservée à `ADMIN_SYS`. Le contrat OpenAPI est accessible sur `/api/openapi.json`. Les changements de rôle révoquent les sessions existantes. L’audit PostgreSQL conserve le résultat des mutations et les refus d’accès des identités connues. En cas d’échec de synchronisation d’un changement de rôle ou d’état, réenregistrer le profil complet depuis un autre compte d’administration système. Si la création d’un compte échoue et que la compensation Keycloak échoue aussi, le compte doit être réconcilié dans Keycloak avant de relancer la création.
 
-Le backend couvre le socle des exigences EF-01 à EF-11 et les événements d’audit liés aux comptes et aux droits. Les politiques ABAC de création, d’affectation et d’auteur sont isolées dans `backend/app/core/abac.py` pour les futurs modules cliniques. Le mode connecté réutilise les tableaux de bord et la navigation métier des quatre rôles. Le profil et les comptes utilisent l’API. Les indicateurs et les écrans dont le service manque signalent leur indisponibilité. Les données de démonstration restent réservées au serveur Vite de développement.
+Les tableaux de bord, les listes et les formulaires métier partagent les mêmes composants en démonstration et en mode connecté. En mode connecté, les comptes, patients, affectations, dossiers médicaux, journaux, alertes et modèles utilisent FastAPI et PostgreSQL.
+
+La collecte Keycloak s’exécute toutes les 60 secondes. Sur un realm existant, attribuer au compte de service du client `phs-api` le rôle client `realm-management / view-events` avec un compte d’administration Keycloak autorisé. Ce droit de lecture est inclus à la première importation d’un realm. Les événements antérieurs sont collectés dans la limite de leur rétention Keycloak. La page Événements Keycloak signale si la collecte est indisponible.
+
+Le journal métier est en ajout seul grâce aux déclencheurs PostgreSQL. Le chaînage SHA-256 se vérifie sur `GET /api/audit/integrity` avec le rôle ADMIN_SYS. La protection couvre les mutations ordinaires. Un administrateur PostgreSQL capable de modifier le schéma peut désactiver les protections. Aucun ancrage externe n’est configuré.
+
+### Scénario de démonstration synthétique
+
+1. Avec ADMIN_SYS, créer deux assistants, un administrateur hospitalier et un médecin. Remettre les mots de passe temporaires par un canal sûr et configurer le TOTP des comptes administrateurs.
+2. Avec le premier assistant, créer un patient fictif. Vérifier que le second assistant ne peut ni le lire ni le modifier. Avec l’administrateur hospitalier, affecter le patient à un service et au médecin.
+3. Avec le médecin, consulter le dossier affecté et ajouter puis modifier une observation fictive. Retirer ensuite l’affectation depuis le compte hospitalier et vérifier le refus d’accès côté médecin.
+4. Avec ADMIN_SYS, consulter la traçabilité puis télécharger l’exemple dans **Modèles de détection**. Importer le CSV et lancer le réentraînement. Examiner les exactitudes puis approuver la version. L’inférence s’applique aux nouveaux événements de connexion collectés.
+5. Dans **Alertes**, filtrer et acquitter une alerte présente. Les règles créent des alertes en cas d’échecs répétés, de forte fréquence, de connexion nocturne ou d’adresse IP inhabituelle. Elles ne désactivent aucun compte.
+
+Le CSV réel contient `failures,attempts,hour,unusual_ip,is_anomaly` et au moins cinq exemples de chaque classe. L'entraînement utilise seulement la classe normale du jeu d'entraînement, puis calcule les exactitudes sur les deux partitions stratifiées. Les datasets et les versions sont persistés. Le modèle est reconstruit à partir du dataset, de la recette déterministe et de la version de Scikit-learn épinglée. Les scores évalués sur données synthétiques servent à la démonstration.
+
+Voir la [matrice de traçabilité](docs/TRACABILITE.md) et le [suivi de mission](docs/SUIVI.md).
 
 ### Vérifier le socle d’authentification
 
@@ -39,7 +55,7 @@ python3.12 -m venv .venv
 Le test d’intégration suivant utilise une pile de test neuve, des comptes synthétiques et le navigateur installé par Playwright. Il consomme le mot de passe initial et configure le TOTP du compte d’amorçage. Depuis la racine et après démarrage de cette pile, charger sa configuration locale avec Node.js.
 
 ```sh
-node --env-file=.env --test frontend/integration/auth.mjs
+PHS_TEST_BUSINESS=1 node --env-file=.env --test frontend/integration/auth.mjs
 ```
 
 ## Lancer le frontend de démonstration

@@ -10,7 +10,7 @@ import { displayDate } from '../../utils/format'
 
 export const assignmentLabels: Record<AssignmentKind, string> = { doctor: 'Médecin', service: 'Service' }
 
-export function AssignmentsPage({ service, patientId, refresh }: { service: PatientService; patientId: string; refresh: () => void }) {
+export function AssignmentsPage({ service, patientId, refresh }: { service: PatientService; patientId: string; refresh: () => void | Promise<void> }) {
   const [kind, setKind] = useState<AssignmentKind>('doctor')
   const [edit, setEdit] = useState<Assignment>()
   const [remove, setRemove] = useState<Assignment>()

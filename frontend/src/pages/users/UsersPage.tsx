@@ -40,7 +40,7 @@ export function UsersPage({ service, refresh, demo = true }: {
           <RowActions label={`Actions pour ${user.username}`}><Button variant="secondary" onClick={() => setEditor(user)}>Modifier</Button>
             {user.status !== 'Synchronisation requise' && <Button variant="secondary" onClick={() => setConfirm({ user, deactivate: user.status === 'Actif' })}>{user.status === 'Actif' ? 'Désactiver' : 'Débloquer'}</Button>}
             {!demo && user.status === 'Actif' && <Button variant="secondary" onClick={() => setConfirm({ user, deactivate: false })}>Débloquer</Button>}
-            {demo && <a href={`#/auth?user=${encodeURIComponent(user.id)}`}>Événements</a>}</RowActions>] }))} />
+            {<a href={`#/auth?user=${encodeURIComponent(user.id)}`}>Événements</a>}</RowActions>] }))} />
     </Card>
     <Card><h2>Rôles et permissions</h2><dl>
       <dt>{roleLabels.ADMIN_SYS}</dt><dd>Comptes, sécurité, audit, alertes et modèles.</dd>
