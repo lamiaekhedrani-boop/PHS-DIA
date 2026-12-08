@@ -141,6 +141,28 @@
       "authenticationExecutions": [
         {
           "priority": 10,
+          "requirement": "ALTERNATIVE",
+          "authenticatorFlow": false,
+          "userSetupAllowed": false,
+          "authenticator": "auth-cookie"
+        },
+        {
+          "priority": 20,
+          "requirement": "ALTERNATIVE",
+          "authenticatorFlow": true,
+          "userSetupAllowed": false,
+          "flowAlias": "PHS formulaire"
+        }
+      ]
+    },
+    {
+      "alias": "PHS formulaire",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "priority": 10,
           "requirement": "REQUIRED",
           "authenticatorFlow": false,
           "userSetupAllowed": false,

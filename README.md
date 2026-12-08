@@ -23,7 +23,7 @@ La pile est réservée à l’exécution locale avec des identités synthétique
 docker compose -f compose.yaml -f compose.tls.yaml up --build --wait
 ```
 
-Le flux OIDC utilise Authorization Code et PKCE S256. React conserve les jetons en mémoire et propose une reconnexion à expiration. FastAPI valide la signature RS256 avec JWKS, l’émetteur, l’audience, le type du jeton et le client autorisé. Il confirme la session auprès de Keycloak et vérifie l’état et le rôle du compte en base. La gestion des comptes est réservée à `ADMIN_SYS`. Le contrat OpenAPI est accessible sur `/api/openapi.json`. Les changements de rôle révoquent les sessions existantes. L’audit PostgreSQL conserve le résultat des mutations et les refus d’accès des identités connues. En cas d’échec de synchronisation d’un changement de rôle ou d’état, réenregistrer le profil complet depuis un autre compte d’administration système. Si la création d’un compte échoue et que la compensation Keycloak échoue aussi, le compte doit être réconcilié dans Keycloak avant de relancer la création.
+Le flux OIDC utilise Authorization Code et PKCE S256. React conserve les jetons en mémoire et renouvelle le jeton d’accès à l’approche de son expiration avant une requête API. Le rechargement restaure la session via le cookie SSO de Keycloak et retrouve la route demandée. Un onglet laissé inactif ne déclenche pas de renouvellement périodique. À expiration ou révocation de la session, l’interface propose une reconnexion. FastAPI valide la signature RS256 avec JWKS, l’émetteur, l’audience, le type du jeton et le client autorisé. Il confirme la session auprès de Keycloak et vérifie l’état et le rôle du compte en base. La gestion des comptes est réservée à `ADMIN_SYS`. Le contrat OpenAPI est accessible sur `/api/openapi.json`. Les changements de rôle révoquent les sessions existantes. L’audit PostgreSQL conserve le résultat des mutations et les refus d’accès des identités connues. En cas d’échec de synchronisation d’un changement de rôle ou d’état, réenregistrer le profil complet depuis un autre compte d’administration système. Si la création d’un compte échoue et que la compensation Keycloak échoue aussi, le compte doit être réconcilié dans Keycloak avant de relancer la création.
 
 Les tableaux de bord, les listes et les formulaires métier partagent les mêmes composants en démonstration et en mode connecté. En mode connecté, les comptes, patients, affectations, dossiers médicaux, journaux, alertes et modèles utilisent FastAPI et PostgreSQL.
 
@@ -40,6 +40,19 @@ unset phs_admin_token
 
 
 Le journal métier est en ajout seul grâce aux déclencheurs PostgreSQL. Le chaînage SHA-256 se vérifie sur `GET /api/audit/integrity` avec le rôle ADMIN_SYS. La protection couvre les mutations ordinaires. Un administrateur PostgreSQL capable de modifier le schéma peut désactiver les protections. Aucun ancrage externe n’est configuré.
+
+### Session SSO et realms déjà importés
+
+Le flux navigateur utilise Cookie et Formulaire comme alternatives. Le formulaire requiert identifiant et mot de passe, puis le TOTP si le compte hérite de `MFA_REQUIRED`. Le SSO du realm expire après 30 minutes d’inactivité ou 8 heures au maximum. Le jeton d’accès dure 5 minutes. L’état de navigation dans `sessionStorage` contient seulement la route et le marqueur de déconnexion, en plus des paramètres transitoires de corrélation OIDC gérés par l’adaptateur.
+
+Pour mettre à niveau un realm déjà importé, utiliser un jeton d’administration Keycloak autorisé. L’outil crée et configure le nouveau flux avant de lier le realm, puis conserve l’ancien flux. Le mode HTTPS est requis hors développement local.
+
+```sh
+read -r -s phs_admin_token
+printf '%s\n' "$phs_admin_token" |
+  docker compose -p phs-dia-dev exec -T backend python -m app.modules.auth.provision_sso
+unset phs_admin_token
+```
 
 ### Scénario de démonstration synthétique
 

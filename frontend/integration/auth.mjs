@@ -3,7 +3,7 @@ import { Buffer } from 'node:buffer'
 import { createHmac, randomBytes } from 'node:crypto'
 import process from 'node:process'
 import test from 'node:test'
-import { URL } from 'node:url'
+import { URL, URLSearchParams } from 'node:url'
 import { chromium } from 'playwright'
 
 const base = process.env.PHS_PUBLIC_ORIGIN || 'http://localhost:8080'
@@ -71,7 +71,11 @@ async function login(page, username, initialPassword, requiresMfa) {
 
 test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes', { timeout: 90000 }, async context => {
   assert.ok(admin && password, 'Fournissez les identifiants initiaux d’une pile de test neuve.')
-  const browser = await chromium.launch({ channel: 'chromium' })
+  const certificate = process.env.PHS_TEST_CERTIFICATE_SPKI
+  const browser = await chromium.launch({
+    channel: 'chromium',
+    ...(certificate ? { args: [`--ignore-certificate-errors-spki-list=${certificate}`] } : {}),
+  })
   context.after(() => browser.close())
   async function verifyDashboard(page, title, role) {
     await page.getByRole('heading', { name: title, exact: true }).waitFor()
@@ -83,7 +87,46 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
       await page.setViewportSize({ width: 320, height: 900 })
     }
   }
-  const adminPage = await browser.newPage({ viewport: { width: 320, height: 900 } })
+  async function verifyRestoration(page) {
+    const route = '/#/profile'
+    const profile = page.getByRole('heading', { name: 'Mon profil', exact: true })
+    await page.goto(base + route)
+    await profile.waitFor()
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await page.reload()
+      await profile.waitFor()
+      assert.equal(new URL(page.url()).hash, '#/profile')
+    }
+    const sibling = await page.context().newPage()
+    await sibling.goto(base + route)
+    await sibling.getByRole('heading', { name: 'Mon profil', exact: true }).waitFor()
+    assert.equal(new URL(sibling.url()).hash, '#/profile')
+    for (const current of [page, sibling]) {
+      const persisted = await current.evaluate(`(() => {
+        const values = [...Object.values(localStorage), ...Object.values(sessionStorage)]
+        return values.some(value => /(?:access_token|refresh_token|id_token|eyJ[\\w-]+\\.eyJ[\\w-]+\\.)/.test(value))
+      })()`)
+      assert.equal(persisted, false)
+    }
+    if (process.env.PHS_TEST_SHORT_TOKEN === '1') {
+      await page.bringToFront()
+      await page.waitForTimeout(7000)
+      const refreshed = page.waitForResponse(response => response.ok()
+        && new URL(response.url()).pathname.endsWith('/protocol/openid-connect/token')
+        && new URLSearchParams(response.request().postData() ?? '').get('grant_type') === 'refresh_token',
+      { timeout: 12_000 })
+      await page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+      await refreshed
+      await profile.waitFor()
+    }
+    const cookies = await page.context().cookies(base + '/iam/realms/phs-dia/')
+    const identity = cookies.find(cookie => cookie.name === 'KEYCLOAK_IDENTITY')
+    assert.ok(identity?.httpOnly, 'Le cookie SSO d’identité doit être HttpOnly.')
+    if (base.startsWith('https:')) assert.equal(identity.secure, true)
+    assert.ok(['Lax', 'Strict', 'None'].includes(identity.sameSite))
+    return sibling
+  }
+  const adminPage = await (await browser.newContext({ viewport: { width: 320, height: 900 } })).newPage()
   const tokens = new WeakMap()
   function observeToken(page) {
     page.on('response', async response => {
@@ -93,7 +136,17 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
     })
   }
   async function api(page, path, method = 'GET', data) {
-    const token = tokens.get(page)
+    let token = tokens.get(page)
+    if (token && process.env.PHS_TEST_SHORT_TOKEN === '1') {
+      const expiry = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString()).exp
+      if (expiry - Date.now() / 1000 < 8 && await page.locator('summary[aria-label^="Menu du profil"]').count()) {
+        const verified = page.waitForResponse(response => new URL(response.url()).pathname === '/api/auth/me')
+        await page.bringToFront()
+        await page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+        await verified
+        token = tokens.get(page)
+      }
+    }
     assert.ok(token, 'Un jeton OIDC doit avoir été émis.')
     return page.request.fetch(`${base}/api${path}`, {
       method, data, headers: { Authorization: `Bearer ${token}` },
@@ -111,7 +164,19 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   assert.equal((await adminPage.request.get(`${base}/api/users`)).status(), 401)
   observeToken(adminPage)
   await login(adminPage, admin, password, true)
+  if (process.env.PHS_TEST_SESSION_MAX_SECONDS) {
+    // Pile dédiée : le délai est appliqué par Keycloak, pas par une horloge simulée.
+    const seconds = Number(process.env.PHS_TEST_SESSION_MAX_SECONDS)
+    assert.ok(Number.isInteger(seconds) && seconds > 0 && seconds <= 45)
+    await adminPage.waitForTimeout((seconds + 2) * 1000)
+    await adminPage.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    await adminPage.getByRole('button', { name: 'Se connecter' }).waitFor()
+    assert.equal((await api(adminPage, '/auth/me')).status(), 401)
+    return
+  }
+
   await verifyDashboard(adminPage, 'Supervision de la sécurité', 'ADMIN_SYS')
+  const adminSibling = await verifyRestoration(adminPage)
   await noOverflow(adminPage)
   await adminPage.getByRole('button', { name: 'Ouvrir la navigation', exact: true }).click()
   await adminPage.getByRole('navigation', { name: 'Espace métier' }).getByRole('link', { name: 'Comptes', exact: true }).click()
@@ -139,10 +204,11 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   const created = (await list.json()).find(user => user.username === assistant.username)
   assert.ok(created)
 
-  const assistantPage = await browser.newPage()
+  const assistantPage = await (await browser.newContext()).newPage()
   observeToken(assistantPage)
   await login(assistantPage, assistant.username, temporaryPassword, false)
   await verifyDashboard(assistantPage, 'Mon tableau de bord administratif', 'ASSISTANT')
+  await (await verifyRestoration(assistantPage)).close()
   assert.equal((await api(assistantPage, '/users')).status(), 403)
   await assistantPage.goto(`${base}/#/users`)
   await assistantPage.getByRole('heading', { name: 'Page indisponible' }).waitFor()
@@ -156,20 +222,22 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   const hospital = { ...assistant, username: `hopital-${suffix}`, email: `hopital-${suffix}@example.org`, role: 'ADMIN_HOSP' }
   const hospitalCreation = await api(adminPage, '/users', 'POST', hospital)
   assert.equal(hospitalCreation.status(), 201)
-  const hospitalPage = await browser.newPage()
+  const hospitalPage = await (await browser.newContext()).newPage()
   observeToken(hospitalPage)
   await login(hospitalPage, hospital.username, (await hospitalCreation.json()).temporaryPassword, true)
   assert.equal((await api(hospitalPage, '/users')).status(), 403)
   await verifyDashboard(hospitalPage, 'Tableau de bord hospitalier', 'ADMIN_HOSP')
+  await (await verifyRestoration(hospitalPage)).close()
 
   const doctor = { ...assistant, username: `medecin-${suffix}`, email: `medecin-${suffix}@example.org`, role: 'MEDECIN' }
   const doctorCreation = await api(adminPage, '/users', 'POST', doctor)
   assert.equal(doctorCreation.status(), 201)
-  const doctorPage = await browser.newPage()
+  const doctorPage = await (await browser.newContext()).newPage()
   observeToken(doctorPage)
   await login(doctorPage, doctor.username, (await doctorCreation.json()).temporaryPassword, false)
   assert.equal((await api(doctorPage, '/users')).status(), 403)
   await verifyDashboard(doctorPage, 'Tableau de bord médical', 'MEDECIN')
+  await (await verifyRestoration(doctorPage)).close()
   if (process.env.PHS_TEST_BUSINESS === '1') {
     const input = { firstName: 'Dossier', lastName: 'Synthétique', birthDate: '1980-01-01', sex: 'Autre', information: '' }
     const creation = await api(hospitalPage, '/patients', 'POST', input)
@@ -215,8 +283,17 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
 
 
 
+  const activeDoctor = await (await api(doctorPage, '/auth/me')).json()
+  const changed = await api(adminPage, `/users/${activeDoctor.id}`, 'PUT', { ...doctor, role: 'ASSISTANT' })
+  assert.equal(changed.status(), 200)
+  assert.equal((await api(doctorPage, '/auth/me')).status(), 401)
+  await doctorPage.bringToFront()
+  await doctorPage.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+  await doctorPage.getByRole('button', { name: 'Se connecter' }).waitFor()
+
   await adminPage.locator('summary[aria-label^="Menu du profil"]').click()
   await adminPage.getByRole('link', { name: 'Déconnexion' }).click()
   await adminPage.getByRole('button', { name: 'Se connecter' }).waitFor()
+  await adminSibling.getByRole('button', { name: 'Se connecter' }).waitFor()
   assert.equal((await api(adminPage, '/auth/me')).status(), 401)
 })

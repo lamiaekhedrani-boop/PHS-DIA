@@ -16,3 +16,10 @@ Les références SRS et SDD ont été relues à partir de leur extraction locale
 
 - Pile permanente saine sur le port 8080 et migration `0007_ml` à la tête.
 - Le compte de service existant reçoit toujours HTTP 403 sur la lecture des événements. La commande documentée permet d’attribuer et de vérifier le droit avec un jeton d’administration autorisé.
+
+
+## Sessions Keycloak
+
+- Le realm permanent est lié au flux `PHS navigateur SSO`. Le flux précédent est conservé.
+- Le formulaire conserve le contrôle TOTP des deux rôles administrateurs. Le cookie SSO permet de reprendre l’authentification et la route sans formulaire à chaque rechargement.
+- Les jetons restent en mémoire. Le renouvellement est partagé entre les requêtes concurrentes et un onglet laissé inactif ne prolonge pas la session.

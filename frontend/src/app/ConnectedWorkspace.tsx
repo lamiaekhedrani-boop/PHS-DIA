@@ -75,7 +75,6 @@ export default function ConnectedWorkspace() {
       setBusinessError('')
       setMessage('Votre session a expiré. Veuillez vous reconnecter.')
     }
-    session.onTokenExpired = () => { void session.clearToken() }
     session.onAuthLogout = endSession
     window.addEventListener('hashchange', updatePath)
     void initializeSession().then(async authenticated => {
@@ -95,6 +94,18 @@ export default function ConnectedWorkspace() {
       window.removeEventListener('hashchange', updatePath)
     }
   }, [])
+
+  useEffect(() => {
+    if (!account) return
+    // Un onglet inactif ne prolonge pas la durée de vie SSO.
+    const verify = () => {
+      if (document.visibilityState === 'visible') void fetchIdentity().catch(() => undefined)
+    }
+    document.addEventListener('visibilitychange', verify)
+    return () => {
+      document.removeEventListener('visibilitychange', verify)
+    }
+  }, [account])
 
   const admin = account?.role === 'ADMIN_SYS'
 
