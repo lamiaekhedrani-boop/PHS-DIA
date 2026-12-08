@@ -1,3 +1,4 @@
+import { ModelComparison } from './ModelComparison'
 import { useState } from 'react'
 import type { SecurityService } from '../../api/security'
 import { Icon } from '../../components/ui/Icon'
@@ -18,6 +19,10 @@ export function ModelsPage({ service, refresh }: { service: SecurityService; ref
   const [dragging, setDragging] = useState(false)
   const { notice, pending, run } = useAction(refresh)
   const datasets = service.datasets()
+  const models = service.models()
+  const active = models.find(model => model.status === 'Actif')
+  const [comparison, setComparison] = useState<number>()
+  const selected = models.find(model => model.version === comparison) ?? models.find(model => model.evaluation)
   return <>
     <PageTitle title="Modèles de détection" description="Importez un CSV synthétique et examinez les métriques avant de décider de son activation." />
     <Notice value={decision ? undefined : notice} />
@@ -60,16 +65,26 @@ export function ModelsPage({ service, refresh }: { service: SecurityService; ref
       id: item.id, cells: [item.name, `${item.size} octets`, item.rows, displayDate(item.date), item.actor,
         <Button variant="secondary" disabled={pending} onClick={() => void run(() => service.train(item.id), service.downloadSynthetic ? 'Réentraînement terminé.' : 'Réentraînement simulé terminé.')}>Réentraîner</Button>],
     }))} /></Card>
-    <Card><h2>Historique des versions</h2><DataTable label="Versions" columns={['Version', 'Dataset', 'Date', 'Exactitude (entraînement)', 'Exactitude (test)', 'État', 'Décision']} rows={service.models().map(model => ({
+    <Card><h2>Historique des versions</h2>
+      <p>{active ? `Modèle actif : v${active.version}` : 'Aucun modèle actif.'}</p><DataTable label="Versions" columns={['Version', 'Dataset', 'Date', 'Exactitude (entraînement)', 'Exactitude (test)', 'État', 'Décision']} rows={models.map(model => ({
       id: String(model.version), cells: [`v${model.version}`, datasets.find(item => item.id === model.datasetId)?.name, displayDate(model.date),
         percent.format(model.train), percent.format(model.test), <Badge tone={model.status === 'Actif' ? 'success' : 'neutral'}>{model.status}</Badge>,
-        model.status === 'Entraîné' && <div className={styles.actions}>
-          <Button onClick={() => setDecision({ version: model.version, approve: true })}>Valider</Button>
-          <Button variant="secondary" onClick={() => setDecision({ version: model.version, approve: false })}>Rejeter</Button>
+        <div className={styles.actions}>
+          {model.evaluation && <Button variant="secondary" onClick={() => setComparison(model.version)}>Évaluation</Button>}
+          {model.status === 'Entraîné' && <>
+            <Button disabled={Boolean(service.downloadSynthetic && (!model.evaluation || model.evaluation.activeVersion !== (active?.version ?? null)))}
+              onClick={() => setDecision({ version: model.version, approve: true })}>{service.downloadSynthetic ? 'Approuver' : 'Valider'}</Button>
+            <Button variant="secondary" onClick={() => setDecision({ version: model.version, approve: false })}>Rejeter</Button>
+          </>}
         </div>],
     }))} /></Card>
+    {selected?.evaluation && <>
+      {selected.status === 'Entraîné' && selected.evaluation.activeVersion !== (active?.version ?? null)
+        && <Notice value={{ error: true, message: 'Le modèle actif a changé depuis cette comparaison. Réentraînez le candidat avant de l’approuver.' }} />}
+      <ModelComparison version={selected.version} evaluation={selected.evaluation} />
+    </>}
     {decision && <Modal title={`${decision.approve ? 'Valider' : 'Rejeter'} la version v${decision.version}`} close={() => setDecision(undefined)}>
-      <p>{decision.approve ? 'Cette version remplacera le modèle actif dans la simulation.' : 'Cette version sera conservée dans l’historique avec le statut Rejeté.'}</p>
+      <p>{decision.approve ? (service.downloadSynthetic ? 'Cette version remplacera le modèle actif après confirmation.' : 'Cette version remplacera le modèle actif dans la simulation.') : 'Cette version sera conservée dans l’historique avec le statut Rejeté.'}</p>
       <Notice value={notice?.error ? notice : undefined} /><Button disabled={pending} onClick={() => void run(
         () => service.decide(decision.version, decision.approve), 'Décision enregistrée.', () => setDecision(undefined),
       )}>Confirmer la décision</Button>

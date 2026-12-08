@@ -1,6 +1,7 @@
+from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Request, Response
+from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import BaseModel, Field
 
 from app.core.database import get_db
@@ -26,8 +27,8 @@ def datasets(db=Depends(get_db)):
 
 
 @router.get("/datasets/synthetic.csv")
-def synthetic():
-    return Response(synthetic_csv(), media_type="text/csv", headers={
+def synthetic(seed: Annotated[int, Query(ge=0, le=4294967295)] = 42):
+    return Response(synthetic_csv(seed), media_type="text/csv", headers={
         "Content-Disposition": 'attachment; filename="phs-dia-synthetique.csv"',
     })
 

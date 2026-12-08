@@ -21,6 +21,7 @@ models = Table(
     Column("train", Double, nullable=False),
     Column("test", Double, nullable=False),
     Column("status", Text, nullable=False),
+    Column("evaluation", JSONB),
     CheckConstraint("status IN ('Entraîné', 'Actif', 'Archivé', 'Rejeté')"),
     Index("uq_ml_active", "status", unique=True, postgresql_where=text("status = 'Actif'")),
 )

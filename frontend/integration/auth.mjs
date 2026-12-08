@@ -278,6 +278,45 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
     assert.ok(model.train >= 0 && model.train <= 1)
     assert.ok(model.test >= 0 && model.test <= 1)
     assert.equal((await api(adminPage, '/alerts')).status(), 200)
+    if (process.env.PHS_TEST_ML_COMPARISON === '1') {
+      const other = await api(adminPage, '/ml/datasets/synthetic.csv?seed=43')
+      const importedOther = await api(adminPage, '/ml/datasets', 'POST', { name: 'candidat.csv', content: await other.text() })
+      assert.equal(importedOther.status(), 201)
+      const otherId = (await importedOther.json()).id
+      async function trainCandidate() {
+        const response = await api(adminPage, `/ml/datasets/${otherId}/train`, 'POST')
+        assert.equal(response.status(), 201)
+        return (await response.json()).version
+      }
+      const rejected = await trainCandidate()
+      const stale = await trainCandidate()
+      const approved = await trainCandidate()
+      const candidates = await (await api(adminPage, '/ml/models')).json()
+      const evaluation = candidates.find(item => item.version === approved).evaluation
+      assert.equal(evaluation.activeVersion, version)
+      assert.match(evaluation.benchmark.sha256, /^[a-f0-9]{64}$/)
+      assert.equal(evaluation.benchmark.active.normal, evaluation.benchmark.candidate.normal)
+      assert.equal(evaluation.benchmark.active.anomaly, evaluation.benchmark.candidate.anomaly)
+      await adminPage.goto(`${base}/#/models`)
+      await adminPage.getByRole('heading', { name: `Évaluation de la version ${approved}` }).waitFor()
+      await adminPage.getByRole('table', { name: 'Métriques et matrices de confusion' }).waitFor()
+      await noOverflow(adminPage)
+      assert.equal((await api(adminPage, `/ml/models/${rejected}/decision`, 'PUT', { approve: false })).status(), 204)
+      assert.equal((await api(adminPage, `/ml/models/${approved}/decision`, 'PUT', { approve: true })).status(), 204)
+      assert.equal((await api(adminPage, `/ml/models/${stale}/decision`, 'PUT', { approve: true })).status(), 409)
+      const statuses = await (await api(adminPage, '/ml/models')).json()
+      assert.deepEqual(statuses.filter(item => item.status === 'Actif').map(item => item.version), [approved])
+      assert.equal(statuses.find(item => item.version === version).status, 'Archivé')
+      assert.equal(statuses.find(item => item.version === rejected).status, 'Rejeté')
+      assert.equal((await api(doctorPage, '/alerts')).status(), 403)
+      const alerts = await (await api(adminPage, '/alerts')).json()
+      const alert = alerts.find(item => !item.handledAt)
+      assert.ok(alert, 'La pile isolée doit contenir une alerte de test.')
+      assert.equal((await api(doctorPage, `/alerts/${alert.id}/acknowledge`, 'PUT')).status(), 403)
+      assert.equal((await api(adminPage, `/alerts/${alert.id}/acknowledge`, 'PUT')).status(), 204)
+      assert.ok((await (await api(adminPage, `/alerts/${alert.id}`)).json()).handledAt)
+      assert.equal((await (await api(adminPage, '/audit/integrity')).json()).valid, true)
+    }
 
   }
 

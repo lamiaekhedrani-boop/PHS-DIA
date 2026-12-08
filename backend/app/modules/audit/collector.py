@@ -23,7 +23,7 @@ def normalize(raw):
 def collect():
     with Session(engine()) as db:
         if not db.scalar(text("SELECT pg_try_advisory_xact_lock(7311408)")):
-            return
+            return False
         latest = db.scalar(text("SELECT max(occurred_at) FROM auth_events"))
         cutoff = (latest or datetime.now(timezone.utc) - timedelta(days=30)) - timedelta(days=1)
         with Keycloak() as iam:
@@ -46,6 +46,7 @@ def collect():
             if inserted:
                 detection.evaluate(db, event)
         db.commit()
+        return True
 
 
 last_success: datetime | None = None
@@ -53,8 +54,8 @@ last_success: datetime | None = None
 
 def run_collection():
     global last_success
-    collect()
-    last_success = datetime.now(timezone.utc)
+    if collect():
+        last_success = datetime.now(timezone.utc)
 
 
 def available() -> bool:

@@ -62,9 +62,9 @@ unset phs_admin_token
 4. Avec ADMIN_SYS, consulter la traçabilité puis télécharger l’exemple dans **Modèles de détection**. Importer le CSV et lancer le réentraînement. Examiner les exactitudes puis approuver la version. L’inférence s’applique aux nouveaux événements de connexion collectés.
 5. Dans **Alertes**, filtrer et acquitter une alerte présente. Les règles créent des alertes en cas d’échecs répétés, de forte fréquence, de connexion nocturne ou d’adresse IP inhabituelle. Elles ne désactivent aucun compte.
 
-Le CSV réel contient `failures,attempts,hour,unusual_ip,is_anomaly` et au moins cinq exemples de chaque classe. L'entraînement utilise seulement la classe normale du jeu d'entraînement, puis calcule les exactitudes sur les deux partitions stratifiées. Les datasets et les versions sont persistés. Le modèle est reconstruit à partir du dataset, de la recette déterministe et de la version de Scikit-learn épinglée. Les scores évalués sur données synthétiques servent à la démonstration.
+Le CSV réel contient `failures,attempts,hour,unusual_ip,is_anomaly` et au moins cinq exemples de chaque classe. L’entraînement v2 ignore les étiquettes et regroupe les vecteurs identiques avant la séparation. Un benchmark commun versionné compare le candidat à l’actif. Les datasets et les versions sont persistés. Le modèle est reconstruit à partir du dataset, de la recette déterministe et de la version de Scikit-learn épinglée. Les scores évalués sur données synthétiques servent à la démonstration.
 
-Voir la [matrice de traçabilité](docs/TRACABILITE.md) et le [suivi de mission](docs/SUIVI.md).
+Voir le [guide ML et sécurité](docs/ML_SECURITY_TECHNICAL_GUIDE.md), le [protocole d’évaluation](docs/ML_EVALUATION_PROTOCOL.md), la [matrice de traçabilité](docs/TRACABILITE.md) et le [suivi de mission](docs/SUIVI.md).
 
 ### Vérifier le socle d’authentification
 

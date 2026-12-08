@@ -1,7 +1,10 @@
+import logging
 from uuid import uuid4
 
 from sqlalchemy import text
 from app.modules.ml import service as ml
+
+logger = logging.getLogger(__name__)
 
 
 def features(db, event):
@@ -39,7 +42,11 @@ def evaluate(db, event):
         add_alert(db, event["id"], "Connexion nocturne (UTC)", "Faible")
     if event["kind"] == "LOGIN" and values["unusual_ip"]:
         add_alert(db, event["id"], "Adresse IP inhabituelle", "Moyenne")
-    inference = ml.infer(db, values)
+    try:
+        inference = ml.infer(db, values)
+    except ValueError:
+        logger.warning("Modèle actif incompatible lors de l’inférence.")
+        return
     if inference is not None:
         version, score = inference
         db.execute(text("UPDATE auth_events SET model_score = :score WHERE id = :id"),
