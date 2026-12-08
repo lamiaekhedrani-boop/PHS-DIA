@@ -45,7 +45,7 @@ async function login(page, username, initialPassword, requiresMfa) {
   const newPassword = page.locator('#password-new')
   const enrollment = page.locator('#kc-totp-secret-key')
   const enrollmentLink = page.locator('#mode-manual')
-  const dashboard = page.getByRole('heading', { name: 'Tableau de bord' })
+  const dashboard = page.getByRole('heading', { name: /Supervision de la sécurité|Tableau de bord hospitalier|Mon tableau de bord administratif|Tableau de bord médical/ })
   let enrolled = false
   for (let step = 0; step < 4; step++) {
     await newPassword.or(enrollment).or(enrollmentLink).or(dashboard).first().waitFor()
@@ -73,6 +73,16 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   assert.ok(admin && password, 'Fournissez les identifiants initiaux d’une pile de test neuve.')
   const browser = await chromium.launch({ channel: 'chromium' })
   context.after(() => browser.close())
+  async function verifyDashboard(page, title, role) {
+    await page.getByRole('heading', { name: title, exact: true }).waitFor()
+    await page.setViewportSize({ width: 320, height: 900 })
+    await noOverflow(page)
+    if (process.env.PHS_DIA_CAPTURE_DIR) {
+      await page.setViewportSize({ width: 1280, height: 900 })
+      await page.screenshot({ path: `${process.env.PHS_DIA_CAPTURE_DIR}/${role}.png`, fullPage: true })
+      await page.setViewportSize({ width: 320, height: 900 })
+    }
+  }
   const adminPage = await browser.newPage({ viewport: { width: 320, height: 900 } })
   const tokens = new WeakMap()
   function observeToken(page) {
@@ -101,8 +111,10 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   assert.equal((await adminPage.request.get(`${base}/api/users`)).status(), 401)
   observeToken(adminPage)
   await login(adminPage, admin, password, true)
+  await verifyDashboard(adminPage, 'Supervision de la sécurité', 'ADMIN_SYS')
   await noOverflow(adminPage)
-  await adminPage.getByRole('link', { name: 'Gérer les comptes utilisateurs' }).click()
+  await adminPage.getByRole('button', { name: 'Ouvrir la navigation', exact: true }).click()
+  await adminPage.getByRole('navigation', { name: 'Espace métier' }).getByRole('link', { name: 'Comptes', exact: true }).click()
   await adminPage.getByRole('heading', { name: 'Comptes utilisateurs' }).waitFor()
   await adminPage.getByRole('cell', { name: admin, exact: true }).waitFor()
   for (const colorScheme of ['light', 'dark']) {
@@ -130,6 +142,7 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   const assistantPage = await browser.newPage()
   observeToken(assistantPage)
   await login(assistantPage, assistant.username, temporaryPassword, false)
+  await verifyDashboard(assistantPage, 'Mon tableau de bord administratif', 'ASSISTANT')
   assert.equal((await api(assistantPage, '/users')).status(), 403)
   await assistantPage.goto(`${base}/#/users`)
   await assistantPage.getByRole('heading', { name: 'Page indisponible' }).waitFor()
@@ -147,6 +160,17 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   observeToken(hospitalPage)
   await login(hospitalPage, hospital.username, (await hospitalCreation.json()).temporaryPassword, true)
   assert.equal((await api(hospitalPage, '/users')).status(), 403)
+  await verifyDashboard(hospitalPage, 'Tableau de bord hospitalier', 'ADMIN_HOSP')
+
+  const doctor = { ...assistant, username: `medecin-${suffix}`, email: `medecin-${suffix}@example.org`, role: 'MEDECIN' }
+  const doctorCreation = await api(adminPage, '/users', 'POST', doctor)
+  assert.equal(doctorCreation.status(), 201)
+  const doctorPage = await browser.newPage()
+  observeToken(doctorPage)
+  await login(doctorPage, doctor.username, (await doctorCreation.json()).temporaryPassword, false)
+  assert.equal((await api(doctorPage, '/users')).status(), 403)
+  await verifyDashboard(doctorPage, 'Tableau de bord médical', 'MEDECIN')
+
 
   await adminPage.locator('summary[aria-label^="Menu du profil"]').click()
   await adminPage.getByRole('link', { name: 'Déconnexion' }).click()

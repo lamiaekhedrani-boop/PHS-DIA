@@ -45,7 +45,7 @@ export function WorkspaceShell({ account, navigation, current, children, demo = 
           <div className={styles.profileLinks}>
             <div className={styles.profileAccount}><strong>{account.name}</strong><small>{account.role}</small></div>
             <a href="#/profile" onClick={() => { if (menu.current) menu.current.open = false }}>Mon profil</a>
-            {demo && <a href="#/settings" onClick={() => { if (menu.current) menu.current.open = false }}>Paramètres</a>}
+            <a href="#/settings" onClick={() => { if (menu.current) menu.current.open = false }}>Paramètres</a>
             <a href="#/logout" onClick={event => {
               if (menu.current) menu.current.open = false
               if (logout) {

@@ -10,7 +10,7 @@ export function PageTitle({ title, description, actions }: { title: string; desc
   return <header className={styles.hero}><div><h1>{title}</h1>{description && <p>{description}</p>}</div>{actions && <div className={styles.titleActions}>{actions}</div>}</header>
 }
 
-export function Metrics({ items }: { items: readonly (readonly [string, number, IconName?])[] }) {
+export function Metrics({ items }: { items: readonly (readonly [string, number | string, IconName?])[] }) {
   return <div className={styles.grid}>{items.map(([label, value, icon]) => <Card key={label} className={styles.metric}><div><span>{label}</span><strong>{value}</strong></div>{icon && <span className={styles.metricIcon}><Icon name={icon} /></span>}</Card>)}</div>
 }
 

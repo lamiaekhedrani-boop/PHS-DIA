@@ -13,40 +13,40 @@ const severity: { label: Alert['severity']; tone: 'danger' | 'warning' | 'neutra
   { label: 'Haute', tone: 'danger' }, { label: 'Moyenne', tone: 'warning' }, { label: 'Faible', tone: 'neutral' },
 ]
 
-export function SecurityDashboard({ service }: { service: SecurityService }) {
-  const events = service.events()
-  const alerts = service.alerts()
+export function SecurityDashboard({ service, accounts }: { service?: SecurityService; accounts?: ReturnType<SecurityService["accounts"]> }) {
+  const events = (service?.events() ?? [])
+  const alerts = (service?.alerts() ?? [])
   const success = events.filter(item => item.action === 'Connexion réussie').length
   const days = lastSevenDays()
   const sources = new Map(events.map(event => [event.id, event]))
   const recent = [...alerts].sort((a, b) => (sources.get(b.eventId)?.date ?? '').localeCompare(sources.get(a.eventId)?.date ?? '')).slice(0, 5)
 
   return <>
-    <PageTitle title="Supervision de la sécurité" description="Suivez les accès, les événements d’authentification et les alertes simulées." />
+    <PageTitle title="Supervision de la sécurité" description="Suivez les accès, les événements d’authentification et les alertes." />
     <Metrics items={[
-      ['Comptes actifs', service.accounts().filter(item => item.status === 'Actif').length, 'users'],
-      ['Connexions réussies', success, 'check'], ['Échecs de connexion', events.length - success, 'shield'],
-      ['Alertes à traiter', alerts.filter(item => !item.handledAt).length, 'alert'],
+      ['Comptes actifs', (service?.accounts() ?? accounts)?.filter(item => item.status === 'Actif').length ?? '—', 'users'],
+      ['Connexions réussies', service ? success : '—', 'check'], ['Échecs de connexion', service ? events.length - success : '—', 'shield'],
+      ['Alertes à traiter', service ? alerts.filter(item => !item.handledAt).length : '—', 'alert'],
     ]} />
     <div className={styles.panels}>
       <Card className={styles.panel}>
         <div className={styles.heading}><div><h2>Activité d’authentification</h2><p>Sept derniers jours · UTC</p></div></div>
-        <ActivityChart labels={days.map(day => day.label)} series={['Connexion réussie', 'Échec de connexion'].map(label => ({
+        {service ? <ActivityChart labels={days.map(day => day.label)} series={['Connexion réussie', 'Échec de connexion'].map(label => ({
           label, values: days.map(day => events.filter(item => item.date.startsWith(day.key) && item.action === label).length),
-        }))} />
+        }))} /> : <p>Journal d’authentification indisponible.</p>}
       </Card>
       <Card className={styles.panel}>
-        <div className={styles.heading}><div><h2>Sévérité des alertes</h2><p>Répartition des alertes simulées</p></div></div>
-        <DonutChart items={severity.map(item => ({ ...item, count: alerts.filter(alert => alert.severity === item.label).length }))} />
+        <div className={styles.heading}><div><h2>Sévérité des alertes</h2><p>Répartition des alertes</p></div></div>
+        {service ? <DonutChart items={severity.map(item => ({ ...item, count: alerts.filter(alert => alert.severity === item.label).length }))} /> : <p>Alertes indisponibles.</p>}
       </Card>
     </div>
     <Card><div className={styles.heading}><h2>Alertes récentes</h2><a href="#/alerts">Toutes les alertes</a></div>
-      <DataTable label="Alertes récentes" columns={['Alerte', 'Sévérité', 'Date de l’événement', 'État', 'Détail']} rows={recent.map(alert => {
+      {service ? <DataTable label="Alertes récentes" columns={['Alerte', 'Sévérité', 'Date de l’événement', 'État', 'Détail']} rows={recent.map(alert => {
         const source = sources.get(alert.eventId)
         return { id: alert.id, cells: [alert.rule, <SeverityBadge severity={alert.severity} />, source ? displayDate(source.date) : 'Indisponible',
           <Badge tone={alert.handledAt ? 'success' : 'neutral'}>{alert.handledAt ? 'Traitée' : 'À traiter'}</Badge>,
           <a href={`#/alerts?alert=${encodeURIComponent(alert.id)}`} aria-label={`Voir l’alerte ${alert.id}`}>Consulter</a>] }
-      })} />
+      })} /> : <p>Alertes récentes indisponibles.</p>}
     </Card>
   </>
 }

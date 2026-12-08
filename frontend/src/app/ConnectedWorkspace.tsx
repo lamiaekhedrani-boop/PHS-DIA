@@ -1,10 +1,15 @@
+import { SecurityDashboard } from '../pages/dashboard/SecurityDashboard'
+import { AdminDashboard } from '../pages/dashboard/AdminDashboard'
+import { DoctorDashboard } from '../pages/dashboard/DoctorDashboard'
+import { ProfilePage, SettingsPage } from '../pages/profile/ProfilePages'
+import { administrativeNavigation, clinicalNavigation, securityNavigation, workspaceLocation } from '../routes/workspace'
+import { useTheme } from './theme/useTheme'
 import { useEffect, useState } from 'react'
 import { fetchAccounts, fetchIdentity, saveAccount, setAccountStatus } from '../api/accounts'
 import { roleLabels } from '../auth/roles'
 import { initializeSession, session, signIn, signOut } from '../auth/session'
 import { WorkspaceShell } from '../components/layout/WorkspaceShell'
 import { Button } from '../components/ui/Button'
-import { Card } from '../components/ui/Card'
 import { LoadingState } from '../components/ui/LoadingState'
 import { Notice, PageTitle } from '../components/ui/Workspace'
 import styles from '../components/ui/Workspace.module.css'
@@ -13,18 +18,23 @@ import type { Account } from '../types/security'
 
 export default function ConnectedWorkspace() {
   const [account, setAccount] = useState<Account>()
-  const [accounts, setAccounts] = useState<Account[]>([])
+  const [accounts, setAccounts] = useState<Account[]>()
   const [message, setMessage] = useState('')
   const [accountsError, setAccountsError] = useState('')
-  const [path, setPath] = useState(window.location.hash || '#/dashboard')
+  const [path, setPath] = useState(workspaceLocation)
+  const theme = useTheme()
 
   useEffect(() => {
     let mounted = true
-    function updatePath() { setPath(window.location.hash || '#/dashboard') }
+    function updatePath() {
+      setPath(workspaceLocation())
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      document.getElementById('contenu')?.focus({ preventScroll: true })
+    }
     function endSession() {
       if (!mounted) return
       setAccount(undefined)
-      setAccounts([])
+      setAccounts(undefined)
       setMessage('Votre session a expiré. Veuillez vous reconnecter.')
     }
     session.onTokenExpired = () => { void session.clearToken() }
@@ -69,32 +79,31 @@ export default function ConnectedWorkspace() {
     </> : <LoadingState label="Connexion à Keycloak" />}
   </main>
 
-  const navigation = [
-    { label: 'Tableau de bord', href: '#/dashboard', icon: 'dashboard' },
-    ...(admin ? [{ label: 'Comptes utilisateurs', href: '#/users', icon: 'users' } as const] : []),
-  ] as const
+  const clinical = account.role === 'MEDECIN'
+  const navigation = admin ? securityNavigation : clinical ? clinicalNavigation : administrativeNavigation
+  const current = `#/${path.path}`
+  const dashboard = admin ? <SecurityDashboard {...(accounts ? { accounts } : {})} />
+    : clinical ? <DoctorDashboard /> : <AdminDashboard personal={account.role === 'ASSISTANT'} />
+  const unavailable = navigation.find(link => link.href === current)?.label
+    ?? (clinical && path.path === 'records' ? 'Dossier médical' : undefined)
 
   return <WorkspaceShell account={{
     name: `${account.firstName} ${account.lastName}`,
     initials: `${account.firstName[0]}${account.lastName[0]}`,
     role: roleLabels[account.role],
-  }} navigation={navigation} current={path} demo={false} logout={() => { void signOut() }}>
+  }} navigation={navigation} current={current} demo={false} logout={() => { void signOut() }}>
     <div className={styles.stack}>
-      {path === '#/users' && admin ? <>
+      {path.path === 'users' && admin ? <>
         <Notice value={accountsError ? { error: true, message: accountsError } : undefined} />
-        <UsersPage demo={false} service={{ accounts: () => accounts, saveAccount, setAccountStatus }} refresh={async () => {
+        <UsersPage demo={false} service={{ accounts: () => accounts ?? [], saveAccount, setAccountStatus }} refresh={async () => {
           setAccounts(await fetchAccounts())
           setAccountsError('')
         }} />
-      </> : path === '#/profile' ? <>
-        <PageTitle title="Mon profil" />
-        <Card><p>{account.firstName} {account.lastName}</p><p>{account.email}</p><p>{roleLabels[account.role]}</p></Card>
-      </> : path === '#/dashboard' ? <>
-        <PageTitle title="Tableau de bord" />
-        <Card><h2>{roleLabels[account.role]}</h2>
-          {admin && <a href="#/users">Gérer les comptes utilisateurs</a>}
-        </Card>
-      </> : <PageTitle title="Page indisponible" />}
+      </> : path.path === 'profile' ? <ProfilePage account={account} />
+        : path.path === 'settings' ? <SettingsPage {...theme} />
+        : path.path === 'dashboard' ? dashboard
+        : unavailable ? <PageTitle title={unavailable} description="Le service de données est actuellement indisponible." />
+        : <PageTitle title="Page indisponible" />}
     </div>
   </WorkspaceShell>
 }
