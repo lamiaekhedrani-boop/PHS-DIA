@@ -28,3 +28,8 @@ class PatientResponse(PatientInput):
     id: UUID
     createdBy: UUID
     createdAt: datetime
+
+
+class PatientPage(BaseModel):
+    items: list[PatientResponse]
+    total: int

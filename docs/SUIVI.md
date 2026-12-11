@@ -30,3 +30,4 @@ Les références SRS et SDD ont été relues à partir de leur extraction locale
 - Lot 2 · [Validation des règles et d’Isolation Forest](DETECTION_ML_VALIDATION.md) au commit `ba1fb76`.
 - Lot 3 · [Validation de l’audit, des alertes et du dashboard ADMIN_SYS](AUDIT_ALERTS_DASHBOARD_VALIDATION.md) sur la pile isolée avec le volume du Lot 2.
 - Décision en attente sur la fenêtre et la population de référence du seuil de volume relatif du SDD.
+- Lot 4 · [Validation des modules hospitaliers EF-13 à EF-31](BUSINESS_MODULES_VALIDATION.md) sur la pile isolée, avec sept comptes de rôle et données fictives. Aucune migration supplémentaire.

@@ -6,6 +6,7 @@ import test from 'node:test'
 import { setTimeout as delay } from 'node:timers/promises'
 import { URL, URLSearchParams } from 'node:url'
 import { chromium } from 'playwright'
+import { verifyBusiness } from './business-lot4.mjs'
 
 const base = process.env.PHS_PUBLIC_ORIGIN || 'http://localhost:8080'
 const admin = process.env.PHS_ADMIN_USERNAME
@@ -70,7 +71,7 @@ async function login(page, username, initialPassword, requiresMfa) {
   assert.equal(enrolled, requiresMfa)
 }
 
-test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes', { timeout: process.env.PHS_TEST_DETECTION_ML === '1' ? 220000 : (process.env.PHS_TEST_AUDIT === '1' || process.env.PHS_TEST_SECURITY_VIEWS === '1') ? 180000 : 90000 }, async context => {
+test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes', { timeout: (process.env.PHS_TEST_DETECTION_ML === '1' || process.env.PHS_TEST_BUSINESS_LOT4 === '1') ? 220000 : (process.env.PHS_TEST_AUDIT === '1' || process.env.PHS_TEST_SECURITY_VIEWS === '1') ? 180000 : 90000 }, async context => {
   assert.ok(admin && password, 'Fournissez les identifiants initiaux d’une pile de test neuve.')
   const certificate = process.env.PHS_TEST_CERTIFICATE_SPKI
   const browser = await chromium.launch({
@@ -482,6 +483,22 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
     context.diagnostic(JSON.stringify({ v1: v1.version, v2: v2.version, discarded: discarded.version,
       v1Score: scored.model_score, v2Dataset: v2.id, benchmark: evaluation.benchmark.version,
       benchmarkAccuracy: [evaluation.benchmark.active.accuracy, evaluation.benchmark.candidate.accuracy] }))
+  }
+  if (process.env.PHS_TEST_BUSINESS_LOT4 === '1') {
+    async function makeRole(role, label) {
+      const username = `${label}-${suffix}`
+      const response = await api(adminPage, '/users', 'POST', {
+        username, email: `${username}@example.org`, firstName: label, lastName: 'Recette', role,
+      })
+      assert.equal(response.status(), 201)
+      const page = await (await browser.newContext()).newPage()
+      observeToken(page)
+      await login(page, username, (await response.json()).temporaryPassword, false)
+      return page
+    }
+    await verifyBusiness({ api, base, admin: adminPage, hospital: hospitalPage,
+      assistant: await makeRole('ASSISTANT', 'assistant-a'), otherAssistant: await makeRole('ASSISTANT', 'assistant-b'),
+      doctors: [doctorPage, await makeRole('MEDECIN', 'medecin-b'), await makeRole('MEDECIN', 'medecin-c')], suffix })
   }
   if (process.env.PHS_TEST_BUSINESS === '1') {
     const input = { firstName: 'Dossier', lastName: 'Synthétique', birthDate: '1980-01-01', sex: 'Autre', information: '' }

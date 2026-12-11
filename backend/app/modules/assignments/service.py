@@ -32,10 +32,12 @@ def serialize(db, item):
                               start=item.started_at, end=item.ended_at)
 
 
-def end_assignment(db, patient_id, assignment_id):
+def end_assignment(db, patient_id, assignment_id, kind=None):
     item = db.get(Assignment, assignment_id, with_for_update=True)
     if not item or item.patient_id != patient_id or item.ended_at is not None:
         raise HTTPException(404, "Affectation active introuvable.")
+    if kind and (kind == "doctor") != (item.doctor_id is not None):
+        raise HTTPException(422, "Le remplacement doit conserver le type d’affectation.")
     item.ended_at = datetime.now(timezone.utc)
 
 
@@ -45,7 +47,7 @@ def change(db, actor, request, patient_id, data):
     if data.targetId not in {option.id for option in choices}:
         raise HTTPException(422, "Cible d’affectation indisponible.")
     if data.previousId:
-        end_assignment(db, patient_id, data.previousId)
+        end_assignment(db, patient_id, data.previousId, data.kind)
         db.flush()
     item = Assignment(patient_id=patient_id,
                       doctor_id=UUID(data.targetId) if data.kind == "doctor" else None,
@@ -69,5 +71,6 @@ def remove(db, actor, request, patient_id, assignment_id):
     db.commit()
 
 
+active_assignment = repository.active_assignment
 active_for_doctor = repository.active_for_doctor
 has_active_assignment = repository.has_active_assignment

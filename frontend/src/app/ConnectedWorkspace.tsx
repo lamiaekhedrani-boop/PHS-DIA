@@ -47,13 +47,13 @@ export default function ConnectedWorkspace() {
         const result = await loadRecords()
         if (mounted) setRecords(result)
       } else {
-        const result = await loadPatients()
+        const result = await loadPatients(path.path !== 'patients')
         if (mounted) setPatients(result)
       }
     }
     void load().catch(() => { if (mounted) setBusinessError('Le service de données est actuellement indisponible.') })
     return () => { mounted = false }
-  }, [role])
+  }, [role, path.path])
 
 
   useEffect(() => {
@@ -148,7 +148,7 @@ export default function ConnectedWorkspace() {
   const user = path.params.get('user') ?? ''
   const alert = path.params.get('alert') ?? ''
   const patientId = path.params.get('patient') ?? ''
-  const refreshPatients = async () => setPatients(await loadPatients())
+  const refreshPatients = async () => setPatients(await loadPatients(path.path !== 'patients'))
   const clinicalService = records && {
     ...records,
     async save(...args: Parameters<RecordService['save']>) {

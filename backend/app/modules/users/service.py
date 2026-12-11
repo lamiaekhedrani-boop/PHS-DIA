@@ -35,8 +35,8 @@ def client_ip(request: Request) -> str | None:
     return request.client.host if request.client else None
 
 
-def record_denial(db: Session, actor: UUID, request: Request):
-    repository.audit(db, actor, "acces_refuse", "refuse", client_ip(request))
+def record_denial(db: Session, actor: UUID, request: Request, resource: UUID | None = None):
+    repository.audit(db, actor, "acces_refuse", "refuse", client_ip(request), resource)
     db.commit()
 
 

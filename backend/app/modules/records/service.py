@@ -12,8 +12,8 @@ from .models import Entry
 from .schemas import Activity, ClinicalPatient, EntryResponse, Record
 
 
-def deny(db, actor, request):
-    users.record_denial(db, actor.id, request)
+def deny(db, actor, request, resource=None):
+    users.record_denial(db, actor.id, request, resource)
     raise HTTPException(403, "Accès médical refusé.")
 
 
@@ -44,14 +44,17 @@ def serialize(db, item):
 
 
 def read(db, actor, request, patient_id):
-    assignment = next((item for item in available_assignments(db, actor, request)
-                       if item.patient_id == patient_id), None)
+    if actor.role != Role.MEDECIN:
+        deny(db, actor, request, patient_id)
+    assignment = assignments.active_assignment(db, patient_id, actor.id)
     if not assignment:
-        deny(db, actor, request)
+        deny(db, actor, request, patient_id)
     history = assignments.history(db, patient_id)
-    result = Record(patient=clinical_patient(db, assignment),
-                    entries=[serialize(db, item) for item in repository.for_patient(db, patient_id)],
-                    doctors=sorted({item.label for item in history if item.kind == "doctor"}),
+    entries = [serialize(db, item) for item in repository.for_patient(db, patient_id)]
+    doctors = {str(item.authorId): item.author for item in entries}
+    doctors.update({item.targetId: item.label for item in history if item.kind == "doctor"})
+    result = Record(patient=clinical_patient(db, assignment), entries=entries,
+                    doctors=sorted(doctors.values()),
                     services=sorted({item.label for item in history if item.kind == "service"}))
     users.record_success(db, actor.id, request, "dossier_medical_consulte", patient_id)
     db.commit()
@@ -60,13 +63,15 @@ def read(db, actor, request, patient_id):
 
 def save(db, actor, request, patient_id, data, entry_id=None):
     if actor.role != Role.MEDECIN or not assignments.has_active_assignment(db, patient_id, actor.id):
-        deny(db, actor, request)
+        deny(db, actor, request, patient_id)
     if entry_id:
         item = db.get(Entry, entry_id, with_for_update=True)
         if not item or item.patient_id != patient_id:
             raise HTTPException(404, "Entrée introuvable.")
         if not can_edit_entry(actor.role, actor.id, item.author_id, actively_assigned=True):
-            deny(db, actor, request)
+            deny(db, actor, request, entry_id)
+        if data.kind != item.kind:
+            raise HTTPException(422, "Le type d’une entrée médicale est immuable.")
         item.updated_at = datetime.now(timezone.utc)
     else:
         item = Entry(patient_id=patient_id, author_id=actor.id, kind=data.kind)

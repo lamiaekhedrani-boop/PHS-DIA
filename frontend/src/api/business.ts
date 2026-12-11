@@ -4,18 +4,31 @@ import type { PatientService } from './patients'
 import type { RecordService } from './records'
 import { request } from './request'
 
-export async function loadPatients(): Promise<PatientService> {
-  const [patients, doctors, services] = await Promise.all([
+export async function loadPatients(includeDirectory = true): Promise<PatientService> {
+  const [patients, doctors, services] = includeDirectory ? await Promise.all([
     request<Patient[]>('/patients'),
     request<AssignmentTarget[]>('/assignment-targets/doctor'),
     request<AssignmentTarget[]>('/assignment-targets/service'),
-  ])
+  ]) : [[], [], []]
   const assignments = new Map(await Promise.all(patients.map(async patient => [
     patient.id, await request<Assignment[]>(`/patients/${patient.id}/assignments`),
   ] as const)))
 
   return {
     list: () => patients,
+    read: id => request<Patient>(`/patients/${encodeURIComponent(id)}`),
+    async search(search, status, offset) {
+      const params = new URLSearchParams({ paged: 'true', limit: '8', offset: String(offset), search })
+      if (status) params.set('assigned', String(status === 'yes'))
+      const { items, total } = await request<{items: Patient[]; total: number}>(`/patients?${params}`)
+      return {
+        total,
+        items: await Promise.all(items.map(async patient => ({
+          patient,
+          assignments: (await request<Assignment[]>(`/patients/${patient.id}/assignments`)).filter(item => !item.end),
+        }))),
+      }
+    },
     assignments: id => assignments.get(id) ?? [],
     targets: kind => kind === 'doctor' ? doctors : services,
     async save(data, id) {
