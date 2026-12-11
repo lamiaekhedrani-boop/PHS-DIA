@@ -1,7 +1,7 @@
 FROM python:3.12-slim
 WORKDIR /srv
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt && useradd --system --uid 10001 phs
+COPY requirements.txt constraints.txt ./
+RUN pip install --no-cache-dir -r requirements.txt -c constraints.txt && useradd --system --uid 10001 phs
 COPY app app
 COPY migrations migrations
 COPY alembic.ini .

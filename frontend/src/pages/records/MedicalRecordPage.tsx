@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ApiError } from '../../api/request'
 import type { RecordService } from '../../api/records'
 import recordStyles from './MedicalRecordPage.module.css'
 import { LoadingState } from '../../components/ui/LoadingState'
@@ -24,7 +25,11 @@ export function MedicalRecordPage({ service, patientId, doctorId, entryId }: { s
     void service.read(patientId).then(result => {
       if (active) setRecord(result)
     }, cause => {
-      if (active) setError(cause instanceof Error ? cause.message : 'Le dossier est indisponible.')
+      if (active) {
+        setRecord(undefined)
+        setEntry(undefined)
+        setError(cause instanceof Error ? cause.message : 'Le dossier est indisponible.')
+      }
     })
     return () => { active = false }
   }, [service, patientId])
@@ -69,7 +74,18 @@ export function MedicalRecordPage({ service, patientId, doctorId, entryId }: { s
       <form className={styles.stack} onSubmit={event => {
         event.preventDefault()
         const data = new FormData(event.currentTarget)
-        void run(() => service.save(patientId, initial?.kind ?? data.get('kind') as EntryKind, String(data.get('content')), initial?.id),
+        void run(async () => {
+          try {
+            await service.save(patientId, initial?.kind ?? data.get('kind') as EntryKind, String(data.get('content')), initial?.id)
+          } catch (cause) {
+            if (cause instanceof ApiError && cause.status === 403) {
+              setRecord(undefined)
+              setEntry(undefined)
+              setError(cause.message)
+            }
+            throw cause
+          }
+        },
           'Entrée médicale enregistrée.', () => setEntry(undefined))
       }}>
         {initial ? <p>{initial.kind}</p> : <Field label="Type d’entrée"><select name="kind">{kinds.map(kind => <option key={kind}>{kind}</option>)}</select></Field>}

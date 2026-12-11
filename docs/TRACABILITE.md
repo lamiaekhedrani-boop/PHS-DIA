@@ -2,8 +2,8 @@
 
 | Exigences | Implémentation | Vérification ou limite |
 | --- | --- | --- |
-| EF-01 à EF-06 | Realm Keycloak, session React et dépendance JWT FastAPI | Parcours OIDC, MFA, refus JWT et révocation |
-| EF-07 à EF-12 | Module comptes et écran ADMIN_SYS | Création, profil, désactivation, déblocage et rôle dans Playwright |
+| EF-01 à EF-06 | Realm Keycloak, session React et dépendance JWT FastAPI | Lot 5. Quatre rôles, PKCE, MFA, refus JWT, déconnexion et révocation. Expiration et renouvellement réels à compléter |
+| EF-07 à EF-12 | Module comptes et écran ADMIN_SYS | Lot 5. Parcours connecté, conflits, rôles invalides et refus. Réconciliation poussée après panne partielle à compléter |
 | EF-13 à EF-18 | Dossiers administratifs, propriété backend, recherche et pagination | Recette Lot 4 avec deux assistants, création par les deux rôles autorisés, tests croisés et champs administratifs vérifiés |
 | EF-19 à EF-23 | Affectations multiples, remplacement transactionnel, fin logique et historique | Recette Lot 4. Concurrence, rollback sur doublon et retrait sans perte de données |
 | EF-24 à EF-31 | Dossier clinique, historique partagé, auteur et affectation active | Recette Lot 4 avec trois médecins. Tri, trois types d’entrée, modification personnelle et refus après retrait avec JWT valide |

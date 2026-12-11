@@ -2,7 +2,7 @@ from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request, Response
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.core.database import get_db
 from app.modules.auth.dependencies import system_admin
@@ -13,11 +13,15 @@ router = APIRouter(prefix="/ml", tags=["Modèles"], dependencies=[Depends(system
 
 
 class DatasetInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     name: str = Field(min_length=1, max_length=120)
     content: str = Field(max_length=2_000_000)
 
 
 class Decision(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
     approve: bool
 
 

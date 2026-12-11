@@ -1,7 +1,7 @@
 from time import time
 from types import SimpleNamespace
 from unittest import TestCase
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 from uuid import uuid4
 
 import jwt
@@ -48,7 +48,8 @@ class JWTTests(TestCase):
         invalid = [None, self.credentials(key=self.other_key)]
         for claims in (
             {"iss": "https://other.example.org"}, {"aud": "other-api"}, {"azp": "other-client"},
-            {"exp": int(time()) - 1}, {"typ": "ID"}, {"sub": "invalid"},
+            {"exp": int(time()) - 1}, {"exp": str(self.claims["exp"])},
+            {"nbf": int(time()) + 10}, {"iat": int(time()) + 10}, {"typ": "ID"}, {"sub": "invalid"},
             {"realm_access": {"roles": ["MEDECIN", "ADMIN_SYS"]}}, {"realm_access": []},
         ):
             invalid.append(self.credentials({**self.claims, **claims}))
@@ -62,6 +63,19 @@ class JWTTests(TestCase):
         with self.assertRaises(HTTPException) as error:
             security.authenticate(self.credentials())
         self.assertEqual(error.exception.status_code, 401)
+
+
+    def test_rejects_unreadable_token_and_unknown_signing_key(self):
+        malformed = HTTPAuthorizationCredentials(scheme="Bearer", credentials="jeton-invalide")
+        with self.assertRaises(HTTPException) as error:
+            security.authenticate(malformed)
+        self.assertEqual(error.exception.status_code, 401)
+        with patch.object(security, "jwks") as keys:
+            keys.return_value.get_signing_key_from_jwt.side_effect = jwt.PyJWKClientError("Clé inconnue")
+            with self.assertRaises(HTTPException) as error:
+                security.authenticate(self.credentials())
+        self.assertEqual(error.exception.status_code, 401)
+        self.introspection.assert_not_called()
 
 
 class ABACTests(TestCase):
@@ -89,3 +103,22 @@ class AccountSchemaTests(TestCase):
         self.assertEqual(Account(**profile, id=uuid4(), status="Actif").email, profile["email"])
         with self.assertRaises(ValidationError):
             UserInput(**profile)
+
+class AccountSynchronizationTests(TestCase):
+    def test_iam_failure_marks_account_out_of_sync_and_audits(self):
+        from fastapi import Request
+        from app.modules.users import service
+
+        user = SimpleNamespace(id=uuid4(), keycloak_id=uuid4(), synchronized=True, active=True)
+        actor = SimpleNamespace(id=uuid4())
+        db = MagicMock()
+        db.get.return_value = user
+        request = Request({"type": "http", "client": ("192.0.2.1", 0)})
+        with patch.object(service, "Keycloak") as iam, patch.object(service.repository, "audit") as audit:
+            iam.return_value.__enter__.return_value.set_active.side_effect = HTTPException(503)
+            with self.assertRaises(HTTPException) as error:
+                service.update(db, user.id, actor, request, active=False)
+            self.assertEqual(error.exception.status_code, 503)
+        self.assertFalse(user.synchronized)
+        audit.assert_called_once_with(db, actor.id, "compte_desactive", "echec", "192.0.2.1", user.id)
+        db.commit.assert_called_once()

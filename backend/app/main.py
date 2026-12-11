@@ -54,6 +54,14 @@ app.include_router(alerts_router, prefix="/api")
 app.include_router(ml_router, prefix="/api")
 
 
+@app.middleware("http")
+async def prevent_api_caching(request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
 @app.exception_handler(RequestValidationError)
 async def invalid_input(_request, _error):
     return JSONResponse({"detail": "Vérifiez les champs du formulaire."}, status_code=422)

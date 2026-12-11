@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict'
+import console from 'node:console'
 import { Buffer } from 'node:buffer'
 import { createHmac, randomBytes } from 'node:crypto'
 import process from 'node:process'
+import { performance } from 'node:perf_hooks'
 import test from 'node:test'
 import { setTimeout as delay } from 'node:timers/promises'
 import { URL, URLSearchParams } from 'node:url'
 import { chromium } from 'playwright'
 import { verifyBusiness } from './business-lot4.mjs'
+import { verifySecurity } from './security-lot5.mjs'
 
 const base = process.env.PHS_PUBLIC_ORIGIN || 'http://localhost:8080'
 const admin = process.env.PHS_ADMIN_USERNAME
@@ -213,6 +216,11 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   await verifyDashboard(assistantPage, 'Mon tableau de bord administratif', 'ASSISTANT')
   await (await verifyRestoration(assistantPage)).close()
   assert.equal((await api(assistantPage, '/users')).status(), 403)
+  if (process.env.PHS_TEST_SECURITY_LOT5 === '1') {
+    for (const path of ['/audit/business', '/alerts', '/ml/models']) {
+      assert.equal((await api(assistantPage, path)).status(), 403)
+    }
+  }
   await assistantPage.goto(`${base}/#/users`)
   await assistantPage.getByRole('heading', { name: 'Page indisponible' }).waitFor()
 
@@ -226,7 +234,9 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   if (process.env.PHS_TEST_SECURITY_VIEWS === '1') await denySecurity(assistantPage)
 
   assert.equal((await api(adminPage, `/users/${created.id}/status`, 'PUT', { active: false })).status(), 200)
+  const disabledAt = performance.now()
   assert.equal((await api(assistantPage, '/auth/me')).status(), 401)
+  if (process.env.PHS_TEST_SECURITY_LOT5 === '1') console.log('LOT5_DISABLE_REFUSAL_MS', Math.round(performance.now() - disabledAt))
   assert.equal((await api(adminPage, `/users/${created.id}/status`, 'PUT', { active: true })).status(), 200)
   assert.equal((await api(assistantPage, '/auth/me')).status(), 401)
   assert.equal((await api(adminPage, `/users/${created.id}`, 'PUT', { ...assistant, firstName: 'Ariane bis', role: 'MEDECIN' })).status(), 200)
@@ -347,6 +357,9 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
     if (process.env.PHS_TEST_SECURITY_CAPTURE_DIR) {
       await adminPage.screenshot({ path: `${process.env.PHS_TEST_SECURITY_CAPTURE_DIR}/lot3-dashboard.png`, fullPage: true })
     }
+  }
+  if (process.env.PHS_TEST_SECURITY_LOT5 === '1') {
+    await verifySecurity({ api, base, admin: adminPage, nonAdmins: [hospitalPage, doctorPage] })
   }
   if (process.env.PHS_TEST_AUDIT === '1') {
     const doctorId = (await (await api(doctorPage, '/auth/me')).json()).id

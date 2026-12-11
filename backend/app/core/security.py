@@ -63,7 +63,8 @@ def authenticate(credentials: HTTPAuthorizationCredentials | None = Depends(bear
         realm = claims.get("realm_access")
         roles = realm.get("roles") if isinstance(realm, dict) else None
         business_roles = set(Role).intersection(role for role in roles if isinstance(role, str)) if isinstance(roles, list) else set()
-        if len(business_roles) != 1 or type(claims["iat"]) is not int:
+        timestamps = ("iat", "exp", "nbf") if "nbf" in claims else ("iat", "exp")
+        if len(business_roles) != 1 or any(type(claims[name]) is not int for name in timestamps):
             raise unauthorized
         identity = Identity(UUID(claims["sub"]), Role(business_roles.pop()))
         if not session_is_active(token):
