@@ -9,5 +9,6 @@ alerts = Table(
     Column("rule", Text, nullable=False),
     Column("severity", Text, nullable=False),
     Column("handled_at", DateTime(timezone=True)),
+    Column("handled_by", Uuid, ForeignKey("users.id", name="fk_alerts_handled_by")),
     UniqueConstraint("event_id", "rule"),
 )

@@ -50,7 +50,7 @@ def evaluate(db, event):
         return
     if inference is not None:
         version, score = inference
-        db.execute(text("UPDATE auth_events SET model_score = :score WHERE id = :id"),
-                   dict(score=score, id=event["id"]))
+        db.execute(text("UPDATE auth_events SET model_score = :score, model_version = :version, model_threshold = 0 WHERE id = :id"),
+                   dict(score=score, version=version, id=event["id"]))
         if score > 0:
             add_alert(db, event["id"], f"Isolation Forest · version {version}", "Moyenne")

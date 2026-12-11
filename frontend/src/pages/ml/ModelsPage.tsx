@@ -1,6 +1,6 @@
 import { ModelComparison } from './ModelComparison'
 import { useState } from 'react'
-import type { SecurityService } from '../../api/security'
+import type { ModelService } from '../../api/securityBackend'
 import { Icon } from '../../components/ui/Icon'
 import importStyles from './ModelsPage.module.css'
 import { Badge } from '../../components/ui/Badge'
@@ -13,7 +13,7 @@ import { displayDate } from '../../utils/format'
 
 const percent = new Intl.NumberFormat('fr-FR', { style: 'percent' })
 
-export function ModelsPage({ service, refresh }: { service: SecurityService; refresh: () => void | Promise<void> }) {
+export function ModelsPage({ service, refresh }: { service: ModelService; refresh: () => void | Promise<void> }) {
   const [decision, setDecision] = useState<{ version: number; approve: boolean }>()
   const [file, setFile] = useState<File>()
   const [dragging, setDragging] = useState(false)

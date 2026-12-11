@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import BigInteger, FetchedValue, Boolean, DateTime, String, Text, UniqueConstraint, Uuid, func
+from sqlalchemy import BigInteger, FetchedValue, Boolean, DateTime, Index, String, Text, UniqueConstraint, Uuid, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
@@ -24,7 +24,8 @@ class User(Base):
 
 class UserAudit(Base):
     __tablename__ = "user_audit"
-    __table_args__ = (UniqueConstraint("chain_position", name="uq_user_audit_chain_position"),)
+    __table_args__ = (UniqueConstraint("chain_position", name="uq_user_audit_chain_position"),
+                      Index("ix_user_audit_time", "occurred_at", "chain_position"))
 
     id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
     actor_id: Mapped[UUID] = mapped_column(Uuid)

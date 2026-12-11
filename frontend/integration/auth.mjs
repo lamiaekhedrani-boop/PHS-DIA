@@ -70,7 +70,7 @@ async function login(page, username, initialPassword, requiresMfa) {
   assert.equal(enrolled, requiresMfa)
 }
 
-test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes', { timeout: process.env.PHS_TEST_DETECTION_ML === '1' ? 220000 : process.env.PHS_TEST_AUDIT === '1' ? 180000 : 90000 }, async context => {
+test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes', { timeout: process.env.PHS_TEST_DETECTION_ML === '1' ? 220000 : (process.env.PHS_TEST_AUDIT === '1' || process.env.PHS_TEST_SECURITY_VIEWS === '1') ? 180000 : 90000 }, async context => {
   assert.ok(admin && password, 'Fournissez les identifiants initiaux d’une pile de test neuve.')
   const certificate = process.env.PHS_TEST_CERTIFICATE_SPKI
   const browser = await chromium.launch({
@@ -182,6 +182,7 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   await adminPage.getByRole('button', { name: 'Ouvrir la navigation', exact: true }).click()
   await adminPage.getByRole('navigation', { name: 'Espace métier' }).getByRole('link', { name: 'Comptes', exact: true }).click()
   await adminPage.getByRole('heading', { name: 'Comptes utilisateurs' }).waitFor()
+  await adminPage.getByLabel('Rechercher un compte').fill(admin)
   await adminPage.getByRole('cell', { name: admin, exact: true }).waitFor()
   for (const colorScheme of ['light', 'dark']) {
     await adminPage.emulateMedia({ colorScheme })
@@ -214,6 +215,15 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   await assistantPage.goto(`${base}/#/users`)
   await assistantPage.getByRole('heading', { name: 'Page indisponible' }).waitFor()
 
+  const oldAlert = '00000000-0000-0000-0000-000000000bb8'
+  async function denySecurity(page) {
+    for (const path of ['/audit/authentication', '/audit/business', '/audit/summary', '/audit/integrity', '/audit/collection-status', '/alerts', `/alerts/${oldAlert}`]) {
+      assert.equal((await api(page, path)).status(), 403, path)
+    }
+    assert.equal((await api(page, `/alerts/${oldAlert}/acknowledge`, 'PUT')).status(), 403)
+  }
+  if (process.env.PHS_TEST_SECURITY_VIEWS === '1') await denySecurity(assistantPage)
+
   assert.equal((await api(adminPage, `/users/${created.id}/status`, 'PUT', { active: false })).status(), 200)
   assert.equal((await api(assistantPage, '/auth/me')).status(), 401)
   assert.equal((await api(adminPage, `/users/${created.id}/status`, 'PUT', { active: true })).status(), 200)
@@ -239,6 +249,104 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   assert.equal((await api(doctorPage, '/users')).status(), 403)
   await verifyDashboard(doctorPage, 'Tableau de bord médical', 'MEDECIN')
   await (await verifyRestoration(doctorPage)).close()
+  if (process.env.PHS_TEST_SECURITY_VIEWS === '1') {
+    await denySecurity(hospitalPage)
+    await denySecurity(doctorPage)
+    const auth = '/audit/authentication'
+    const dates = 'since=2026-02-01T00:00:00Z&until=2026-02-14T00:00:00Z'
+    const paged = `paged=true&limit=8&${dates}`
+    async function read(path) {
+      const response = await api(adminPage, path)
+      assert.equal(response.status(), 200, path)
+      return response.json()
+    }
+    const first = await read(`${auth}?${paged}`)
+    const second = await read(`${auth}?${paged}&offset=8`)
+    assert.equal(first.total, 25)
+    assert.deepEqual(first.items.slice(0, 3).map(item => item.id), ['lot3-event-24', 'lot3-event-23', 'lot3-event-22'])
+    assert.equal(new Set([...first.items, ...second.items].map(item => item.id)).size, 16)
+    assert.ok(first.items.every(item => !('token' in item) && !('password' in item)))
+    const old = await read(`${auth}?paged=true&user=lot1-admin&kind=LOGIN_ERROR&result=Refusé&ip=192.0.2.101&${dates}`)
+    assert.deepEqual(old.items.map(item => item.id), ['lot3-event-00'])
+    const bounded = await read(`${auth}?paged=true&since=2026-02-01T00:00:00Z&until=2026-02-02T00:00:00Z`)
+    assert.equal(bounded.total, 2)
+    assert.deepEqual(await read(`${auth}?paged=true&user=inexistant-lot3&${dates}`), { items: [], total: 0 })
+    for (const bad of ['limit=0', 'limit=1001', 'offset=-1', 'ip=invalid', 'result=invalid',
+      'since=2026-02-01T00:00:00', 'since=2026-02-03T00:00:00Z&until=2026-02-02T00:00:00Z']) {
+      assert.equal((await api(adminPage, `${auth}?${bad}`)).status(), 422, bad)
+    }
+    const alerts = await read(`/alerts?${paged}`)
+    assert.equal(alerts.total, 26)
+    assert.ok(alerts.items.every(item => item.id !== oldAlert))
+    assert.equal((await read(`/alerts?paged=true&origin=ml&severity=Moyenne&${dates}`)).total, 1)
+    assert.equal((await api(adminPage, '/alerts/00000000-0000-0000-0000-000000000001')).status(), 404)
+    const detail = await read(`/alerts/${oldAlert}`)
+    assert.equal(detail.modelVersion, 3)
+    assert.equal(detail.threshold, 0)
+    assert.equal(detail.score, 0.125)
+    assert.equal(detail.detectors.length, 2)
+    await adminPage.setViewportSize({ width: 1280, height: 900 })
+    await adminPage.goto(`${base}/#/auth`)
+    await adminPage.getByRole('button', { name: 'Suivant', exact: true }).click()
+    await adminPage.getByText(/Page 2 sur/).waitFor()
+    await adminPage.getByRole('button', { name: 'Précédent', exact: true }).click()
+    await adminPage.getByText(/Page 1 sur/).waitFor()
+    await adminPage.getByLabel('Utilisateur', { exact: true }).fill('inexistant-lot3')
+    await adminPage.getByRole('button', { name: 'Appliquer les filtres' }).click()
+    await adminPage.getByText('Aucun résultat.', { exact: true }).waitFor()
+    await adminPage.getByRole('button', { name: 'Réinitialiser' }).click()
+    await adminPage.getByText(/Page 1 sur/).waitFor()
+    await adminPage.setViewportSize({ width: 320, height: 900 })
+    for (const colorScheme of ['light', 'dark']) {
+      await adminPage.emulateMedia({ colorScheme })
+      await noOverflow(adminPage)
+    }
+    await adminPage.setViewportSize({ width: 1280, height: 900 })
+    await adminPage.getByLabel('Utilisateur', { exact: true }).fill('lot1-admin')
+    await adminPage.getByLabel('Adresse IP', { exact: true }).fill('192.0.2.101')
+    await adminPage.getByRole('button', { name: 'Appliquer les filtres' }).click()
+    await adminPage.getByText('Page 1 sur 1 · 1 résultats').waitFor()
+    await adminPage.goto(`${base}/#/alerts?alert=${oldAlert}`)
+    const dialog = adminPage.getByRole('dialog')
+    await dialog.getByText('Règle et Isolation Forest').waitFor()
+    if (process.env.PHS_TEST_SECURITY_CAPTURE_DIR) {
+      await adminPage.screenshot({ path: `${process.env.PHS_TEST_SECURITY_CAPTURE_DIR}/lot3-alerte.png` })
+    }
+    const simultaneous = await Promise.all(Array.from({ length: 2 }, () =>
+      api(adminPage, `/alerts/${oldAlert}/acknowledge`, 'PUT')))
+    assert.deepEqual(simultaneous.map(response => response.status()), [204, 204])
+    const nextDetail = await read(`/alerts/${oldAlert}`)
+    assert.ok(nextDetail.handledAt && nextDetail.handledBy)
+    const journal = await read(`/audit/business?paged=true&action=alerte_acquittee&result=Autorisé&target=${oldAlert}`)
+    assert.equal(journal.total, 1)
+    assert.equal((await read('/audit/integrity')).valid, true)
+    const summary = await read(`/audit/summary?${dates}`)
+    assert.equal(summary.events, 25)
+    assert.equal(summary.success, 12)
+    assert.equal(summary.failures, 13)
+    assert.equal(summary.scored, 1)
+    assert.ok(summary.handled >= 1)
+    assert.equal(summary.activeUsers, 0)
+    assert.equal(summary.recentEvents.length, 5)
+    const uiAlert = '00000000-0000-0000-0000-000000000c1c'
+    await adminPage.goto(`${base}/#/alerts?alert=${uiAlert}`)
+    await dialog.getByText('Règle et Isolation Forest').waitFor()
+    if (!(await read(`/alerts/${uiAlert}`)).handledAt) {
+      await dialog.getByRole('button', { name: 'Acquitter l’alerte' }).click()
+      await dialog.getByText('Alerte acquittée.', { exact: true }).waitFor()
+    }
+    await dialog.getByText('Acquittée', { exact: true }).waitFor()
+    assert.equal((await read(`/audit/business?paged=true&action=alerte_acquittee&target=${uiAlert}`)).total, 1)
+    await adminPage.goto(`${base}/#/dashboard`)
+    await adminPage.getByLabel('Début inclus (UTC)').fill('2026-02-01')
+    await adminPage.getByLabel('Fin exclue (UTC)').fill('2026-02-14')
+    await adminPage.getByRole('button', { name: 'Appliquer les filtres' }).click()
+    await adminPage.getByRole('heading', { name: 'Activité d’authentification (UTC)' }).waitFor()
+    await adminPage.getByText('Modèle actif : Isolation Forest v3.').waitFor()
+    if (process.env.PHS_TEST_SECURITY_CAPTURE_DIR) {
+      await adminPage.screenshot({ path: `${process.env.PHS_TEST_SECURITY_CAPTURE_DIR}/lot3-dashboard.png`, fullPage: true })
+    }
+  }
   if (process.env.PHS_TEST_AUDIT === '1') {
     const doctorId = (await (await api(doctorPage, '/auth/me')).json()).id
     const hospitalId = (await (await api(hospitalPage, '/auth/me')).json()).id

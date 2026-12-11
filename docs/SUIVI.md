@@ -23,3 +23,10 @@ Les références SRS et SDD ont été relues à partir de leur extraction locale
 - Le realm permanent est lié au flux `PHS navigateur SSO`. Le flux précédent est conservé.
 - Le formulaire conserve le contrôle TOTP des deux rôles administrateurs. Le cookie SSO permet de reprendre l’authentification et la route sans formulaire à chaque rechargement.
 - Les jetons restent en mémoire. Le renouvellement est partagé entre les requêtes concurrentes et un onglet laissé inactif ne prolonge pas la session.
+
+## Finalisation de l’application
+
+- Lot 1 · [Validation de la collecte Keycloak](KEYCLOAK_AUDIT_VALIDATION.md).
+- Lot 2 · [Validation des règles et d’Isolation Forest](DETECTION_ML_VALIDATION.md) au commit `ba1fb76`.
+- Lot 3 · [Validation de l’audit, des alertes et du dashboard ADMIN_SYS](AUDIT_ALERTS_DASHBOARD_VALIDATION.md) sur la pile isolée avec le volume du Lot 2.
+- Décision en attente sur la fenêtre et la population de référence du seuil de volume relatif du SDD.

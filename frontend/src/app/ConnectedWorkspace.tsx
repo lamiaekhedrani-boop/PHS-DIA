@@ -1,6 +1,5 @@
 import { loadSecurity } from '../api/securityBackend'
-import { AlertsPage } from '../pages/alerts/AlertsPage'
-import { AuditPage } from '../pages/audit/AuditPage'
+import { ConnectedAlerts, ConnectedAudit, ConnectedDashboard } from '../pages/security/ConnectedSecurity'
 import { ModelsPage } from '../pages/ml/ModelsPage'
 import { loadPatients, loadRecords } from '../api/business'
 import type { PatientService } from '../api/patients'
@@ -9,7 +8,6 @@ import { PatientsPage } from '../pages/patients/PatientsPage'
 import { AssignmentsPage } from '../pages/assignments/AssignmentsPage'
 import { DoctorPatientsPage } from '../pages/records/DoctorPatientsPage'
 import { MedicalRecordPage } from '../pages/records/MedicalRecordPage'
-import { SecurityDashboard } from '../pages/dashboard/SecurityDashboard'
 import { AdminDashboard } from '../pages/dashboard/AdminDashboard'
 import { DoctorDashboard } from '../pages/dashboard/DoctorDashboard'
 import { ProfilePage, SettingsPage } from '../pages/profile/ProfilePages'
@@ -121,15 +119,15 @@ export default function ConnectedWorkspace() {
   }, [admin])
 
   useEffect(() => {
-    if (!admin || !accounts) return
+    if (!admin || path.path !== 'models') return
     let mounted = true
-    void loadSecurity(accounts).then(result => {
+    void loadSecurity().then(result => {
       if (mounted) setSecurityData(result)
     }).catch(() => {
       if (mounted) setSecurityError('Le service de sécurité est actuellement indisponible.')
     })
     return () => { mounted = false }
-  }, [admin, accounts, path.path])
+  }, [admin, path.path])
 
   if (!account) return <main id="contenu" tabIndex={-1} className={styles.access}>
     <h1>Accès protégé</h1>
@@ -142,16 +140,11 @@ export default function ConnectedWorkspace() {
   const clinical = account.role === 'MEDECIN'
   const navigation = admin ? securityNavigation : clinical ? clinicalNavigation : administrativeNavigation
   const current = `#/${path.path}`
-  const refreshSecurity = async () => setSecurityData(await loadSecurity(accounts ?? []))
-  const refreshCollection = () => {
-    void refreshSecurity().catch(() => {
-      setSecurityData(current => current && { ...current, authenticationAvailable: false })
-    })
-  }
-  const dashboard = admin ? <SecurityDashboard authenticationAvailable={securityData?.authenticationAvailable ?? false} {...(securityData ?? {})} {...(accounts ? { accounts } : {})} refresh={refreshCollection} />
+  const refreshSecurity = async () => setSecurityData(await loadSecurity())
+  const dashboard = admin ? <ConnectedDashboard />
     : clinical ? <DoctorDashboard {...(records ? { service: records } : {})} />
       : <AdminDashboard personal={account.role === 'ASSISTANT'} {...(patients ? { service: patients } : {})} />
-  const security = admin ? securityData?.service : undefined
+  const security = admin ? securityData : undefined
   const user = path.params.get('user') ?? ''
   const alert = path.params.get('alert') ?? ''
   const patientId = path.params.get('patient') ?? ''
@@ -181,12 +174,9 @@ export default function ConnectedWorkspace() {
       </> : path.path === 'profile' ? <ProfilePage account={account} />
         : path.path === 'settings' ? <SettingsPage {...theme} />
         : path.path === 'dashboard' ? dashboard
-        : security && path.path === 'auth' ? <>
-          <Notice value={!securityData?.authenticationAvailable ? { error: true, message: 'La collecte Keycloak est actuellement indisponible.' } : undefined} />
-          <AuditPage key={user} service={security} authentication user={user} />
-        </>
-        : security && path.path === 'audit' ? <AuditPage key={user} service={security} authentication={false} user={user} />
-        : security && path.path === 'alerts' ? <AlertsPage key={alert} service={security} refresh={refreshSecurity} initialAlert={alert} />
+        : admin && (path.path === 'auth' || path.path === 'audit')
+          ? <ConnectedAudit key={path.path + user} authentication={path.path === 'auth'} user={user} />
+        : admin && path.path === 'alerts' ? <ConnectedAlerts key={alert} initialAlert={alert} />
         : security && path.path === 'models' ? <ModelsPage service={security} refresh={refreshSecurity} />
         : patients && !admin && !clinical && path.path === 'patients'
           ? <PatientsPage key={path.params.toString()} service={patients} refresh={refreshPatients}
