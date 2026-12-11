@@ -22,6 +22,7 @@ export function SecurityDashboard({ service, accounts, authenticationAvailable =
   refresh?: () => void
 }) {
   const events = (service?.events() ?? [])
+  const activeModel = service?.models().find(model => model.status === 'Actif')
   const alerts = (service?.alerts() ?? [])
   const success = events.filter(item => item.action === 'Connexion réussie').length
   const days = lastSevenDays()
@@ -33,6 +34,7 @@ export function SecurityDashboard({ service, accounts, authenticationAvailable =
     {refresh && <Card>
       <p role="status">{authenticationAvailable ? 'Collecte Keycloak disponible.' : 'Collecte Keycloak indisponible.'}
         {' '}{authenticationLastSuccess ? `Dernière collecte réussie : ${displayDate(authenticationLastSuccess)}.` : 'Dernière collecte réussie inconnue.'}</p>
+      <p>{service ? activeModel ? `Modèle actif : Isolation Forest v${activeModel.version}.` : 'Aucun modèle actif. Les règles déterministes restent disponibles.' : 'État du modèle indisponible.'}</p>
       <Button variant="secondary" onClick={refresh}>Actualiser le statut de la collecte</Button>
     </Card>}
     <Metrics items={[

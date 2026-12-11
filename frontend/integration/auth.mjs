@@ -70,7 +70,7 @@ async function login(page, username, initialPassword, requiresMfa) {
   assert.equal(enrolled, requiresMfa)
 }
 
-test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes', { timeout: process.env.PHS_TEST_AUDIT === '1' ? 180000 : 90000 }, async context => {
+test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes', { timeout: process.env.PHS_TEST_DETECTION_ML === '1' ? 220000 : process.env.PHS_TEST_AUDIT === '1' ? 180000 : 90000 }, async context => {
   assert.ok(admin && password, 'Fournissez les identifiants initiaux d’une pile de test neuve.')
   const certificate = process.env.PHS_TEST_CERTIFICATE_SPKI
   const browser = await chromium.launch({
@@ -304,6 +304,76 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
     context.diagnostic(JSON.stringify({ knownErrors: doctorErrors.length, anonymousErrors: anonymous.length,
       hospitalLogouts: logouts.length, auditEntries: report.entries, rolesWithLogin: 4,
       observedIps: [...new Set(observed.map(row => row.ip))] }))
+  }
+  if (process.env.PHS_TEST_DETECTION_ML === '1') {
+    assert.equal(base, 'http://localhost:18881')
+    assert.equal(admin, 'lot1-admin')
+    await adminPage.goto(`${base}/#/dashboard`)
+    await adminPage.getByText('Aucun modèle actif. Les règles déterministes restent disponibles.').waitFor()
+    const asAdmin = (path, method, data) => api(adminPage, path, method, data)
+    const models = async () => (await asAdmin('/ml/models')).json()
+    const authEvents = async path => (await asAdmin(`/audit/authentication${path}`)).json()
+    assert.equal((await models()).length, 0)
+    assert.ok((await authEvents('?kind=LOGIN')).every(row => row.model_score === null))
+    assert.equal((await asAdmin('/ml/datasets', 'POST', { name: 'TEST-invalide.csv', content: 'x,y\n1,2' })).status(), 422)
+    async function candidate(seed) {
+      const csv = await (await asAdmin(`/ml/datasets/synthetic.csv?seed=${seed}`)).text()
+      const imported = await asAdmin('/ml/datasets', 'POST', { name: `TEST-Lot2-${seed}.csv`, content: csv })
+      assert.equal(imported.status(), 201)
+      const { id } = await imported.json()
+      const trained = await asAdmin(`/ml/datasets/${id}/train`, 'POST')
+      assert.equal(trained.status(), 201)
+      return { id, version: (await trained.json()).version }
+    }
+    const v1 = await candidate(42)
+    assert.equal((await models()).find(m => m.version === v1.version).status, 'Entraîné')
+    const decision = (version, approve) => asAdmin(`/ml/models/${version}/decision`, 'PUT', { approve })
+    assert.equal((await decision(v1.version, true)).status(), 204)
+    const scoreAccount = { ...assistant, username: `score-${suffix}`, email: `score-${suffix}@example.org` }
+    const newAccount = await asAdmin('/users', 'POST', scoreAccount)
+    assert.equal(newAccount.status(), 201)
+    const scorePage = await (await browser.newContext()).newPage()
+    observeToken(scorePage)
+    await login(scorePage, scoreAccount.username, (await newAccount.json()).temporaryPassword, false)
+    const { id: scoreActor } = await (await api(scorePage, '/auth/me')).json()
+    for (const page of [hospitalPage, doctorPage, scorePage]) {
+      for (const [path, method, data] of [
+        ['/audit/authentication', 'GET'], ['/alerts', 'GET'], ['/ml/models', 'GET'],
+        ['/ml/datasets', 'POST', { name: 'TEST.csv', content: 'x' }],
+        [`/ml/datasets/${v1.id}/train`, 'POST'],
+        [`/ml/models/${v1.version}/decision`, 'PUT', { approve: true }],
+        [`/ml/models/${v1.version}/decision`, 'PUT', { approve: false }],
+      ]) assert.equal((await api(page, path, method, data)).status(), 403)
+    }
+    const deadline = Date.now() + 78_000
+    let scored
+    do {
+      scored = (await authEvents(`?kind=LOGIN&actor=${scoreActor}`)).find(row => typeof row.model_score === 'number')
+      if (!scored) await delay(2000)
+    } while (!scored && Date.now() < deadline)
+    assert.ok(scored, 'Score réel V1 sur une connexion Keycloak collectée.')
+    assert.equal((await asAdmin('/ml/datasets/00000000-0000-0000-0000-000000000001/train', 'POST')).status(), 404)
+    assert.deepEqual((await models()).filter(m => m.status === 'Actif').map(m => m.version), [v1.version])
+    const discarded = await candidate(44)
+    const v2 = await candidate(43)
+    const evaluation = (await models()).find(m => m.version === v2.version).evaluation
+    assert.equal(evaluation.activeVersion, v1.version)
+    assert.equal(evaluation.comparisonState, 'compared')
+    assert.deepEqual(evaluation.benchmark.active.normal, evaluation.benchmark.candidate.normal)
+    assert.deepEqual(evaluation.benchmark.active.anomaly, evaluation.benchmark.candidate.anomaly)
+    assert.equal((await decision(discarded.version, false)).status(), 204)
+    assert.equal((await decision(v2.version, true)).status(), 204)
+    const all = await models()
+    assert.deepEqual(all.filter(m => m.status === 'Actif').map(m => m.version), [v2.version])
+    assert.equal(all.find(m => m.version === v1.version).status, 'Archivé')
+    assert.equal(all.find(m => m.version === discarded.version).status, 'Rejeté')
+    await adminPage.goto(`${base}/#/models`)
+    await adminPage.getByRole('table', { name: 'Métriques et matrices de confusion' }).waitFor()
+    await adminPage.goto(`${base}/#/dashboard`)
+    await adminPage.getByText(`Modèle actif : Isolation Forest v${v2.version}.`).waitFor()
+    context.diagnostic(JSON.stringify({ v1: v1.version, v2: v2.version, discarded: discarded.version,
+      v1Score: scored.model_score, v2Dataset: v2.id, benchmark: evaluation.benchmark.version,
+      benchmarkAccuracy: [evaluation.benchmark.active.accuracy, evaluation.benchmark.candidate.accuracy] }))
   }
   if (process.env.PHS_TEST_BUSINESS === '1') {
     const input = { firstName: 'Dossier', lastName: 'Synthétique', birthDate: '1980-01-01', sex: 'Autre', information: '' }

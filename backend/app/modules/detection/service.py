@@ -1,4 +1,5 @@
 import logging
+from datetime import timezone
 from uuid import uuid4
 
 from sqlalchemy import text
@@ -18,7 +19,7 @@ def features(db, event):
             AND occurred_at <= :occurred_at AND occurred_at >= :occurred_at - interval '30 days'
     """), event).mappings().one()
     return {
-        "failures": row.failures, "attempts": row.attempts, "hour": event["occurred_at"].hour,
+        "failures": row.failures, "attempts": row.attempts, "hour": event["occurred_at"].astimezone(timezone.utc).hour,
         "unusual_ip": int(bool(event["ip"] and row.previous_logins and not row.known_ip)),
     }
 
@@ -38,8 +39,8 @@ def evaluate(db, event):
         add_alert(db, event["id"], "Échecs répétés sur dix minutes", "Haute")
     if values["attempts"] >= 10:
         add_alert(db, event["id"], "Fréquence de tentatives élevée", "Haute")
-    if event["kind"] == "LOGIN" and values["hour"] < 5:
-        add_alert(db, event["id"], "Connexion nocturne (UTC)", "Faible")
+    if event["kind"] == "LOGIN" and not 8 <= values["hour"] < 18:
+        add_alert(db, event["id"], "Connexion hors plage 08–18 h (UTC)", "Moyenne")
     if event["kind"] == "LOGIN" and values["unusual_ip"]:
         add_alert(db, event["id"], "Adresse IP inhabituelle", "Moyenne")
     try:
