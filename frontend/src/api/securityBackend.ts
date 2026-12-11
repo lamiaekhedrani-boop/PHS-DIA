@@ -9,6 +9,7 @@ type StoredAlert = Alert & { date: string; subject: string | null; kind: string;
 export async function loadSecurity(accounts: readonly Account[]): Promise<{
   service: SecurityService
   authenticationAvailable: boolean
+  authenticationLastSuccess: string | null
 }> {
   const [events, audit, alerts, datasets, models, collection] = await Promise.all([
     request<Event[]>('/audit/authentication?limit=1000'),
@@ -16,10 +17,11 @@ export async function loadSecurity(accounts: readonly Account[]): Promise<{
     request<StoredAlert[]>('/alerts?limit=1000'),
     request<Dataset[]>('/ml/datasets'),
     request<Model[]>('/ml/models'),
-    request<{ available: boolean }>('/audit/collection-status'),
+    request<{ available: boolean; lastSuccessAt: string | null }>('/audit/collection-status'),
   ])
   return {
     authenticationAvailable: collection.available,
+    authenticationLastSuccess: collection.lastSuccessAt,
     service: {
       accounts: () => accounts,
       events: () => events,

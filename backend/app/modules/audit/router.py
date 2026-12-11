@@ -37,4 +37,4 @@ def authentication(actor: UUID | None = None, kind: str | None = None, since: da
 
 @router.get("/collection-status")
 def collection_status():
-    return {"available": collector.available()}
+    return collector.status()

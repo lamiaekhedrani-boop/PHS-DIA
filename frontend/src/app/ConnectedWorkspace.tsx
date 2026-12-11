@@ -142,10 +142,15 @@ export default function ConnectedWorkspace() {
   const clinical = account.role === 'MEDECIN'
   const navigation = admin ? securityNavigation : clinical ? clinicalNavigation : administrativeNavigation
   const current = `#/${path.path}`
-  const dashboard = admin ? <SecurityDashboard {...(securityData ?? {})} {...(accounts ? { accounts } : {})} />
+  const refreshSecurity = async () => setSecurityData(await loadSecurity(accounts ?? []))
+  const refreshCollection = () => {
+    void refreshSecurity().catch(() => {
+      setSecurityData(current => current && { ...current, authenticationAvailable: false })
+    })
+  }
+  const dashboard = admin ? <SecurityDashboard authenticationAvailable={securityData?.authenticationAvailable ?? false} {...(securityData ?? {})} {...(accounts ? { accounts } : {})} refresh={refreshCollection} />
     : clinical ? <DoctorDashboard {...(records ? { service: records } : {})} />
       : <AdminDashboard personal={account.role === 'ASSISTANT'} {...(patients ? { service: patients } : {})} />
-  const refreshSecurity = async () => setSecurityData(await loadSecurity(accounts ?? []))
   const security = admin ? securityData?.service : undefined
   const user = path.params.get('user') ?? ''
   const alert = path.params.get('alert') ?? ''

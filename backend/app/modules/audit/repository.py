@@ -31,7 +31,7 @@ def business_events(db, *, actor, action, target, since, until, limit, offset):
 
 def authentication_events(db, *, actor, kind, since, until, limit, offset):
     return db.execute(text("""
-        SELECT e.id, e.occurred_at AS date, coalesce(u.id::text, e.subject, '') AS actor,
+        SELECT e.id, e.occurred_at AS date, e.kind, coalesce(u.id::text, e.subject, '') AS actor,
             CASE e.kind WHEN 'LOGIN' THEN 'Connexion réussie'
                 WHEN 'LOGIN_ERROR' THEN 'Échec de connexion' WHEN 'LOGOUT' THEN 'Déconnexion'
                 ELSE e.kind END AS action,

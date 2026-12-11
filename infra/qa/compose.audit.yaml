@@ -1,0 +1,21 @@
+services:
+  keycloak:
+    environment:
+      KC_PROXY_TRUSTED_ADDRESSES: 172.29.193.10
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD}
+  backend:
+    environment:
+      FORWARDED_ALLOW_IPS: 172.29.193.10
+  frontend:
+    networks:
+      edge:
+        ipv4_address: 172.29.193.10
+networks:
+  edge:
+    ipam:
+      config: !override
+        - subnet: 172.29.193.0/24
+volumes:
+  postgres-data:
+    name: ${PHS_LOT1_VOLUME:-phs-dia-lot1_postgres-data}

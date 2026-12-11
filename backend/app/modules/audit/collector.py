@@ -1,7 +1,6 @@
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
-import logging
 
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -9,9 +8,6 @@ from sqlalchemy.orm import Session
 from app.core.database import engine
 from app.modules.detection import service as detection
 from app.modules.users.keycloak import Keycloak
-
-logger = logging.getLogger(__name__)
-
 
 def normalize(raw):
     keys = ("time", "type", "userId", "ipAddress", "error", "sessionId", "clientId")
@@ -49,14 +45,25 @@ def collect():
         return True
 
 
-last_success: datetime | None = None
+# Publication atomique du dernier résultat et de la dernière réussite.
+_collection_state: tuple[bool, datetime | None] = (False, None)
 
 
 def run_collection():
-    global last_success
-    if collect():
-        last_success = datetime.now(timezone.utc)
+    global _collection_state
+    try:
+        completed = collect()
+    except Exception:
+        _collection_state = (False, _collection_state[1])
+        raise
+    if completed:
+        _collection_state = (True, datetime.now(timezone.utc))
 
 
-def available() -> bool:
-    return last_success is not None and datetime.now(timezone.utc) - last_success < timedelta(minutes=3)
+def status():
+    succeeded, last_success = _collection_state
+    available = (
+        succeeded and last_success is not None
+        and datetime.now(timezone.utc) - last_success < timedelta(minutes=3)
+    )
+    return {"available": available, "lastSuccessAt": last_success}

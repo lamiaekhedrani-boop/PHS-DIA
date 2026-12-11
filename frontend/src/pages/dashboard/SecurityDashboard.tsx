@@ -1,6 +1,7 @@
 import type { SecurityService } from '../../api/security'
 import { ActivityChart, DonutChart } from '../../components/charts/ActivityCharts'
 import { Badge } from '../../components/ui/Badge'
+import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { SeverityBadge } from '../../components/ui/SeverityBadge'
 import { DataTable, Metrics, PageTitle } from '../../components/ui/Workspace'
@@ -13,7 +14,13 @@ const severity: { label: Alert['severity']; tone: 'danger' | 'warning' | 'neutra
   { label: 'Haute', tone: 'danger' }, { label: 'Moyenne', tone: 'warning' }, { label: 'Faible', tone: 'neutral' },
 ]
 
-export function SecurityDashboard({ service, accounts, authenticationAvailable = true }: { authenticationAvailable?: boolean; service?: SecurityService; accounts?: ReturnType<SecurityService["accounts"]> }) {
+export function SecurityDashboard({ service, accounts, authenticationAvailable = true, authenticationLastSuccess, refresh }: {
+  authenticationAvailable?: boolean
+  authenticationLastSuccess?: string | null
+  service?: SecurityService
+  accounts?: ReturnType<SecurityService["accounts"]>
+  refresh?: () => void
+}) {
   const events = (service?.events() ?? [])
   const alerts = (service?.alerts() ?? [])
   const success = events.filter(item => item.action === 'Connexion réussie').length
@@ -23,6 +30,11 @@ export function SecurityDashboard({ service, accounts, authenticationAvailable =
 
   return <>
     <PageTitle title="Supervision de la sécurité" description="Suivez les accès, les événements d’authentification et les alertes." />
+    {refresh && <Card>
+      <p role="status">{authenticationAvailable ? 'Collecte Keycloak disponible.' : 'Collecte Keycloak indisponible.'}
+        {' '}{authenticationLastSuccess ? `Dernière collecte réussie : ${displayDate(authenticationLastSuccess)}.` : 'Dernière collecte réussie inconnue.'}</p>
+      <Button variant="secondary" onClick={refresh}>Actualiser le statut de la collecte</Button>
+    </Card>}
     <Metrics items={[
       ['Comptes actifs', (service?.accounts() ?? accounts)?.filter(item => item.status === 'Actif').length ?? '—', 'users'],
       ['Connexions réussies', service && authenticationAvailable ? success : '—', 'check'], ['Échecs de connexion', service && authenticationAvailable ? events.filter(item => item.action === 'Échec de connexion').length : '—', 'shield'],

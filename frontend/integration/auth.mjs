@@ -3,6 +3,7 @@ import { Buffer } from 'node:buffer'
 import { createHmac, randomBytes } from 'node:crypto'
 import process from 'node:process'
 import test from 'node:test'
+import { setTimeout as delay } from 'node:timers/promises'
 import { URL, URLSearchParams } from 'node:url'
 import { chromium } from 'playwright'
 
@@ -69,7 +70,7 @@ async function login(page, username, initialPassword, requiresMfa) {
   assert.equal(enrolled, requiresMfa)
 }
 
-test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes', { timeout: 90000 }, async context => {
+test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes', { timeout: process.env.PHS_TEST_AUDIT === '1' ? 180000 : 90000 }, async context => {
   assert.ok(admin && password, 'Fournissez les identifiants initiaux d’une pile de test neuve.')
   const certificate = process.env.PHS_TEST_CERTIFICATE_SPKI
   const browser = await chromium.launch({
@@ -238,6 +239,72 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   assert.equal((await api(doctorPage, '/users')).status(), 403)
   await verifyDashboard(doctorPage, 'Tableau de bord médical', 'MEDECIN')
   await (await verifyRestoration(doctorPage)).close()
+  if (process.env.PHS_TEST_AUDIT === '1') {
+    const doctorId = (await (await api(doctorPage, '/auth/me')).json()).id
+    const hospitalId = (await (await api(hospitalPage, '/auth/me')).json()).id
+    const adminId = (await (await api(adminPage, '/auth/me')).json()).id
+    const since = new Date(Date.now() - 10_000).toISOString()
+    const failing = await (await browser.newContext()).newPage()
+    for (const username of [doctor.username, doctor.username, doctor.username, `absent-${suffix}`]) {
+      await failing.goto(base)
+      await failing.locator('#username').fill(username)
+      await fillSecret(failing.locator('#password'), `Faux!${randomBytes(20).toString('hex')}`)
+      const attempted = failing.waitForResponse(response =>
+        new URL(response.url()).pathname.endsWith('/login-actions/authenticate') && response.request().method() === 'POST')
+      await failing.locator('#kc-login').click()
+      assert.ok((await attempted).status() < 500)
+    }
+    await failing.close()
+    await hospitalPage.locator('summary[aria-label^="Menu du profil"]').click()
+    await hospitalPage.getByRole('link', { name: 'Déconnexion' }).click()
+    await hospitalPage.getByRole('button', { name: 'Se connecter' }).waitFor()
+
+    const audit = path => api(adminPage, `/audit/${path}`)
+    assert.equal((await api(doctorPage, '/audit/authentication')).status(), 403)
+    const deadline = Date.now() + 85_000
+    let errors, logouts
+    do {
+      errors = await (await audit(`authentication?kind=LOGIN_ERROR&since=${encodeURIComponent(since)}`)).json()
+      logouts = await (await audit(`authentication?kind=LOGOUT&actor=${hospitalId}`)).json()
+      if (errors.filter(row => row.actor === doctorId).length >= 3 && errors.some(row => !row.actor) && logouts.length) break
+      await delay(2000)
+    } while (Date.now() < deadline)
+    const doctorErrors = errors.filter(row => row.actor === doctorId)
+    const anonymous = errors.filter(row => !row.actor)
+    assert.equal(doctorErrors.length, 3)
+    assert.equal(anonymous.length, 1)
+    assert.ok(logouts.length > 0)
+    for (const actor of [adminId, created.id, hospitalId, doctorId]) {
+      const response = await audit(`authentication?kind=LOGIN&actor=${actor}`)
+      assert.equal(response.status(), 200)
+      const list = await response.json()
+      assert.ok(list.length > 0)
+      for (const row of list) {
+        assert.equal(row.actor, actor)
+        assert.equal(row.kind, 'LOGIN')
+      }
+    }
+    const observed = [...doctorErrors, ...anonymous, ...logouts]
+    assert.equal(new Set(observed.map(row => row.id)).size, observed.length)
+    for (const row of observed) {
+      assert.ok(row.id && Number.isFinite(Date.parse(row.date)) && row.ip)
+      assert.equal(row.target, 'Keycloak')
+      assert.deepEqual(Object.keys(row).sort(), ['action','actor','date','error','id','ip','kind','model_score','target'])
+    }
+    const report = await (await audit('integrity')).json()
+    assert.ok(report.valid && report.entries > 0)
+    const status = await (await audit('collection-status')).json()
+    assert.ok(status.available && Number.isFinite(Date.parse(status.lastSuccessAt)))
+    await adminPage.goto(`${base}/#/dashboard`)
+    await adminPage.getByRole('status').filter({ hasText: 'Collecte Keycloak disponible' }).waitFor()
+    await adminPage.getByRole('button', { name: 'Actualiser le statut de la collecte' }).click()
+    await adminPage.goto(`${base}/#/auth`)
+    await adminPage.getByRole('heading', { name: 'Événements Keycloak' }).waitFor()
+    await adminPage.getByRole('cell', { name: 'Échec de connexion', exact: true }).first().waitFor()
+    context.diagnostic(JSON.stringify({ knownErrors: doctorErrors.length, anonymousErrors: anonymous.length,
+      hospitalLogouts: logouts.length, auditEntries: report.entries, rolesWithLogin: 4,
+      observedIps: [...new Set(observed.map(row => row.ip))] }))
+  }
   if (process.env.PHS_TEST_BUSINESS === '1') {
     const input = { firstName: 'Dossier', lastName: 'Synthétique', birthDate: '1980-01-01', sex: 'Autre', information: '' }
     const creation = await api(hospitalPage, '/patients', 'POST', input)
