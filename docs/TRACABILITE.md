@@ -16,3 +16,7 @@
 | EF-49 à EF-53 | CSV numérique synthétique, Isolation Forest, métriques et validation | Import, réentraînement et approbation par API. Les métriques restent propres au dataset synthétique |
 
 Le [rapport du Lot 7](FINAL_ACCEPTANCE_REPORT.md#traçabilité-des-53-exigences-fonctionnelles) détaille chaque EF-01 à EF-53, les preuves rejouées, les preuves historiques et la couverture ENF.
+
+## État de préparation permanente — Lot 7B
+
+La restauration vérifiée, la migration de copie `0007_ml` vers `0009_security_views` et le contrôle `alembic check` ne valent pas recette permanente. Le login administrateur TOTP n’a pas été validé sur la copie lors de la reprise, et l’accès Admin REST après scope `kc-admin-api` n’a pas été confirmé. En conséquence EF-01 à EF-06 (authentification/session/MFA) et EF-32 à EF-33 (collecte Keycloak sur le realm cloné) restent des gates non validées pour la nouvelle version permanente. Aucune migration permanente n’a été lancée. Voir [PERMANENT_DEPLOYMENT_VALIDATION.md](PERMANENT_DEPLOYMENT_VALIDATION.md).

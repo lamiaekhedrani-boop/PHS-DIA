@@ -1,7 +1,14 @@
 FROM python:3.12-slim
 WORKDIR /srv
 COPY requirements.txt constraints.txt ./
-RUN pip install --no-cache-dir -r requirements.txt -c constraints.txt && useradd --system --uid 10001 phs
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade perl-base \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' perl-base)" ge '5.40.1-6+deb13u1' \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir -r requirements.txt -c constraints.txt \
+    && pip check \
+    && python -m pip uninstall -y pip \
+    && useradd --system --uid 10001 phs
 COPY app app
 COPY migrations migrations
 COPY alembic.ini .

@@ -34,3 +34,12 @@ Les références SRS et SDD ont été relues à partir de leur extraction locale
 - Lot 5 · [Validation globale de sécurité](SECURITY_VALIDATION.md). Durcissement API, proxy et JWT, corrections ciblées de dépendances et limites avant déploiement.
 - Lot 6 · [Interfaces et thème Keycloak validés](UI_UX_FINALIZATION.md) au commit `1a6f028`.
 - Lot 7 · [Recette finale isolée, risques et procédure de mise en service](FINAL_ACCEPTANCE_REPORT.md). Projet permanent arrêté et mise à jour soumise à autorisation explicite.
+
+## Lot 7B — reprise contrôlée
+
+- [x] Sauvegarde permanente et restauration de contrôle revalidées par empreintes; base restaurée et contrôles d’intégrité décrits dans [PERMANENT_DEPLOYMENT_VALIDATION.md](PERMANENT_DEPLOYMENT_VALIDATION.md).
+- [x] Corrections ciblées de dépendances et demande de scope Keycloak `kc-admin-api` préparées dans le worktree.
+- [ ] Gate bloquante : prouver le login OIDC/PKCE avec TOTP et l’accès Admin REST `view-events` sur la copie restaurée. Le navigateur a échoué au TOTP et l’appel `/events` après scope n’a pas été atteint.
+- [ ] Aucun changement permanent, migration ou activation modèle effectué. La pile permanente est restée arrêtée.
+- [ ] Reprendre la qualification des avis dépendances, puis refaire les gates ci-dessus et une restauration de contrôle fraîche avant toute mise à jour permanente.
+- [x] Seuil fixe actuel de 10 tentatives/10 minutes conservé; proposition relative du SDD non activée, arbitrage documenté en attente.

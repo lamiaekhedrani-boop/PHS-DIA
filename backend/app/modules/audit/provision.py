@@ -18,6 +18,23 @@ def client_id(admin, name):
     return UUID(exact[0]["id"])
 
 
+def ensure_admin_api_scope(admin, service_client):
+    service = client_id(admin, service_client)
+    response = admin.get("client-scopes")
+    response.raise_for_status()
+    matches = [scope for scope in response.json() if scope["name"] == "kc-admin-api"]
+    if len(matches) != 1:
+        raise ValueError("Le scope d’audience administrative attendu est absent ou ambigu.")
+    scope = matches[0]
+    for mapping_name in ("default-client-scopes", "optional-client-scopes"):
+        mappings = f"clients/{service}/{mapping_name}"
+        response = admin.get(mappings)
+        response.raise_for_status()
+        if any(item["name"] == "kc-admin-api" for item in response.json()):
+            return
+    admin.put(f"clients/{service}/optional-client-scopes/{UUID(scope['id'])}").raise_for_status()
+
+
 def grant_view_events(admin, service_client):
     service = client_id(admin, service_client)
     management = client_id(admin, "realm-management")
@@ -48,6 +65,7 @@ def main():
             headers={"Authorization": f"Bearer {token}"},
             timeout=5,
         ) as admin:
+            ensure_admin_api_scope(admin, config.service_client)
             grant_view_events(admin, config.service_client)
     except httpx.HTTPStatusError as exc:
         sys.exit(f"Attribution Keycloak refusée ou impossible (HTTP {exc.response.status_code}).")

@@ -105,7 +105,7 @@ async function login(page, username, initialPassword, requiresMfa, existingOtp) 
     }
   }
   await dashboard.waitFor()
-  assert.equal(enrolled, requiresMfa)
+  assert.equal(enrolled || verifiedOtp, requiresMfa)
   assert.equal(verifiedOtp, Boolean(existingOtp))
   if (process.env.PHS_LOT7_METRICS && existingOtp) console.log("LOT7_EXISTING_OTP_TO_DASHBOARD_MS", Math.round(performance.now() - submittedAt))
   return { updatedPassword, enrolledSecret }
@@ -221,7 +221,9 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   assert.equal((await adminPage.request.get(`${base}/health`)).status(), 200)
   assert.equal((await adminPage.request.get(`${base}/api/users`)).status(), 401)
   observeToken(adminPage)
-  const firstLogin = await login(adminPage, admin, password, true)
+  const existingAdminOtp = process.env.PHS_TEST_PRESERVE_EXISTING_ADMIN === '1'
+    ? process.env.PHS_ADMIN_TOTP : undefined
+  const firstLogin = await login(adminPage, admin, password, true, existingAdminOtp)
   if (process.env.PHS_TEST_EXPECTED_KID) {
     const token = tokens.get(adminPage)
     assert.ok(token)

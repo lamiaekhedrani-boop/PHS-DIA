@@ -17,7 +17,7 @@ class Keycloak:
             response = self.http.post(
                 f"{config.internal_realm}/protocol/openid-connect/token",
                 data={"grant_type": "client_credentials", "client_id": config.service_client,
-                      "client_secret": config.service_secret},
+                      "client_secret": config.service_secret, "scope": "kc-admin-api"},
             )
             response.raise_for_status()
             self.http.headers["Authorization"] = f"Bearer {response.json()['access_token']}"
