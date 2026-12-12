@@ -1,5 +1,7 @@
 # Guide technique et préparation à la soutenance
 
+> Document historique conservé comme preuve. Les commandes, l’ancien état 403 et la règle nocturne avant 05 h/Faible ne décrivent plus la livraison actuelle. Consulter les [guides actuels](README.md) et la [recette permanente](PERMANENT_DEPLOYMENT_VALIDATION.md) avant toute opération. Les résultats scientifiques ci-dessous restent ceux de leur expérience d’origine.
+
 [État initial](ML_SECURITY_BASELINE.md) · [Protocole et résultats](ML_EVALUATION_PROTOCOL.md)
 
 ## Arborescence à parcourir

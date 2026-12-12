@@ -1,0 +1,41 @@
+# Documentation PHS-DIA
+
+[Accueil du dépôt](../README.md) · [Checkpoint de livraison](../LOT8_CHECKPOINT.md)
+
+## Lire l’état actuel
+
+La livraison applicative validée est `50ad8e1` : révision locale `phs-dia-dev-7b2`, Keycloak 26.8.2, migration `0009_security_views`, aucun modèle ML actif. Les guides du Lot8A synthétisent cet état à partir du code et des preuves existantes. Ils n’exécutent ni déploiement ni nouvelle recette.
+
+| Besoin | Guide actuel |
+| --- | --- |
+| Reprendre l’installation livrée, configuration, ports et versions | [Installation et déploiement](guides/INSTALLATION_DEPLOIEMENT.md) |
+| Comprendre les composants, données et contrats | [Architecture](guides/ARCHITECTURE.md) |
+| Connaître les endpoints et restrictions backend | [API et permissions](guides/API_PERMISSIONS.md) |
+| Comprendre IAM, JWT, audit, récupération et écarts | [Sécurité](guides/SECURITE.md) |
+| Sauvegarder, restaurer et maintenir sans perte | [Maintenance](guides/MAINTENANCE.md) |
+| Développer et sélectionner les tests sans toucher au permanent | [Développement et tests](guides/DEVELOPPEMENT_TESTS.md) |
+
+## Références et preuves
+
+Le [SRS v1.0](specifications/SRS_PHS-DIA_v1.0.pdf) définit les comportements et autorisations; le [SDD v1.0](specifications/SDD_PHS-DIA_v1.0.pdf) décrit l’architecture proposée. Les écarts sont explicités dans l’[inventaire documentaire](DOCUMENTATION_INVENTORY.md), sans modifier les spécifications. [AGENTS.md](../AGENTS.md) définit les règles permanentes de travail.
+
+Le [suivi](SUIVI.md) et la [traçabilité](TRACABILITE.md) regroupent les validations. Pour une preuve de résultat ou une instruction opératoire actuelle, utiliser le [rapport permanent](PERMANENT_DEPLOYMENT_VALIDATION.md). Le [checkpoint du Lot7B](../LOT7B_CHECKPOINT.md) retrace les incidents et leur résolution; ses anciennes sections ne décrivent pas toutes l’état courant.
+
+| Étape historique | Rapport conservé |
+| --- | --- |
+| Lot1, collecte IAM | [KEYCLOAK_AUDIT_VALIDATION](KEYCLOAK_AUDIT_VALIDATION.md) |
+| Lot2, règles et cycle ML isolé | [DETECTION_ML_VALIDATION](DETECTION_ML_VALIDATION.md) |
+| Lot3, audit/alertes/dashboard | [AUDIT_ALERTS_DASHBOARD_VALIDATION](AUDIT_ALERTS_DASHBOARD_VALIDATION.md) |
+| Lot4, métier hospitalier | [BUSINESS_MODULES_VALIDATION](BUSINESS_MODULES_VALIDATION.md) |
+| Lot5, sécurité | [SECURITY_VALIDATION](SECURITY_VALIDATION.md) |
+| Lot6, UI/UX et thème | [UI_UX_FINALIZATION](UI_UX_FINALIZATION.md) |
+| Lot7, recette finale isolée | [FINAL_ACCEPTANCE_REPORT](FINAL_ACCEPTANCE_REPORT.md) |
+| Lot7B, recette permanente | [PERMANENT_DEPLOYMENT_VALIDATION](PERMANENT_DEPLOYMENT_VALIDATION.md) |
+
+Ces rapports sont des preuves datées. Les ports de recette, anciens worktrees temporaires, versions de Keycloak et modèles de test qu’ils citent ne sont pas la configuration permanente actuelle. Les [captures existantes](captures/) sont également des preuves historiques, pas de nouvelles captures de livraison.
+
+## ML applicatif et expérimentations
+
+Le [protocole d’évaluation applicatif](ML_EVALUATION_PROTOCOL.md), l’[état initial ML](ML_SECURITY_BASELINE.md), le [guide historique ML/sécurité](ML_SECURITY_TECHNICAL_GUIDE.md) et les [notebooks](notebooks/) sont conservés. Le guide historique contient des conventions remplacées, notamment l’ancienne règle nocturne. Le contrat actuel et ses limites sont décrits dans les guides d’architecture et sécurité.
+
+Les études `experiment/ml-*` et leurs artefacts restent dans le dépôt/worktree expérimental voisin. Aucun dataset, modèle ou résultat n’a été déplacé ou fusionné pendant le Lot8A. La documentation scientifique consolidée, le guide utilisateur, les UML et la démonstration restent à produire dans les lots suivants.

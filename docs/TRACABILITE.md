@@ -36,3 +36,7 @@ Actualisation Lot 7B.1 : les gates Keycloak de la copie sont désormais vérifi�
 | ENF persistance/déploiement | stop/up sans perte : 9 patients fictifs, 6 affectations, 3 entrées médicales, 8 comptes; 0009, health sains | HTTP loopback uniquement; HIGH et mesure JVM résiduels |
 
 Le [rapport permanent](PERMANENT_DEPLOYMENT_VALIDATION.md) remplace l’état « migration non commencée » des checkpoints historiques. La pile de recette ne fournit aucune donnée à la base permanente. La conformité hospitalière réelle et l’exposition publique ne sont pas établies.
+
+## Lot8A — documentation
+
+Les [guides techniques](README.md) relient les contrats et permissions actuels aux sources et aux preuves de recette existantes. L’[inventaire](DOCUMENTATION_INVENTORY.md) signale les divergences SRS/SDD et documents historiques. Cette réorganisation documentaire n’ajoute aucune validation d’exigence fonctionnelle ou non fonctionnelle.

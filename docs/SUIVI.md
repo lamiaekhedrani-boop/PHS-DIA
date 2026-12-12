@@ -14,7 +14,7 @@
 
 Les références SRS et SDD ont été relues à partir de leur extraction locale. Le SRS régit les permissions. La validation locale a couvert les quatre rôles, le JWT et le TOTP, les opérations métier et ML, les migrations, les 11 tests frontend et les 6 tests backend.
 
-## Reprise après redémarrage
+## Historique — reprise après redémarrage avant finalisation
 
 - Pile permanente saine sur le port 8080 et migration `0007_ml` à la tête.
 - Le compte de service existant reçoit toujours HTTP 403 sur la lecture des événements. La commande documentée permet d’attribuer et de vérifier le droit avec un jeton d’administration autorisé.
@@ -65,3 +65,7 @@ Les références SRS et SDD ont été relues à partir de leur extraction locale
 - [ ] Aucun modèle permanent actif : fonctionnement par règles, décision ML future distincte.
 - [ ] HIGH des images/JAR, mitigation JDK provisoire, réconciliation durable et actualisation du statut de collecte restent documentés. Aucune validation d’exposition publique.
 - [ ] Revue utilisateur finale puis autorisation du Lot8.
+
+## Lot8A — documentation technique
+
+Lot7B.2 validé par l’utilisatrice au commit `50ad8e1`. README réorganisé, [index documentaire](README.md), [inventaire](DOCUMENTATION_INVENTORY.md) et six guides techniques créés. Les rapports et artefacts historiques sont conservés. Voir [LOT8_CHECKPOINT](../LOT8_CHECKPOINT.md) pour le guide utilisateur, les UML, le dossier scientifique et la démonstration restant à produire. Aucun contrôle applicatif relancé, aucune modification du permanent ni entraînement dans ce lot documentaire.
