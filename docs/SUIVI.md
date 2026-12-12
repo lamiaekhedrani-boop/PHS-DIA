@@ -43,3 +43,10 @@ Les références SRS et SDD ont été relues à partir de leur extraction locale
 - [ ] Aucun changement permanent, migration ou activation modèle effectué. La pile permanente est restée arrêtée.
 - [ ] Reprendre la qualification des avis dépendances, puis refaire les gates ci-dessus et une restauration de contrôle fraîche avant toute mise à jour permanente.
 - [x] Seuil fixe actuel de 10 tentatives/10 minutes conservé; proposition relative du SDD non activée, arbitrage documenté en attente.
+
+### Lot 7B.1 — contrôles Keycloak résolus sur la copie
+
+- [x] Cause du rejet TOTP corrigée dans l’export de recette (UTF-8 interne → Base32), sans modifier les credentials ni le MFA. Les deux rôles administrateurs passent enrôlement et connexion déjà enrôlée; mauvais codes refusés.
+- [x] Scope/audience Admin REST vérifiés : sans scope 401, avec scope 200; opération hors droits 403. Gestion des comptes et collecte réelle vers PostgreSQL/dashboard passent.
+- [x] Compte temporaire de récupération supprimé par Admin REST, utilisateurs et sessions master à zéro.
+- [ ] Reprise de la mise en service permanente en attente de validation; aucune migration ni modification permanente dans cette intervention.

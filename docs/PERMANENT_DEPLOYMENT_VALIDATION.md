@@ -1,5 +1,7 @@
 # Lot 7B — Validation du déploiement permanent
 
+> Actualisation Lot 7B.1 : les trois blocages Keycloak ont été levés **sur la copie uniquement**. Voir la section finale. Les observations d’échec ci-dessous sont conservées comme historique de la préparation; elles ne décrivent plus le résultat final des sondes corrigées. Aucune mise à jour permanente n’a eu lieu.
+
 Date du checkpoint : 12 décembre 2026. Branche `feat/application-finalization`, base `e6471ee`.
 
 ## Décision d’état
@@ -83,3 +85,52 @@ sha256sum --quiet -c RESTORE.SHA256
 ```
 
 Les fichiers `/tmp/7b-*` et `/tmp/7b-e2e.env` sont temporaires; certains contiennent des secrets et ne doivent ni être affichés, ni copiés dans Git. Ne relancer les scripts de provisionnement qu’après inspection de leur cible et de leur logique de suppression des identités temporaires.
+
+## Résolution ciblée Lot 7B.1
+
+### TOTP : cause et correction
+
+Le défaut provenait du script de préparation du test : il utilisait la valeur interne du credential Keycloak comme si elle était déjà encodée en Base32 et la passait en majuscules. Cette valeur est ici un secret UTF-8 de 20 octets. Le générateur Node attend le Base32 de ces octets. La conversion correcte est `base64.b32encode(raw.encode()).decode().rstrip('=')`, versionnée dans `tools/lot7b_otp_env.py`. Elle lit seulement `candidate_iam` et écrit un fichier local de test protégé; elle ne met à jour aucun credential. Le secret n’est jamais affiché.
+
+Horloges hôte et Keycloak mesurées dans le même contrôle : epoch UTC `1797113419` des deux côtés. Le générateur Node utilise `Date.now()` sur le même hôte. Politique effective conservée : TOTP, HmacSHA1, 6 chiffres, période 30 s, fenêtre 1. Les codes sont calculés à la soumission; la reconnexion après enrôlement attend le prochain pas de 30 secondes. Les preuves ne nécessitent ni fenêtre élargie ni comparaison avec un ancien serveur.
+
+`frontend/integration/keycloak-lot7b.mjs` a réussi : compte ADMIN_SYS d’origine déjà enrôlé; enrôlement initial et reconnexion de deux nouveaux comptes synthétiques ADMIN_SYS et ADMIN_HOSP; refus explicite d’un mauvais code à chaque connexion déjà enrôlée; accès API 200 après le bon code. PKCE S256 et feuille CSS du thème PHS-DIA sont vérifiés. Le thème transmet correctement le formulaire natif. Les enregistrements complets des credentials du compte d’origine correspondent encore à ceux de la base source restaurée après tous les essais. Les deux nouveaux comptes de recette sont conservés désactivés.
+
+### Audience et permissions administratives
+
+La documentation officielle impose la portée `kc-admin-api` et une audience correspondant à l’URL de l’API administrative, et non la chaîne littérale `admin-api` : [guide Keycloak 26.8.2](https://www.keycloak.org/docs/26.8.2/upgrading/#_admin_rest_api_audience_check). L’ancienne assertion de la sonde était incorrecte. La portée intégrée est affectée au client comme scope optionnel et demandée par le backend déjà corrigé au commit `34f70ec`.
+
+Un nouveau jeton a effectivement `scope=kc-admin-api email profile roles` et les audiences `http://localhost:8080/iam/admin/realms/phs-dia` et `realm-management`. L’URL publique, `/iam` et la résolution d’audience concordent; l’appel transporte le jeton via l’URL interne `http://keycloak:8080/iam`. `GET /events` répond 200. Sans demander la portée optionnelle, un jeton neuf reçoit 401 sur la même route. La vérification d’audience demeure donc active.
+
+Permissions effectives : `view-realm`, `manage-users` préexistants et `view-events` ajouté précédemment. Aucun `realm-admin`. Les créations des deux comptes synthétiques, modifications des rôles, désactivations et déblocages ont réussi via les API applicatives, et une tentative de création de rôle realm par le service account a reçu 403. Le 401 correspond ici à l’audience/scope manquant; le 403 testé correspond à une autorisation insuffisante avec un jeton valide.
+
+La collecte réelle Keycloak → backend → PostgreSQL réussit. À une mesure, la table contenait 268 événements et 268 identifiants distincts. Plusieurs cycles ont réussi sans duplication d’identifiant; le nombre total peut augmenter même sans connexion utilisateur, car l’obtention des jetons service produit des événements CLIENT_LOGIN. La chaîne d’audit passe. Le test Chromium reçoit 200 sur l’API d’audit, constate `available=true` sur le statut de collecte et affiche le dashboard. Une sonde complémentaire attend explicitement le texte « Collecte Keycloak disponible. » à l’écran et passe.
+
+### Retrait de la récupération temporaire
+
+La copie contenait encore `lot7b_recovery_user`, version normalisée du nom `LOT7B_RECOVERY_USER`. Le logout du compte invalide immédiatement son jeton; supprimer ensuite le compte avec ce jeton avait provoqué 401. La procédure corrigée déconnecte le compte, obtient un nouveau jeton, puis le supprime via Admin REST (204). Vérifications finales en lecture seule : aucun utilisateur dans `master`, aucun nom de récupération et aucune session dans `master`. Aucun recours à l’écriture directe des tables Keycloak et aucun nouveau bootstrap nécessaires. La [procédure officielle](https://www.keycloak.org/server/bootstrap-admin-recovery) impose le retrait des identités temporaires; celui-ci est désormais prouvé sur la copie.
+
+### Tests et limites
+
+- Chromium ciblé : terminé avec code 0, deux rôles administrateurs couverts, opérations comptes et révocation incluses.
+- Sonde dashboard réel : code 0, collecte affichée disponible.
+- Jeton sans portée : 401; jeton avec portée : 200; opération non autorisée : 403.
+- Credentials originaux préservés : comparaison exacte réussie.
+- Nettoyage : DELETE 204, compteurs master utilisateurs/sessions à zéro.
+- ESLint réussi et syntaxe Python valide. Aucun code React de production ou backend applicatif modifié dans cette intervention; aucun rebuild ni nouveau scan requis.
+- Les essais de sondes ont connu un chemin temporaire protégé, un sélecteur d’erreur absent et une attente insuffisante avant l’échange du code OIDC. Ces problèmes ont été corrigés et les parcours complets rejoués avec succès.
+
+Les risques de dépendances et de réconciliation mentionnés précédemment restent hors de cette intervention. Les tests n’autorisent pas encore le démarrage de la mise à jour permanente. Tous les comptes et données permanents sont restés intacts.
+
+### Commandes ciblées de reproduction
+
+Les fichiers `.env` de test restent hors Git, mode 0600. Le script d’export s’exécute uniquement dans la copie avec les montages décrits dans son en-tête et l’image existante; ne pas afficher son fichier de sortie.
+
+```bash
+cd /home/monol/Projets/PHS-DIA-app
+node --env-file=/tmp/7b1-e2e.env frontend/integration/keycloak-lot7b.mjs
+cd frontend
+npm run lint
+```
+
+Chaque exécution de la recette crée deux comptes synthétiques distincts et les laisse désactivés. La sonde de nettoyage temporaire utilisée est conservée sous `/tmp/7b1-cleanup.py`; sa cible doit être vérifiée avant toute réutilisation. Il n’y a plus d’identité de récupération pour la rejouer telle quelle. Aucun jeton ni mot de passe ne figure dans ces commandes.
