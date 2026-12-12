@@ -75,3 +75,25 @@ Voir docs/DESIGN_DOCUMENTATION_VALIDATION.md pour les contrôles, outils et limi
 ### Contrôles et livraison Lot8B
 
 28 diagrammes : syntaxe/rendu local réussis; contrôles de texte SVG sans chevauchement détecté >2px. SRS PDF 34 pages, SDD PDF 38 pages. Liens locaux/ancres, 30 routes citées, neuf tables/69 colonnes, 53 EF et invariance des PDF v1 contrôlés. Aucune occurrence des cinq valeurs secrètes comparées, aucun JWT/clé privée. Les erreurs initiales de labels PlantUML et l’omission d’annotation SQLAlchemy ont été corrigées et les contrôles rejoués. Aucune recette ou opération sur le permanent. Livrables documentaires prêts pour commit local, sans push/merge; validation utilisatrice avant Lot8C.
+
+## Lot8C — documentation scientifique ML consolidée
+
+Reprise après validation de la production documentaire Lot8B au commit `fd70300`, branche `feat/application-finalization`. Les sept propositions de conception restent en attente; aucune modification du produit n’en découle.
+
+- [x] Sept branches consultées sans changement de branche; six études S1–S6 et baseline applicative distinguées.
+- [x] Sources/résultats S5/S6 identifiés comme non committés dans le worktree expérimental, dont les branches pointent encore sur `1efe6a4`; instantanés légers avec provenance et SHA. Les 35 fichiers non suivis sont préservés à l’identique.
+- [x] [Dossier scientifique](docs/ml_scientific/README.md), source principale/PDF, synthèse stage/soutenance, fiches datasets, dictionnaire des features, guide ML applicatif, paramètres, CV, tableaux et graphiques produits.
+- [x] Contrôles : 222 instantanés; 1 532 enregistrements de matrices/métriques sans divergence; 304 cellules d’agrégats CV concordantes; 41 panels documentés. AP/AUC restent des valeurs enregistrées lorsqu’aucun score n’est disponible.
+- [x] Liens et secrets contrôlés; rendu PDF local, aucune requête HTTP du navigateur. Voir [rapport de validation](docs/ML_DOCUMENTATION_VALIDATION.md) et résultats machine.
+- [x] Aucun entraînement, notebook, téléchargement de dataset, transfert de modèle, modification applicative, opération Docker ou modification de la pile permanente. Aucun push/merge.
+- [ ] Validation documentaire utilisatrice du Lot8C avant Lot8D.
+
+### Preuves manquantes et reprise
+
+RBA brut/intermédiaires/modèles supprimés historiquement : les résultats et empreintes sont conservés, pas recréés. Les datasets/modèles synthétiques ignorés disponibles restent dans le worktree voisin. Les liens des archives ne sont pas réécrits silencieusement et peuvent viser des fichiers absents. Les sorties de 26 notebooks sont inventoriées, sans nouvelle exécution. Les [commandes documentaires](docs/ml_scientific/README.md) reproduisent seulement tableaux, figures et PDF depuis les preuves sauvegardées.
+
+Le guide utilisateur, la démonstration, les captures finales et les décisions de livraison Git restent à traiter après validation; aucune validation nouvelle des exigences applicatives n’est revendiquée par ce lot.
+
+### Finalisation du Lot8C sous contrainte de crédits
+
+Les contrôles numériques déjà réussis ne sont pas relancés. Inspection visuelle du PDF effectuée; correction de deux formules Markdown de cardinalité puis régénération du PDF. Six empreintes de sources figées S4 concordantes. Livrables cohérents préparés pour un commit local documentaire; limites conservées dans ML_DOCUMENTATION_VALIDATION.md. Aucun Lot8D commencé. La prochaine étape est la validation utilisatrice; aucun entraînement ni opération sur la pile n’est nécessaire pour reprendre la documentation.

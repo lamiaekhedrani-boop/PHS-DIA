@@ -1,0 +1,196 @@
+{
+  "provenance": {
+    "integrity": "Préfixe non vérifié, pilote uniquement."
+  },
+  "ingest": {
+    "columns": [
+      "index",
+      "Login Timestamp",
+      "User ID",
+      "Round-Trip Time [ms]",
+      "IP Address",
+      "Country",
+      "Region",
+      "City",
+      "ASN",
+      "User Agent String",
+      "Browser Name and Version",
+      "OS Name and Version",
+      "Device Type",
+      "Login Successful",
+      "Is Attack IP",
+      "Is Account Takeover"
+    ],
+    "empty": {
+      "index": 0,
+      "Login Timestamp": 0,
+      "User ID": 0,
+      "Round-Trip Time [ms]": 47640,
+      "IP Address": 0,
+      "Country": 0,
+      "Region": 49,
+      "City": 15,
+      "ASN": 0,
+      "User Agent String": 0,
+      "Browser Name and Version": 0,
+      "OS Name and Version": 0,
+      "Device Type": 5,
+      "Login Successful": 0,
+      "Is Attack IP": 0,
+      "Is Account Takeover": 0
+    },
+    "missing_empty_or_dash": {
+      "index": 0,
+      "Login Timestamp": 0,
+      "User ID": 0,
+      "Round-Trip Time [ms]": 47640,
+      "IP Address": 0,
+      "Country": 0,
+      "Region": 21180,
+      "City": 20924,
+      "ASN": 0,
+      "User Agent String": 0,
+      "Browser Name and Version": 0,
+      "OS Name and Version": 0,
+      "Device Type": 5,
+      "Login Successful": 0,
+      "Is Attack IP": 0,
+      "Is Account Takeover": 0
+    },
+    "out_of_order": 0,
+    "rows_raw": 50000
+  },
+  "profile": {
+    "rows": 50000,
+    "start": "2020-02-03T12:43:30.772000+00:00",
+    "end": "2020-02-04T05:14:02.664000+00:00",
+    "start_ms": 1580733810772,
+    "end_ms": 1580793242664,
+    "successful": 24751,
+    "failed": 25249,
+    "attack": 4521,
+    "ato": 0,
+    "ips": 25802,
+    "users": {
+      "count": 21770,
+      "min_events": 1,
+      "mean_events": 2.296738631143776,
+      "max_events": 17513,
+      "one_event": 16156,
+      "up_to_five": 21421
+    },
+    "coincident_events": 0,
+    "coincident_rows_conflicting_labels": 0,
+    "monthly": [
+      {
+        "month": "2020-02",
+        "rows": 50000,
+        "attack": 4521,
+        "ato": 0
+      }
+    ],
+    "positive_entities": {
+      "attack": {
+        "users": 1488,
+        "ips": 1415
+      },
+      "ato": {
+        "users": 0,
+        "ips": 0
+      }
+    }
+  },
+  "partitions": {
+    "D1": {
+      "rows": 20000,
+      "users": 9148,
+      "ips": 11103,
+      "attack": 1935,
+      "ato": 0,
+      "start": "2020-02-03T12:43:30.772000+00:00",
+      "end_exclusive": "2020-02-03T16:40:38.784000+00:00",
+      "feature_file_sha256": "1ae35d1f823103e76481625698952f5f753c7c5ebccf0d124dad96c9adc3c5ff",
+      "feature_file_bytes": 3067542,
+      "source_partition_sha256": "8a3908493f6c5b8c5f79bc7b9ebdfd236ee9177c9f3b84a7abe0e5d7669c9531"
+    },
+    "D2": {
+      "rows": 7500,
+      "users": 3562,
+      "ips": 4572,
+      "attack": 631,
+      "ato": 0,
+      "start": "2020-02-03T16:40:38.784000+00:00",
+      "end_exclusive": "2020-02-03T18:13:02.028000+00:00",
+      "feature_file_sha256": "d92eecfe089be81a2bc329b9404a46865dbed83bef57fb645b60a1906b9a0192",
+      "feature_file_bytes": 1161802,
+      "source_partition_sha256": "4a09dbfecb21bb603e37ae891095bffa20abff64a014c326e350f925fd1f4d05"
+    },
+    "D3": {
+      "rows": 7500,
+      "users": 3698,
+      "ips": 4628,
+      "attack": 466,
+      "ato": 0,
+      "start": "2020-02-03T18:13:02.028000+00:00",
+      "end_exclusive": "2020-02-03T20:00:15.440000+00:00",
+      "feature_file_sha256": "71f1ef3ead0126b0a92cfcfefaeeb573d8e0de491daeac7df1dd0cc22280c2ac",
+      "feature_file_bytes": 1123799,
+      "source_partition_sha256": "65511466a6efb1191bb1092122a2e67d0b2a7eee3450b84193baba7686ce772a"
+    },
+    "D4": {
+      "rows": 7500,
+      "users": 3805,
+      "ips": 4878,
+      "attack": 314,
+      "ato": 0,
+      "start": "2020-02-03T20:00:15.440000+00:00",
+      "end_exclusive": "2020-02-03T23:03:52.504000+00:00",
+      "feature_file_sha256": "600954b87ab2778f6b5a2d841e3bba6e97143b039ccd42cfcade0f510f6e1176",
+      "feature_file_bytes": 1154021,
+      "source_partition_sha256": "76937cfc24320b526d1bf640cad6cd5c3f52e84cd75beeabe3d724e95147fef9"
+    },
+    "D5a": {
+      "rows": 3750,
+      "users": 1521,
+      "ips": 2184,
+      "attack": 448,
+      "ato": 0,
+      "start": "2020-02-03T23:03:52.504000+00:00",
+      "end_exclusive": "2020-02-04T02:49:09.174000+00:00",
+      "feature_file_sha256": "d130942d2036df7df2ab0c17f48cc851c70e85614264682bf9f043556f7e4a88",
+      "feature_file_bytes": 578239,
+      "source_partition_sha256": "98943916039a93b795ff44ba96b27fb298de7df008efecbc5383dcfdde4a2dec"
+    },
+    "D5b": {
+      "rows": 1875,
+      "users": 657,
+      "ips": 1023,
+      "attack": 334,
+      "ato": 0,
+      "start": "2020-02-04T02:49:09.174000+00:00",
+      "end_exclusive": "2020-02-04T04:04:40.902000+00:00",
+      "feature_file_sha256": "c721ac3640541aae8c89afc20ae210cf08077340162796a91d548905620103dc",
+      "feature_file_bytes": 308188,
+      "source_partition_sha256": "d5b91509b283b60d0a46d365b0019842b587a76320c1507ee100aa70d864e2e9"
+    },
+    "D5c": {
+      "rows": 1875,
+      "users": 690,
+      "ips": 1085,
+      "attack": 393,
+      "ato": 0,
+      "start": "2020-02-04T04:04:40.902000+00:00",
+      "end_exclusive": "2020-02-04T05:14:02.665000+00:00",
+      "feature_file_sha256": "b7dbde4bd4ccc2ae05ba1dcf55cb93ab37b4aa715ba5484b4e8d0af0f6b29173",
+      "feature_file_bytes": 307417,
+      "source_partition_sha256": "d7112037f3bc4d9218aa755d354e3c9a5ccc801daafc4889e0d6c9af829e3353"
+    }
+  },
+  "pilot_limit": 50000,
+  "negative_sampling_modulus": 1,
+  "database_bytes": 6778880,
+  "ingest_seconds": 1.7610879740004748,
+  "total_seconds": 5.207968900000196,
+  "peak_rss_mib": 86.953125,
+  "budget_mib": 2048
+}

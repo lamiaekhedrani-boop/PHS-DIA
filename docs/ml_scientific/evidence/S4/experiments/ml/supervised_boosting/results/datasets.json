@@ -1,0 +1,616 @@
+{
+  "warmup_days": 14,
+  "evaluation_days": 28,
+  "cohorts": {
+    "D1": {
+      "spec": [
+        421,
+        240,
+        "2023-01-01",
+        3350,
+        3250,
+        [
+          5,
+          3,
+          2
+        ]
+      ],
+      "raw_events": 29447,
+      "eligible_rows": 20847,
+      "rows": 6600,
+      "positives": 3250,
+      "users": 240,
+      "incidents": 3249,
+      "sites": 30,
+      "start": "2023-01-15T00:31:24+00:00",
+      "end": "2023-02-11T23:45:26+00:00",
+      "scenarios": {
+        "ordinaire": 2707,
+        "rafale": 1814,
+        "rare_legitime": 643,
+        "faible_volume": 417,
+        "combine": 412,
+        "activite_repartie": 323,
+        "connexion_indiscernable": 284
+      },
+      "profiles": {
+        "bureau": 3179,
+        "garde": 2148,
+        "mobile": 1273
+      },
+      "roles": {
+        "ADMIN_HOSP": 1890,
+        "ADMIN_SYS": 1661,
+        "MEDECIN": 1610,
+        "ASSISTANT": 1439
+      },
+      "feature_medians": {
+        "attempts_10min": 3.0,
+        "attempts_1h": 3.0,
+        "attempts_24h": 4.0,
+        "activity_ratio": 1.0,
+        "failures_10min": 1.0,
+        "failures_1h": 1.0,
+        "failures_24h": 1.0,
+        "failure_rate_10min": 0.25,
+        "consecutive_failures": 0.0,
+        "historical_failure_rate": 0.24096385542168675,
+        "hour": 12.0,
+        "day_of_week": 3.0,
+        "hour_sin": 0.0,
+        "hour_cos": -0.25881904510252063,
+        "time_since_last_attempt": 67.0,
+        "hour_deviation": 2.6530874430169913,
+        "unusual_ip": 0.0,
+        "ip_frequency": 0.6666666666666666,
+        "ip_change": 0.0,
+        "unique_ips_24h": 1.0,
+        "history_size": 75.0,
+        "account_activity_days": 25.214861111111112,
+        "missing_subject": 0.0,
+        "missing_ip": 0.0,
+        "users_per_ip_10min": 1.0
+      },
+      "eligible_classes": {
+        "0": 13620,
+        "1": 7227
+      },
+      "sha256": "68292190d9354f4b0701510c216156229e74516821fa716f7a1c1c04abad8474",
+      "seconds": 13.476128465999864
+    },
+    "D2": {
+      "spec": [
+        715,
+        90,
+        "2023-03-01",
+        670,
+        650,
+        [
+          5,
+          3,
+          2
+        ]
+      ],
+      "raw_events": 10454,
+      "eligible_rows": 7434,
+      "rows": 1320,
+      "positives": 650,
+      "users": 90,
+      "incidents": 863,
+      "sites": 12,
+      "start": "2023-03-15T01:22:43+00:00",
+      "end": "2023-04-11T23:10:10+00:00",
+      "scenarios": {
+        "ordinaire": 531,
+        "rafale": 358,
+        "rare_legitime": 139,
+        "combine": 105,
+        "faible_volume": 84,
+        "activite_repartie": 64,
+        "connexion_indiscernable": 39
+      },
+      "profiles": {
+        "bureau": 624,
+        "garde": 375,
+        "mobile": 321
+      },
+      "roles": {
+        "ASSISTANT": 365,
+        "ADMIN_HOSP": 324,
+        "ADMIN_SYS": 321,
+        "MEDECIN": 310
+      },
+      "feature_medians": {
+        "attempts_10min": 3.0,
+        "attempts_1h": 3.0,
+        "attempts_24h": 4.0,
+        "activity_ratio": 1.0,
+        "failures_10min": 1.0,
+        "failures_1h": 1.0,
+        "failures_24h": 1.0,
+        "failure_rate_10min": 0.25,
+        "consecutive_failures": 0.0,
+        "historical_failure_rate": 0.2608695652173913,
+        "hour": 12.0,
+        "day_of_week": 3.0,
+        "hour_sin": 1.2246467991473532e-16,
+        "hour_cos": -0.5000000000000004,
+        "time_since_last_attempt": 67.0,
+        "hour_deviation": 2.509565330557002,
+        "unusual_ip": 0.0,
+        "ip_frequency": 0.6415004748338082,
+        "ip_change": 0.0,
+        "unique_ips_24h": 1.0,
+        "history_size": 70.0,
+        "account_activity_days": 25.072604166666665,
+        "missing_subject": 0.0,
+        "missing_ip": 0.0,
+        "users_per_ip_10min": 1.0
+      },
+      "eligible_classes": {
+        "0": 4778,
+        "1": 2656
+      },
+      "sha256": "719d2cf98439d2307a40a9d7b671187252eba250f7e73ae883f0f22b311fd295",
+      "seconds": 5.005076833000203
+    },
+    "D3": {
+      "spec": [
+        182,
+        90,
+        "2023-05-01",
+        670,
+        650,
+        [
+          4,
+          4,
+          2
+        ]
+      ],
+      "raw_events": 11724,
+      "eligible_rows": 8231,
+      "rows": 1320,
+      "positives": 650,
+      "users": 90,
+      "incidents": 828,
+      "sites": 12,
+      "start": "2023-05-15T00:15:17+00:00",
+      "end": "2023-06-11T23:20:15+00:00",
+      "scenarios": {
+        "ordinaire": 531,
+        "rafale": 346,
+        "rare_legitime": 139,
+        "combine": 85,
+        "activite_repartie": 82,
+        "faible_volume": 81,
+        "connexion_indiscernable": 56
+      },
+      "profiles": {
+        "garde": 597,
+        "bureau": 464,
+        "mobile": 259
+      },
+      "roles": {
+        "ADMIN_SYS": 397,
+        "MEDECIN": 345,
+        "ADMIN_HOSP": 325,
+        "ASSISTANT": 253
+      },
+      "feature_medians": {
+        "attempts_10min": 3.0,
+        "attempts_1h": 3.0,
+        "attempts_24h": 5.0,
+        "activity_ratio": 1.0,
+        "failures_10min": 1.0,
+        "failures_1h": 1.0,
+        "failures_24h": 1.0,
+        "failure_rate_10min": 0.25,
+        "consecutive_failures": 0.0,
+        "historical_failure_rate": 0.23529411764705882,
+        "hour": 11.0,
+        "day_of_week": 3.0,
+        "hour_sin": 0.25881904510252074,
+        "hour_cos": -1.8369701987210297e-16,
+        "time_since_last_attempt": 64.0,
+        "hour_deviation": 2.9502210433244915,
+        "unusual_ip": 0.0,
+        "ip_frequency": 0.6666666666666666,
+        "ip_change": 0.0,
+        "unique_ips_24h": 1.0,
+        "history_size": 80.0,
+        "account_activity_days": 26.083686342592593,
+        "missing_subject": 0.0,
+        "missing_ip": 0.0,
+        "users_per_ip_10min": 1.0
+      },
+      "eligible_classes": {
+        "0": 5629,
+        "1": 2602
+      },
+      "sha256": "da1b952465851280ab0ac3597380261c5e7fe836f62ac15f300a7386603e6874",
+      "seconds": 5.063351841999975
+    },
+    "D4a": {
+      "spec": [
+        297,
+        90,
+        "2023-07-01",
+        670,
+        650,
+        [
+          4,
+          3,
+          3
+        ]
+      ],
+      "raw_events": 11180,
+      "eligible_rows": 7757,
+      "rows": 1320,
+      "positives": 650,
+      "users": 90,
+      "incidents": 834,
+      "sites": 12,
+      "start": "2023-07-15T00:22:39+00:00",
+      "end": "2023-08-11T21:35:38+00:00",
+      "scenarios": {
+        "ordinaire": 536,
+        "rafale": 383,
+        "rare_legitime": 134,
+        "faible_volume": 83,
+        "activite_repartie": 76,
+        "combine": 69,
+        "connexion_indiscernable": 39
+      },
+      "profiles": {
+        "bureau": 586,
+        "garde": 437,
+        "mobile": 297
+      },
+      "roles": {
+        "MEDECIN": 381,
+        "ASSISTANT": 328,
+        "ADMIN_SYS": 318,
+        "ADMIN_HOSP": 293
+      },
+      "feature_medians": {
+        "attempts_10min": 3.0,
+        "attempts_1h": 3.0,
+        "attempts_24h": 5.0,
+        "activity_ratio": 1.0,
+        "failures_10min": 1.0,
+        "failures_1h": 1.0,
+        "failures_24h": 1.0,
+        "failure_rate_10min": 0.25,
+        "consecutive_failures": 0.0,
+        "historical_failure_rate": 0.2375,
+        "hour": 12.0,
+        "day_of_week": 3.0,
+        "hour_sin": 1.2246467991473532e-16,
+        "hour_cos": -0.25881904510252063,
+        "time_since_last_attempt": 63.5,
+        "hour_deviation": 2.897115384615385,
+        "unusual_ip": 0.0,
+        "ip_frequency": 0.650242718446602,
+        "ip_change": 0.0,
+        "unique_ips_24h": 1.0,
+        "history_size": 76.0,
+        "account_activity_days": 25.02015625,
+        "missing_subject": 0.0,
+        "missing_ip": 0.0,
+        "users_per_ip_10min": 1.0
+      },
+      "eligible_classes": {
+        "0": 5308,
+        "1": 2449
+      },
+      "sha256": "574f0bbeaa0cf639e07304e8a5974d2f5e0464d7f11e011dfb886e422c7e227f",
+      "seconds": 4.939097368000148
+    },
+    "D4b": {
+      "spec": [
+        818,
+        130,
+        "2023-09-01",
+        3800,
+        200,
+        [
+          4,
+          3,
+          3
+        ]
+      ],
+      "raw_events": 16116,
+      "eligible_rows": 11393,
+      "rows": 4000,
+      "positives": 200,
+      "users": 130,
+      "incidents": 1720,
+      "sites": 17,
+      "start": "2023-09-15T00:10:53+00:00",
+      "end": "2023-10-12T23:22:14+00:00",
+      "scenarios": {
+        "ordinaire": 2979,
+        "rare_legitime": 821,
+        "rafale": 112,
+        "faible_volume": 32,
+        "activite_repartie": 23,
+        "combine": 22,
+        "connexion_indiscernable": 11
+      },
+      "profiles": {
+        "bureau": 1548,
+        "garde": 1325,
+        "mobile": 1127
+      },
+      "roles": {
+        "ADMIN_HOSP": 1598,
+        "ADMIN_SYS": 839,
+        "ASSISTANT": 805,
+        "MEDECIN": 758
+      },
+      "feature_medians": {
+        "attempts_10min": 3.0,
+        "attempts_1h": 3.0,
+        "attempts_24h": 5.0,
+        "activity_ratio": 1.0,
+        "failures_10min": 1.0,
+        "failures_1h": 1.0,
+        "failures_24h": 1.0,
+        "failure_rate_10min": 0.1,
+        "consecutive_failures": 0.0,
+        "historical_failure_rate": 0.23232323232323232,
+        "hour": 12.0,
+        "day_of_week": 3.0,
+        "hour_sin": 0.0,
+        "hour_cos": -0.25881904510252063,
+        "time_since_last_attempt": 63.0,
+        "hour_deviation": 2.5614341627061785,
+        "unusual_ip": 0.0,
+        "ip_frequency": 0.6666666666666666,
+        "ip_change": 0.0,
+        "unique_ips_24h": 1.0,
+        "history_size": 76.0,
+        "account_activity_days": 25.161840277777777,
+        "missing_subject": 0.0,
+        "missing_ip": 0.0,
+        "users_per_ip_10min": 1.0
+      },
+      "eligible_classes": {
+        "0": 7879,
+        "1": 3514
+      },
+      "sha256": "46023bc4ff4b9646ec21afac8701390e1a877239740e38ebfe74a411dbaaa731",
+      "seconds": 7.304574832000071
+    },
+    "D5a": {
+      "spec": [
+        623,
+        90,
+        "2023-11-01",
+        670,
+        650,
+        [
+          2,
+          4,
+          4
+        ]
+      ],
+      "raw_events": 10595,
+      "eligible_rows": 7283,
+      "rows": 1320,
+      "positives": 650,
+      "users": 90,
+      "incidents": 845,
+      "sites": 12,
+      "start": "2023-11-15T00:18:21+00:00",
+      "end": "2023-12-12T23:35:22+00:00",
+      "scenarios": {
+        "ordinaire": 525,
+        "rafale": 333,
+        "rare_legitime": 145,
+        "faible_volume": 97,
+        "combine": 87,
+        "activite_repartie": 87,
+        "connexion_indiscernable": 46
+      },
+      "profiles": {
+        "mobile": 596,
+        "garde": 537,
+        "bureau": 187
+      },
+      "roles": {
+        "ADMIN_HOSP": 421,
+        "ASSISTANT": 352,
+        "MEDECIN": 299,
+        "ADMIN_SYS": 248
+      },
+      "feature_medians": {
+        "attempts_10min": 3.0,
+        "attempts_1h": 3.0,
+        "attempts_24h": 4.0,
+        "activity_ratio": 1.0,
+        "failures_10min": 1.0,
+        "failures_1h": 1.0,
+        "failures_24h": 1.0,
+        "failure_rate_10min": 0.25,
+        "consecutive_failures": 0.0,
+        "historical_failure_rate": 0.2329432105333156,
+        "hour": 13.0,
+        "day_of_week": 3.0,
+        "hour_sin": -0.2588190451025208,
+        "hour_cos": 0.12940952255126018,
+        "time_since_last_attempt": 67.0,
+        "hour_deviation": 2.8693957115009745,
+        "unusual_ip": 0.0,
+        "ip_frequency": 0.5,
+        "ip_change": 0.0,
+        "unique_ips_24h": 1.0,
+        "history_size": 75.0,
+        "account_activity_days": 26.788645833333334,
+        "missing_subject": 0.0,
+        "missing_ip": 0.0,
+        "users_per_ip_10min": 1.0
+      },
+      "eligible_classes": {
+        "0": 4864,
+        "1": 2419
+      },
+      "sha256": "27e5aaf7de6379648fb370350415d68e98d8bed26c7f8de20e8617c3079c157a",
+      "seconds": 4.833888736999143
+    },
+    "D5b": {
+      "spec": [
+        995,
+        65,
+        "2024-01-01",
+        335,
+        325,
+        [
+          2,
+          4,
+          4
+        ]
+      ],
+      "raw_events": 8346,
+      "eligible_rows": 5817,
+      "rows": 660,
+      "positives": 325,
+      "users": 65,
+      "incidents": 489,
+      "sites": 9,
+      "start": "2024-01-15T00:07:55+00:00",
+      "end": "2024-02-12T00:09:15+00:00",
+      "scenarios": {
+        "ordinaire": 288,
+        "rafale": 177,
+        "rare_legitime": 47,
+        "faible_volume": 46,
+        "activite_repartie": 41,
+        "connexion_indiscernable": 33,
+        "combine": 28
+      },
+      "profiles": {
+        "garde": 281,
+        "mobile": 247,
+        "bureau": 132
+      },
+      "roles": {
+        "ASSISTANT": 189,
+        "MEDECIN": 182,
+        "ADMIN_SYS": 156,
+        "ADMIN_HOSP": 133
+      },
+      "feature_medians": {
+        "attempts_10min": 3.0,
+        "attempts_1h": 3.0,
+        "attempts_24h": 5.0,
+        "activity_ratio": 1.0,
+        "failures_10min": 1.0,
+        "failures_1h": 1.0,
+        "failures_24h": 1.0,
+        "failure_rate_10min": 0.2,
+        "consecutive_failures": 0.0,
+        "historical_failure_rate": 0.25137362637362637,
+        "hour": 13.0,
+        "day_of_week": 3.0,
+        "hour_sin": -0.2588190451025208,
+        "hour_cos": 6.123233995736766e-17,
+        "time_since_last_attempt": 64.0,
+        "hour_deviation": 2.7236074270557036,
+        "unusual_ip": 0.0,
+        "ip_frequency": 0.52,
+        "ip_change": 0.0,
+        "unique_ips_24h": 1.0,
+        "history_size": 79.0,
+        "account_activity_days": 25.13105324074074,
+        "missing_subject": 0.0,
+        "missing_ip": 0.0,
+        "users_per_ip_10min": 1.0
+      },
+      "eligible_classes": {
+        "0": 3832,
+        "1": 1985
+      },
+      "sha256": "d2e108a26a6d587917454a5426d19c83b0f990183d757445deb03c150ae5dc18",
+      "seconds": 3.581708564001019
+    },
+    "D5c": {
+      "spec": [
+        564,
+        90,
+        "2024-03-01",
+        670,
+        650,
+        [
+          2,
+          4,
+          4
+        ]
+      ],
+      "raw_events": 11171,
+      "eligible_rows": 7838,
+      "rows": 1320,
+      "positives": 650,
+      "users": 90,
+      "incidents": 843,
+      "sites": 12,
+      "start": "2024-03-15T01:04:17+00:00",
+      "end": "2024-04-11T22:39:47+00:00",
+      "scenarios": {
+        "ordinaire": 517,
+        "rafale": 357,
+        "rare_legitime": 153,
+        "combine": 91,
+        "faible_volume": 88,
+        "activite_repartie": 75,
+        "connexion_indiscernable": 39
+      },
+      "profiles": {
+        "mobile": 556,
+        "garde": 550,
+        "bureau": 214
+      },
+      "roles": {
+        "ADMIN_HOSP": 370,
+        "MEDECIN": 344,
+        "ADMIN_SYS": 337,
+        "ASSISTANT": 269
+      },
+      "feature_medians": {
+        "attempts_10min": 3.0,
+        "attempts_1h": 3.0,
+        "attempts_24h": 5.0,
+        "activity_ratio": 1.0,
+        "failures_10min": 1.0,
+        "failures_1h": 1.0,
+        "failures_24h": 1.0,
+        "failure_rate_10min": 0.25,
+        "consecutive_failures": 0.0,
+        "historical_failure_rate": 0.25806451612903225,
+        "hour": 13.0,
+        "day_of_week": 3.0,
+        "hour_sin": -0.2588190451025208,
+        "hour_cos": 0.2588190451025203,
+        "time_since_last_attempt": 66.0,
+        "hour_deviation": 2.964274322169059,
+        "unusual_ip": 0.0,
+        "ip_frequency": 0.5151515151515151,
+        "ip_change": 0.0,
+        "unique_ips_24h": 1.0,
+        "history_size": 77.0,
+        "account_activity_days": 25.037760416666668,
+        "missing_subject": 0.0,
+        "missing_ip": 0.0,
+        "users_per_ip_10min": 1.0
+      },
+      "eligible_classes": {
+        "0": 5032,
+        "1": 2806
+      },
+      "sha256": "7aed724c00774bffb1dda2d2b2cb1efe7e7fabfb5f51dab876dcca26793603f8",
+      "seconds": 5.112899695999658
+    }
+  },
+  "seconds": 49.31729087799977,
+  "peak_rss_mib": 138.78125
+}

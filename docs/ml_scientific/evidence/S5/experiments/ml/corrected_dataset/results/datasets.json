@@ -1,0 +1,465 @@
+{
+  "config": {
+    "warmup_days": 30,
+    "evaluation_days": 36,
+    "noise": {
+      "low": [
+        0.0,
+        0.0
+      ],
+      "reference": [
+        0.1,
+        0.12
+      ],
+      "high": [
+        0.2,
+        0.24
+      ]
+    },
+    "primary_noise": "reference",
+    "cohorts": {
+      "D1": [
+        15421,
+        170,
+        "2022-01-01",
+        0.05,
+        [
+          5,
+          3,
+          2
+        ]
+      ],
+      "D2": [
+        15715,
+        80,
+        "2022-04-01",
+        0.05,
+        [
+          5,
+          3,
+          2
+        ]
+      ],
+      "D3": [
+        15182,
+        80,
+        "2022-07-01",
+        0.05,
+        [
+          4,
+          4,
+          2
+        ]
+      ],
+      "D4a": [
+        15297,
+        100,
+        "2022-10-01",
+        0.01,
+        [
+          4,
+          3,
+          3
+        ]
+      ],
+      "D4b": [
+        15818,
+        100,
+        "2023-01-01",
+        0.05,
+        [
+          4,
+          3,
+          3
+        ]
+      ],
+      "D5a": [
+        15623,
+        130,
+        "2023-04-01",
+        0.05,
+        [
+          2,
+          4,
+          4
+        ]
+      ],
+      "D5b": [
+        15995,
+        70,
+        "2023-07-01",
+        0.05,
+        [
+          2,
+          4,
+          4
+        ]
+      ],
+      "D5c": [
+        15564,
+        100,
+        "2023-10-01",
+        0.01,
+        [
+          2,
+          4,
+          4
+        ]
+      ]
+    },
+    "training_sample": [
+      670,
+      650
+    ],
+    "episode_gap_minutes": 30,
+    "fpr_budget": 0.05
+  },
+  "panels": {
+    "D1": {
+      "spec": [
+        15421,
+        170,
+        "2022-01-01",
+        0.05,
+        [
+          5,
+          3,
+          2
+        ]
+      ],
+      "raw_rows": 51270,
+      "raw_users": 170,
+      "raw_sha256": "70cb372f0c7cac6ab42f340d89b296a02323d4bee03e22b6be4d9ea8a690326f",
+      "rows": 29598,
+      "sites": 22,
+      "positives": 1667,
+      "observables": 1526,
+      "incidents": 7419,
+      "positive_incidents": 353,
+      "observable_incidents": 317,
+      "time_start": 1643587644000,
+      "time_end": 1646705066000,
+      "scenario_rows": {
+        "ordinaire": 22753,
+        "rare_legitime": 5178,
+        "rafale": 904,
+        "combine": 233,
+        "faible_volume": 205,
+        "activite_repartie": 184,
+        "connexion_indiscernable": 141
+      },
+      "regular_ip_count": {
+        "avant": 565,
+        "apres": 749
+      },
+      "files": {
+        "avant_reference": "f00b222c77cff3612996a9877dd68c2bbd284704a3193dbaa1429f48be9f05ad",
+        "apres_reference": "9064e835ed9bf8e05376529f109afd21f5f1bb9ceb72d757ef88e5e3d921f6f9"
+      }
+    },
+    "D2": {
+      "spec": [
+        15715,
+        80,
+        "2022-04-01",
+        0.05,
+        [
+          5,
+          3,
+          2
+        ]
+      ],
+      "raw_rows": 23206,
+      "raw_users": 80,
+      "raw_sha256": "792a7445b7331e894b21bd553a650f4d3e5c233d96776b93e09e814a42bacbfb",
+      "rows": 13451,
+      "sites": 10,
+      "positives": 816,
+      "observables": 775,
+      "incidents": 3428,
+      "positive_incidents": 179,
+      "observable_incidents": 161,
+      "time_start": 1651363595000,
+      "time_end": 1654712330000,
+      "scenario_rows": {
+        "ordinaire": 10351,
+        "rare_legitime": 2284,
+        "rafale": 452,
+        "faible_volume": 115,
+        "activite_repartie": 106,
+        "combine": 102,
+        "connexion_indiscernable": 41
+      },
+      "regular_ip_count": {
+        "avant": 242,
+        "apres": 333
+      },
+      "files": {
+        "avant_reference": "5a80860df91f80c685ec00785800736eb2eacc155d5204cae11b402c9e97c28c",
+        "apres_reference": "e7a06ce7da5e85d65932adc22622b02b3a4a727ba967cd76c7349986f4b9944c"
+      }
+    },
+    "D3": {
+      "spec": [
+        15182,
+        80,
+        "2022-07-01",
+        0.05,
+        [
+          4,
+          4,
+          2
+        ]
+      ],
+      "raw_rows": 22416,
+      "raw_users": 80,
+      "raw_sha256": "e1b753fec7e222148aba78a6a72961044aa7fffd31d6938f1721ce58dd2ffdc4",
+      "rows": 13003,
+      "sites": 10,
+      "positives": 707,
+      "observables": 656,
+      "incidents": 3380,
+      "positive_incidents": 160,
+      "observable_incidents": 141,
+      "time_start": 1659226292000,
+      "time_end": 1662482162000,
+      "scenario_rows": {
+        "ordinaire": 10242,
+        "rare_legitime": 2054,
+        "rafale": 343,
+        "combine": 119,
+        "faible_volume": 97,
+        "activite_repartie": 97,
+        "connexion_indiscernable": 51
+      },
+      "regular_ip_count": {
+        "avant": 244,
+        "apres": 329
+      },
+      "files": {
+        "avant_reference": "c76767087e8e4a0710ca0f95caea54ad7778eec4a0b3efbaecbf4f396f33ebeb",
+        "apres_reference": "b564c0302f8e046fb07e4c1cdd3c9d42ba233c6e03ca9c17878b1179d919dffd"
+      }
+    },
+    "D4a": {
+      "spec": [
+        15297,
+        100,
+        "2022-10-01",
+        0.01,
+        [
+          4,
+          3,
+          3
+        ]
+      ],
+      "raw_rows": 28952,
+      "raw_users": 100,
+      "raw_sha256": "b32405f73aa1f04de2aabb9ba1c2ac3de56ecc861b1eadb1f15dafb7d53799c5",
+      "rows": 16417,
+      "sites": 13,
+      "positives": 243,
+      "observables": 222,
+      "incidents": 4201,
+      "positive_incidents": 42,
+      "observable_incidents": 37,
+      "time_start": 1667176128000,
+      "time_end": 1670283629000,
+      "scenario_rows": {
+        "ordinaire": 13148,
+        "rare_legitime": 3026,
+        "rafale": 170,
+        "connexion_indiscernable": 21,
+        "faible_volume": 19,
+        "activite_repartie": 18,
+        "combine": 15
+      },
+      "regular_ip_count": {
+        "avant": 282,
+        "apres": 387
+      },
+      "files": {
+        "avant_low": "0fda3c00fdf15312f33b0701dcf1ce5b5b0acf24eb839bcf1ad3e92d42897351",
+        "avant_reference": "76fef232d96092015c792bfa3092f0e13b672b7542ce1a77ad1abf9a17eda14c",
+        "avant_high": "4dcd129476bdb5274dc31aa16f894a2669062ed204c45963cf68a21a1a9856d8",
+        "apres_low": "246bc78494ffc3452179bb0e4a18d12f1625c46ee7a0b2167d9800453c25320b",
+        "apres_reference": "2cfcefa9a652c8e49155a72f4e354195da6ac6d8f9858bad9c95f97c8280a3d5",
+        "apres_high": "6709a00f71fd268606165276c7c2604b7524a57fd209296480595fff387944a3"
+      }
+    },
+    "D4b": {
+      "spec": [
+        15818,
+        100,
+        "2023-01-01",
+        0.05,
+        [
+          4,
+          3,
+          3
+        ]
+      ],
+      "raw_rows": 30324,
+      "raw_users": 100,
+      "raw_sha256": "8accf2169afa578602bc4a95fb9f486fe95f11412e6472e8efeb6dadeb356ad3",
+      "rows": 17644,
+      "sites": 13,
+      "positives": 988,
+      "observables": 920,
+      "incidents": 4514,
+      "positive_incidents": 221,
+      "observable_incidents": 201,
+      "time_start": 1675123643000,
+      "time_end": 1678475670000,
+      "scenario_rows": {
+        "ordinaire": 13553,
+        "rare_legitime": 3103,
+        "rafale": 606,
+        "faible_volume": 124,
+        "combine": 102,
+        "activite_repartie": 88,
+        "connexion_indiscernable": 68
+      },
+      "regular_ip_count": {
+        "avant": 321,
+        "apres": 427
+      },
+      "files": {
+        "avant_low": "2c5079be214217026b5d68fcd6261d6d36ef5ef30ad02e9294eb65e311ab2166",
+        "avant_reference": "7b29f0dd803fa485de6c3cb4dd63a96c2c79860089cd59f11eff94fc7059ce24",
+        "avant_high": "e98823f3c9b7a3e6c5e0c2a08a2346485461c65b85fbb071cc3688fff650985a",
+        "apres_low": "b5d0ce5b5a26185d8de50d32c66bd7c883a2699f79291660e190ef7b53175619",
+        "apres_reference": "b2f4273d784f2f5c2375abba37a9801899eb5794b9445b6b63b800376a6becb0",
+        "apres_high": "76b88f4901ba2cec5a66a9e921c7df480397f7e2490f49c210cb4089886bd6c3"
+      }
+    },
+    "D5a": {
+      "spec": [
+        15623,
+        130,
+        "2023-04-01",
+        0.05,
+        [
+          2,
+          4,
+          4
+        ]
+      ],
+      "raw_rows": 38276,
+      "raw_users": 130,
+      "raw_sha256": "845a5a32e7b67fff691cd367f605a468c51dbc6a72926f2f360892c6dce06198",
+      "rows": 22054,
+      "sites": 17,
+      "positives": 1291,
+      "observables": 1162,
+      "incidents": 5755,
+      "positive_incidents": 291,
+      "observable_incidents": 256,
+      "time_start": 1682899559000,
+      "time_end": 1686227259000,
+      "scenario_rows": {
+        "ordinaire": 16975,
+        "rare_legitime": 3788,
+        "rafale": 659,
+        "faible_volume": 185,
+        "combine": 182,
+        "activite_repartie": 136,
+        "connexion_indiscernable": 129
+      },
+      "regular_ip_count": {
+        "avant": 365,
+        "apres": 495
+      },
+      "files": {
+        "avant_reference": "048e1e4afc2d19eabac44b1559a092f8dde620d43d7f5d67db52742ab5447c82",
+        "apres_reference": "2af5f4de36534589f76b227b61f8cf5597bafbd9a4a1cd492177f116144af233"
+      }
+    },
+    "D5b": {
+      "spec": [
+        15995,
+        70,
+        "2023-07-01",
+        0.05,
+        [
+          2,
+          4,
+          4
+        ]
+      ],
+      "raw_rows": 20757,
+      "raw_users": 70,
+      "raw_sha256": "c241705ae358be901b2fe532911e7734d0bbd5fe50e9d107ae544cfe18b6875b",
+      "rows": 11895,
+      "sites": 9,
+      "positives": 685,
+      "observables": 640,
+      "incidents": 3005,
+      "positive_incidents": 155,
+      "observable_incidents": 141,
+      "time_start": 1690761746000,
+      "time_end": 1693883140000,
+      "scenario_rows": {
+        "ordinaire": 9064,
+        "rare_legitime": 2146,
+        "rafale": 393,
+        "faible_volume": 91,
+        "activite_repartie": 83,
+        "combine": 73,
+        "connexion_indiscernable": 45
+      },
+      "regular_ip_count": {
+        "avant": 206,
+        "apres": 281
+      },
+      "files": {
+        "avant_reference": "3f9ebe506be4adb1d3bd04a84efd69061605efcf1933dfed0fa15ba2fdcb28bd",
+        "apres_reference": "4d5808aef03d6efcb8b48b925371a70cd28d226713f8eca77847cdd61af522c0"
+      }
+    },
+    "D5c": {
+      "spec": [
+        15564,
+        100,
+        "2023-10-01",
+        0.01,
+        [
+          2,
+          4,
+          4
+        ]
+      ],
+      "raw_rows": 29048,
+      "raw_users": 100,
+      "raw_sha256": "3cdaad4cdbf89fd8dff287c8dac06ffe6ba745a487a2bc8cce03dfa97138d558",
+      "rows": 16309,
+      "sites": 13,
+      "positives": 247,
+      "observables": 222,
+      "incidents": 4216,
+      "positive_incidents": 56,
+      "observable_incidents": 49,
+      "time_start": 1698711408000,
+      "time_end": 1701821799000,
+      "scenario_rows": {
+        "ordinaire": 12983,
+        "rare_legitime": 3079,
+        "rafale": 162,
+        "faible_volume": 35,
+        "connexion_indiscernable": 25,
+        "combine": 13,
+        "activite_repartie": 12
+      },
+      "regular_ip_count": {
+        "avant": 283,
+        "apres": 390
+      },
+      "files": {
+        "avant_reference": "2e4917b559af7ba8c4da06f4d302296127587a09c455477a009ef8ba40f4c01e",
+        "apres_reference": "a7cf0f42f276102b3f4bef1cbaf9ad5b60ab28c2bcac0cc0de0845c6ad38d7ce"
+      }
+    }
+  },
+  "seconds": 80.80696127300143,
+  "peak_rss_mib": 215.54296875
+}

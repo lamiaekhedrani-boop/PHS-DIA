@@ -1,0 +1,45 @@
+{
+  "timed_runs": {
+    "compare": {
+      "cpu_user_seconds": 71.71,
+      "cpu_system_seconds": 1.22,
+      "peak_rss_kib": 297608.0,
+      "swaps": 0.0,
+      "exit_status": 0.0
+    },
+    "final": {
+      "cpu_user_seconds": 287.26,
+      "cpu_system_seconds": 9.02,
+      "peak_rss_kib": 696000.0,
+      "swaps": 0.0,
+      "exit_status": 0.0
+    },
+    "retrain": {
+      "cpu_user_seconds": 6.43,
+      "cpu_system_seconds": 0.39,
+      "peak_rss_kib": 199376.0,
+      "swaps": 0.0,
+      "exit_status": 0.0
+    },
+    "cohorts": {
+      "cpu_user_seconds": 175.06,
+      "cpu_system_seconds": 67.82,
+      "peak_rss_kib": 325132.0,
+      "swaps": 0.0,
+      "exit_status": 0.0
+    },
+    "control": {
+      "cpu_user_seconds": 8.47,
+      "cpu_system_seconds": 0.41,
+      "peak_rss_kib": 193376.0,
+      "swaps": 0.0,
+      "exit_status": 0.0
+    }
+  },
+  "logical_bytes_at_measurement": {
+    "data": 5589189481,
+    "artifacts": 79575641,
+    "reports": 853367,
+    "notebooks": 800457
+  }
+}

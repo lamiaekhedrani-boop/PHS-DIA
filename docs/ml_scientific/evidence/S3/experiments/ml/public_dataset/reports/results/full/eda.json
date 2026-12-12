@@ -1,0 +1,36 @@
+{
+  "constant": [
+    "missing_subject",
+    "missing_ip"
+  ],
+  "low_history_rows": 26252,
+  "missing": {
+    "attempts_10min": 0,
+    "attempts_1h": 0,
+    "attempts_24h": 0,
+    "activity_ratio": 0,
+    "failures_10min": 0,
+    "failures_1h": 0,
+    "failures_24h": 0,
+    "failure_rate_10min": 0,
+    "consecutive_failures": 0,
+    "historical_failure_rate": 0,
+    "hour": 0,
+    "day_of_week": 0,
+    "hour_sin": 0,
+    "hour_cos": 0,
+    "time_since_last_attempt": 0,
+    "hour_deviation": 0,
+    "unusual_ip": 0,
+    "ip_frequency": 0,
+    "ip_change": 0,
+    "unique_ips_24h": 0,
+    "history_size": 0,
+    "account_activity_days": 0,
+    "missing_subject": 0,
+    "missing_ip": 0
+  },
+  "unannotated_atypical": 15688,
+  "d1_sample_size": 61346,
+  "d1_positives": 19891
+}

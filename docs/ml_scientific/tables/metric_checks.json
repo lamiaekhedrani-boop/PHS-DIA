@@ -1,0 +1,6 @@
+{
+  "metric_records": 1532,
+  "discrepancies": [],
+  "undefined_denominators": 218,
+  "policy": "1e-8 outside S3; max(1e-8,2/denominator) in S3 for rounded weighted counts; no AP/AUC recomputation without scores"
+}

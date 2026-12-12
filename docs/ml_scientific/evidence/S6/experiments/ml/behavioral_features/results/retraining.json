@@ -1,0 +1,1350 @@
+{
+  "XGB_neutre_C": {
+    "V2_fit": {
+      "fit_seconds": 0.39035956799989435,
+      "fit_rows": 22054,
+      "positive_weight": 1.0,
+      "peak_rss_mib": 313.36328125
+    },
+    "V1_threshold": 0.11573369801044464,
+    "V2_threshold": 0.13940483331680298,
+    "D3": {
+      "V1": {
+        "all": {
+          "accuracy": 0.9210182265631008,
+          "precision": 0.315668202764977,
+          "recall": 0.38755304101838756,
+          "f1": 0.34793650793650793,
+          "f2": 0.37067099567099565,
+          "balanced_accuracy": 0.6696223240225315,
+          "fpr": 0.048308392973324656,
+          "fnr": 0.6124469589816125,
+          "ap": 0.3389780670644323,
+          "roc_auc": 0.7711096006198817,
+          "tn": 11702,
+          "fp": 594,
+          "fn": 433,
+          "tp": 274,
+          "sample_rows": 13003
+        },
+        "observable": {
+          "accuracy": 0.9246448424953675,
+          "precision": 0.315668202764977,
+          "recall": 0.4176829268292683,
+          "f1": 0.35958005249343833,
+          "f2": 0.39232531500572737,
+          "balanced_accuracy": 0.6846872669279719,
+          "fpr": 0.048308392973324656,
+          "fnr": 0.5823170731707317,
+          "ap": 0.35704232907251704,
+          "roc_auc": 0.7999385954385324,
+          "tn": 11702,
+          "fp": 594,
+          "fn": 382,
+          "tp": 274,
+          "sample_rows": 12952
+        },
+        "episodes": {
+          "days": 38,
+          "false_episodes": 247,
+          "total_episodes": 310,
+          "false_per_calendar_day": 6.5
+        },
+        "incidents": {
+          "all": {
+            "incidents": 130,
+            "detected": 40,
+            "recall": 0.3076923076923077,
+            "median_delay_s": 43.0,
+            "p90_delay_s": 281.90000000000003,
+            "within_10m": 0.3
+          },
+          "observable": {
+            "incidents": 111,
+            "detected": 40,
+            "recall": 0.36036036036036034,
+            "median_delay_s": 43.0,
+            "p90_delay_s": 281.90000000000003,
+            "within_10m": 0.35135135135135137
+          },
+          "scenario_activite_repartie": {
+            "incidents": 27,
+            "detected": 4,
+            "recall": 0.14814814814814814,
+            "median_delay_s": 0.0,
+            "p90_delay_s": 60507.30000000002,
+            "within_10m": 0.1111111111111111
+          },
+          "scenario_collectif_suspect": {
+            "incidents": 15,
+            "detected": 14,
+            "recall": 0.9333333333333333,
+            "median_delay_s": 60.0,
+            "p90_delay_s": 306.00000000000017,
+            "within_10m": 0.9333333333333333
+          },
+          "scenario_combine": {
+            "incidents": 18,
+            "detected": 7,
+            "recall": 0.3888888888888889,
+            "median_delay_s": 0.0,
+            "p90_delay_s": 13.600000000000012,
+            "within_10m": 0.3888888888888889
+          },
+          "scenario_connexion_indiscernable": {
+            "incidents": 19,
+            "detected": 0,
+            "recall": 0.0,
+            "median_delay_s": null,
+            "p90_delay_s": null,
+            "within_10m": 0.0
+          },
+          "scenario_faible_volume": {
+            "incidents": 26,
+            "detected": 3,
+            "recall": 0.11538461538461539,
+            "median_delay_s": 0.0,
+            "p90_delay_s": 0.0,
+            "within_10m": 0.11538461538461539
+          },
+          "scenario_rafale": {
+            "incidents": 25,
+            "detected": 12,
+            "recall": 0.48,
+            "median_delay_s": 136.5,
+            "p90_delay_s": 268.90000000000003,
+            "within_10m": 0.48
+          }
+        },
+        "scenarios": {
+          "activite_repartie": {
+            "rows": 97,
+            "alerts": 11,
+            "positives": 97,
+            "alert_rate": 0.1134020618556701
+          },
+          "collectif_suspect": {
+            "rows": 238,
+            "alerts": 175,
+            "positives": 238,
+            "alert_rate": 0.7352941176470589
+          },
+          "combine": {
+            "rows": 76,
+            "alerts": 16,
+            "positives": 76,
+            "alert_rate": 0.21052631578947367
+          },
+          "connexion_indiscernable": {
+            "rows": 51,
+            "alerts": 0,
+            "positives": 51,
+            "alert_rate": 0.0
+          },
+          "faible_volume": {
+            "rows": 56,
+            "alerts": 6,
+            "positives": 56,
+            "alert_rate": 0.10714285714285714
+          },
+          "nat_legitime": {
+            "rows": 546,
+            "alerts": 142,
+            "positives": 0,
+            "alert_rate": 0.2600732600732601
+          },
+          "ordinaire": {
+            "rows": 9696,
+            "alerts": 228,
+            "positives": 0,
+            "alert_rate": 0.023514851485148515
+          },
+          "rafale": {
+            "rows": 189,
+            "alerts": 66,
+            "positives": 189,
+            "alert_rate": 0.3492063492063492
+          },
+          "rare_legitime": {
+            "rows": 2054,
+            "alerts": 224,
+            "positives": 0,
+            "alert_rate": 0.10905550146056475
+          }
+        },
+        "inference_seconds": 0.018138473000362865
+      },
+      "V2": {
+        "all": {
+          "accuracy": 0.9257863569945397,
+          "precision": 0.3411330049261084,
+          "recall": 0.3917963224893918,
+          "f1": 0.3647136273864384,
+          "f2": 0.3804945054945055,
+          "balanced_accuracy": 0.6741431189545203,
+          "fpr": 0.043510084580351334,
+          "fnr": 0.6082036775106082,
+          "ap": 0.3530288984476167,
+          "roc_auc": 0.7918404025549874,
+          "tn": 11761,
+          "fp": 535,
+          "fn": 430,
+          "tp": 277,
+          "sample_rows": 13003
+        },
+        "observable": {
+          "accuracy": 0.9293545398394071,
+          "precision": 0.3403205918618989,
+          "recall": 0.42073170731707316,
+          "f1": 0.37627811860940696,
+          "f2": 0.4017467248908297,
+          "balanced_accuracy": 0.6886108113683609,
+          "fpr": 0.043510084580351334,
+          "fnr": 0.5792682926829268,
+          "ap": 0.37195490666994424,
+          "roc_auc": 0.8233992166796261,
+          "tn": 11761,
+          "fp": 535,
+          "fn": 380,
+          "tp": 276,
+          "sample_rows": 12952
+        },
+        "episodes": {
+          "days": 38,
+          "false_episodes": 215,
+          "total_episodes": 275,
+          "false_per_calendar_day": 5.657894736842105
+        },
+        "incidents": {
+          "all": {
+            "incidents": 130,
+            "detected": 39,
+            "recall": 0.3,
+            "median_delay_s": 60.0,
+            "p90_delay_s": 196.40000000000015,
+            "within_10m": 0.3
+          },
+          "observable": {
+            "incidents": 111,
+            "detected": 38,
+            "recall": 0.34234234234234234,
+            "median_delay_s": 60.0,
+            "p90_delay_s": 201.1000000000002,
+            "within_10m": 0.34234234234234234
+          },
+          "scenario_activite_repartie": {
+            "incidents": 27,
+            "detected": 4,
+            "recall": 0.14814814814814814,
+            "median_delay_s": 9.5,
+            "p90_delay_s": 71.50000000000001,
+            "within_10m": 0.14814814814814814
+          },
+          "scenario_collectif_suspect": {
+            "incidents": 15,
+            "detected": 15,
+            "recall": 1.0,
+            "median_delay_s": 60.0,
+            "p90_delay_s": 155.99999999999997,
+            "within_10m": 1.0
+          },
+          "scenario_combine": {
+            "incidents": 18,
+            "detected": 6,
+            "recall": 0.3333333333333333,
+            "median_delay_s": 0.0,
+            "p90_delay_s": 17.0,
+            "within_10m": 0.3333333333333333
+          },
+          "scenario_connexion_indiscernable": {
+            "incidents": 19,
+            "detected": 1,
+            "recall": 0.05263157894736842,
+            "median_delay_s": 0.0,
+            "p90_delay_s": 0.0,
+            "within_10m": 0.05263157894736842
+          },
+          "scenario_faible_volume": {
+            "incidents": 26,
+            "detected": 1,
+            "recall": 0.038461538461538464,
+            "median_delay_s": 0.0,
+            "p90_delay_s": 0.0,
+            "within_10m": 0.038461538461538464
+          },
+          "scenario_rafale": {
+            "incidents": 25,
+            "detected": 12,
+            "recall": 0.48,
+            "median_delay_s": 163.5,
+            "p90_delay_s": 342.90000000000003,
+            "within_10m": 0.48
+          }
+        },
+        "scenarios": {
+          "activite_repartie": {
+            "rows": 97,
+            "alerts": 6,
+            "positives": 97,
+            "alert_rate": 0.061855670103092786
+          },
+          "collectif_suspect": {
+            "rows": 238,
+            "alerts": 182,
+            "positives": 238,
+            "alert_rate": 0.7647058823529411
+          },
+          "combine": {
+            "rows": 76,
+            "alerts": 25,
+            "positives": 76,
+            "alert_rate": 0.32894736842105265
+          },
+          "connexion_indiscernable": {
+            "rows": 51,
+            "alerts": 1,
+            "positives": 51,
+            "alert_rate": 0.0196078431372549
+          },
+          "faible_volume": {
+            "rows": 56,
+            "alerts": 1,
+            "positives": 56,
+            "alert_rate": 0.017857142857142856
+          },
+          "nat_legitime": {
+            "rows": 546,
+            "alerts": 185,
+            "positives": 0,
+            "alert_rate": 0.33882783882783885
+          },
+          "ordinaire": {
+            "rows": 9696,
+            "alerts": 163,
+            "positives": 0,
+            "alert_rate": 0.01681105610561056
+          },
+          "rafale": {
+            "rows": 189,
+            "alerts": 62,
+            "positives": 189,
+            "alert_rate": 0.328042328042328
+          },
+          "rare_legitime": {
+            "rows": 2054,
+            "alerts": 187,
+            "positives": 0,
+            "alert_rate": 0.09104186952288218
+          }
+        },
+        "inference_seconds": 0.020305110000208515
+      }
+    },
+    "D5c": {
+      "V1": {
+        "all": {
+          "accuracy": 0.9408302164449077,
+          "precision": 0.07464454976303317,
+          "recall": 0.2550607287449393,
+          "f1": 0.1154903758020165,
+          "f2": 0.17194323144104803,
+          "balanced_accuracy": 0.6032183235307315,
+          "fpr": 0.04862408168347653,
+          "fnr": 0.7449392712550608,
+          "ap": 0.09233517454835678,
+          "roc_auc": 0.6964202984689389,
+          "tn": 15281,
+          "fp": 781,
+          "fn": 184,
+          "tp": 63,
+          "sample_rows": 16309
+        },
+        "observable": {
+          "accuracy": 0.9422746253991648,
+          "precision": 0.07464454976303317,
+          "recall": 0.28378378378378377,
+          "f1": 0.11819887429643527,
+          "f2": 0.18187066974595842,
+          "balanced_accuracy": 0.6175798510501537,
+          "fpr": 0.04862408168347653,
+          "fnr": 0.7162162162162162,
+          "ap": 0.09917571627246022,
+          "roc_auc": 0.718458652900192,
+          "tn": 15281,
+          "fp": 781,
+          "fn": 159,
+          "tp": 63,
+          "sample_rows": 16284
+        },
+        "episodes": {
+          "days": 37,
+          "false_episodes": 343,
+          "total_episodes": 361,
+          "false_per_calendar_day": 9.27027027027027
+        },
+        "incidents": {
+          "all": {
+            "incidents": 54,
+            "detected": 14,
+            "recall": 0.25925925925925924,
+            "median_delay_s": 75.0,
+            "p90_delay_s": 318.1,
+            "within_10m": 0.25925925925925924
+          },
+          "observable": {
+            "incidents": 47,
+            "detected": 14,
+            "recall": 0.2978723404255319,
+            "median_delay_s": 75.0,
+            "p90_delay_s": 318.1,
+            "within_10m": 0.2978723404255319
+          },
+          "scenario_activite_repartie": {
+            "incidents": 5,
+            "detected": 3,
+            "recall": 0.6,
+            "median_delay_s": 0.0,
+            "p90_delay_s": 0.0,
+            "within_10m": 0.6
+          },
+          "scenario_collectif_suspect": {
+            "incidents": 1,
+            "detected": 1,
+            "recall": 1.0,
+            "median_delay_s": 288.0,
+            "p90_delay_s": 288.0,
+            "within_10m": 1.0
+          },
+          "scenario_combine": {
+            "incidents": 5,
+            "detected": 0,
+            "recall": 0.0,
+            "median_delay_s": null,
+            "p90_delay_s": null,
+            "within_10m": 0.0
+          },
+          "scenario_connexion_indiscernable": {
+            "incidents": 7,
+            "detected": 0,
+            "recall": 0.0,
+            "median_delay_s": null,
+            "p90_delay_s": null,
+            "within_10m": 0.0
+          },
+          "scenario_faible_volume": {
+            "incidents": 18,
+            "detected": 2,
+            "recall": 0.1111111111111111,
+            "median_delay_s": 0.0,
+            "p90_delay_s": 0.0,
+            "within_10m": 0.1111111111111111
+          },
+          "scenario_rafale": {
+            "incidents": 18,
+            "detected": 8,
+            "recall": 0.4444444444444444,
+            "median_delay_s": 176.0,
+            "p90_delay_s": 371.2,
+            "within_10m": 0.4444444444444444
+          }
+        },
+        "scenarios": {
+          "activite_repartie": {
+            "rows": 12,
+            "alerts": 5,
+            "positives": 12,
+            "alert_rate": 0.4166666666666667
+          },
+          "collectif_suspect": {
+            "rows": 16,
+            "alerts": 10,
+            "positives": 16,
+            "alert_rate": 0.625
+          },
+          "combine": {
+            "rows": 13,
+            "alerts": 0,
+            "positives": 13,
+            "alert_rate": 0.0
+          },
+          "connexion_indiscernable": {
+            "rows": 25,
+            "alerts": 0,
+            "positives": 25,
+            "alert_rate": 0.0
+          },
+          "faible_volume": {
+            "rows": 32,
+            "alerts": 3,
+            "positives": 32,
+            "alert_rate": 0.09375
+          },
+          "nat_legitime": {
+            "rows": 640,
+            "alerts": 185,
+            "positives": 0,
+            "alert_rate": 0.2890625
+          },
+          "ordinaire": {
+            "rows": 12343,
+            "alerts": 297,
+            "positives": 0,
+            "alert_rate": 0.02406222150206595
+          },
+          "rafale": {
+            "rows": 149,
+            "alerts": 45,
+            "positives": 149,
+            "alert_rate": 0.30201342281879195
+          },
+          "rare_legitime": {
+            "rows": 3079,
+            "alerts": 299,
+            "positives": 0,
+            "alert_rate": 0.09710945112049367
+          }
+        },
+        "inference_seconds": 0.024379815999964194
+      },
+      "V2": {
+        "all": {
+          "accuracy": 0.9378870562266234,
+          "precision": 0.059770114942528735,
+          "recall": 0.21052631578947367,
+          "f1": 0.09310653536257833,
+          "f2": 0.13993541442411195,
+          "balanced_accuracy": 0.5797993302269495,
+          "fpr": 0.05092765533557465,
+          "fnr": 0.7894736842105263,
+          "ap": 0.060720048253077814,
+          "roc_auc": 0.6968133855802692,
+          "tn": 15244,
+          "fp": 818,
+          "fn": 195,
+          "tp": 52,
+          "sample_rows": 16309
+        },
+        "observable": {
+          "accuracy": 0.9393269466961435,
+          "precision": 0.059770114942528735,
+          "recall": 0.23423423423423423,
+          "f1": 0.09523809523809523,
+          "f2": 0.14789533560864618,
+          "balanced_accuracy": 0.5916532894493298,
+          "fpr": 0.05092765533557465,
+          "fnr": 0.7657657657657657,
+          "ap": 0.06430257096342332,
+          "roc_auc": 0.7255647036651893,
+          "tn": 15244,
+          "fp": 818,
+          "fn": 170,
+          "tp": 52,
+          "sample_rows": 16284
+        },
+        "episodes": {
+          "days": 37,
+          "false_episodes": 326,
+          "total_episodes": 341,
+          "false_per_calendar_day": 8.81081081081081
+        },
+        "incidents": {
+          "all": {
+            "incidents": 54,
+            "detected": 12,
+            "recall": 0.2222222222222222,
+            "median_delay_s": 214.0,
+            "p90_delay_s": 348.6,
+            "within_10m": 0.2222222222222222
+          },
+          "observable": {
+            "incidents": 47,
+            "detected": 12,
+            "recall": 0.2553191489361702,
+            "median_delay_s": 214.0,
+            "p90_delay_s": 348.6,
+            "within_10m": 0.2553191489361702
+          },
+          "scenario_activite_repartie": {
+            "incidents": 5,
+            "detected": 2,
+            "recall": 0.4,
+            "median_delay_s": 0.0,
+            "p90_delay_s": 0.0,
+            "within_10m": 0.4
+          },
+          "scenario_collectif_suspect": {
+            "incidents": 1,
+            "detected": 1,
+            "recall": 1.0,
+            "median_delay_s": 300.0,
+            "p90_delay_s": 300.0,
+            "within_10m": 1.0
+          },
+          "scenario_combine": {
+            "incidents": 5,
+            "detected": 0,
+            "recall": 0.0,
+            "median_delay_s": null,
+            "p90_delay_s": null,
+            "within_10m": 0.0
+          },
+          "scenario_connexion_indiscernable": {
+            "incidents": 7,
+            "detected": 0,
+            "recall": 0.0,
+            "median_delay_s": null,
+            "p90_delay_s": null,
+            "within_10m": 0.0
+          },
+          "scenario_faible_volume": {
+            "incidents": 18,
+            "detected": 0,
+            "recall": 0.0,
+            "median_delay_s": null,
+            "p90_delay_s": null,
+            "within_10m": 0.0
+          },
+          "scenario_rafale": {
+            "incidents": 18,
+            "detected": 9,
+            "recall": 0.5,
+            "median_delay_s": 226.0,
+            "p90_delay_s": 379.0,
+            "within_10m": 0.5
+          }
+        },
+        "scenarios": {
+          "activite_repartie": {
+            "rows": 12,
+            "alerts": 5,
+            "positives": 12,
+            "alert_rate": 0.4166666666666667
+          },
+          "collectif_suspect": {
+            "rows": 16,
+            "alerts": 9,
+            "positives": 16,
+            "alert_rate": 0.5625
+          },
+          "combine": {
+            "rows": 13,
+            "alerts": 0,
+            "positives": 13,
+            "alert_rate": 0.0
+          },
+          "connexion_indiscernable": {
+            "rows": 25,
+            "alerts": 0,
+            "positives": 25,
+            "alert_rate": 0.0
+          },
+          "faible_volume": {
+            "rows": 32,
+            "alerts": 0,
+            "positives": 32,
+            "alert_rate": 0.0
+          },
+          "nat_legitime": {
+            "rows": 640,
+            "alerts": 257,
+            "positives": 0,
+            "alert_rate": 0.4015625
+          },
+          "ordinaire": {
+            "rows": 12343,
+            "alerts": 257,
+            "positives": 0,
+            "alert_rate": 0.020821518269464472
+          },
+          "rafale": {
+            "rows": 149,
+            "alerts": 38,
+            "positives": 149,
+            "alert_rate": 0.2550335570469799
+          },
+          "rare_legitime": {
+            "rows": 3079,
+            "alerts": 304,
+            "positives": 0,
+            "alert_rate": 0.09873335498538487
+          }
+        },
+        "inference_seconds": 0.022147938000216527
+      }
+    }
+  },
+  "IF_C": {
+    "V2_fit": {
+      "fit_seconds": 0.2514239849997466,
+      "fit_rows": 12000,
+      "positive_weight": null,
+      "peak_rss_mib": 313.36328125
+    },
+    "V1_threshold": 0.54441670396336,
+    "V2_threshold": 0.546368407253192,
+    "D3": {
+      "V1": {
+        "all": {
+          "accuracy": 0.9179420133815274,
+          "precision": 0.29069767441860467,
+          "recall": 0.3536067892503536,
+          "f1": 0.3190810465858328,
+          "f2": 0.33893709327548804,
+          "balanced_accuracy": 0.6519985800513316,
+          "fpr": 0.04960962914769031,
+          "fnr": 0.6463932107496464,
+          "ap": 0.2851207303376319,
+          "roc_auc": 0.750090184685352,
+          "tn": 11686,
+          "fp": 610,
+          "fn": 457,
+          "tp": 250,
+          "sample_rows": 13003
+        },
+        "observable": {
+          "accuracy": 0.9215565163681285,
+          "precision": 0.29069767441860467,
+          "recall": 0.38109756097560976,
+          "f1": 0.32981530343007914,
+          "f2": 0.3587830080367394,
+          "balanced_accuracy": 0.6657439659139597,
+          "fpr": 0.04960962914769031,
+          "fnr": 0.6189024390243902,
+          "ap": 0.2984550213136456,
+          "roc_auc": 0.7734301855054985,
+          "tn": 11686,
+          "fp": 610,
+          "fn": 406,
+          "tp": 250,
+          "sample_rows": 12952
+        },
+        "episodes": {
+          "days": 38,
+          "false_episodes": 250,
+          "total_episodes": 305,
+          "false_per_calendar_day": 6.578947368421052
+        },
+        "incidents": {
+          "all": {
+            "incidents": 130,
+            "detected": 35,
+            "recall": 0.2692307692307692,
+            "median_delay_s": 120.0,
+            "p90_delay_s": 375.0,
+            "within_10m": 0.25384615384615383
+          },
+          "observable": {
+            "incidents": 111,
+            "detected": 35,
+            "recall": 0.3153153153153153,
+            "median_delay_s": 120.0,
+            "p90_delay_s": 375.0,
+            "within_10m": 0.2972972972972973
+          },
+          "scenario_activite_repartie": {
+            "incidents": 27,
+            "detected": 3,
+            "recall": 0.1111111111111111,
+            "median_delay_s": 86439.0,
+            "p90_delay_s": 224675.0,
+            "within_10m": 0.037037037037037035
+          },
+          "scenario_collectif_suspect": {
+            "incidents": 15,
+            "detected": 14,
+            "recall": 0.9333333333333333,
+            "median_delay_s": 98.5,
+            "p90_delay_s": 180.0,
+            "within_10m": 0.9333333333333333
+          },
+          "scenario_combine": {
+            "incidents": 18,
+            "detected": 5,
+            "recall": 0.2777777777777778,
+            "median_delay_s": 202.0,
+            "p90_delay_s": 362.4,
+            "within_10m": 0.2777777777777778
+          },
+          "scenario_connexion_indiscernable": {
+            "incidents": 19,
+            "detected": 0,
+            "recall": 0.0,
+            "median_delay_s": null,
+            "p90_delay_s": null,
+            "within_10m": 0.0
+          },
+          "scenario_faible_volume": {
+            "incidents": 26,
+            "detected": 0,
+            "recall": 0.0,
+            "median_delay_s": null,
+            "p90_delay_s": null,
+            "within_10m": 0.0
+          },
+          "scenario_rafale": {
+            "incidents": 25,
+            "detected": 13,
+            "recall": 0.52,
+            "median_delay_s": 137.0,
+            "p90_delay_s": 372.6,
+            "within_10m": 0.52
+          }
+        },
+        "scenarios": {
+          "activite_repartie": {
+            "rows": 97,
+            "alerts": 3,
+            "positives": 97,
+            "alert_rate": 0.030927835051546393
+          },
+          "collectif_suspect": {
+            "rows": 238,
+            "alerts": 178,
+            "positives": 238,
+            "alert_rate": 0.7478991596638656
+          },
+          "combine": {
+            "rows": 76,
+            "alerts": 12,
+            "positives": 76,
+            "alert_rate": 0.15789473684210525
+          },
+          "connexion_indiscernable": {
+            "rows": 51,
+            "alerts": 0,
+            "positives": 51,
+            "alert_rate": 0.0
+          },
+          "faible_volume": {
+            "rows": 56,
+            "alerts": 0,
+            "positives": 56,
+            "alert_rate": 0.0
+          },
+          "nat_legitime": {
+            "rows": 546,
+            "alerts": 248,
+            "positives": 0,
+            "alert_rate": 0.4542124542124542
+          },
+          "ordinaire": {
+            "rows": 9696,
+            "alerts": 222,
+            "positives": 0,
+            "alert_rate": 0.022896039603960396
+          },
+          "rafale": {
+            "rows": 189,
+            "alerts": 57,
+            "positives": 189,
+            "alert_rate": 0.30158730158730157
+          },
+          "rare_legitime": {
+            "rows": 2054,
+            "alerts": 140,
+            "positives": 0,
+            "alert_rate": 0.06815968841285297
+          }
+        },
+        "inference_seconds": 0.08649196499982281
+      },
+      "V2": {
+        "all": {
+          "accuracy": 0.9201722679381681,
+          "precision": 0.3017964071856287,
+          "recall": 0.3564356435643564,
+          "f1": 0.32684824902723736,
+          "f2": 0.343980343980344,
+          "balanced_accuracy": 0.6545109252304541,
+          "fpr": 0.04741379310344827,
+          "fnr": 0.6435643564356436,
+          "ap": 0.2894683308401495,
+          "roc_auc": 0.7408769678436381,
+          "tn": 11713,
+          "fp": 583,
+          "fn": 455,
+          "tp": 252,
+          "sample_rows": 13003
+        },
+        "observable": {
+          "accuracy": 0.9237183446571958,
+          "precision": 0.3009592326139089,
+          "recall": 0.3826219512195122,
+          "f1": 0.33691275167785234,
+          "f2": 0.36292654713707345,
+          "balanced_accuracy": 0.667604079058032,
+          "fpr": 0.04741379310344827,
+          "fnr": 0.6173780487804879,
+          "ap": 0.3029600466073187,
+          "roc_auc": 0.7644380682990304,
+          "tn": 11713,
+          "fp": 583,
+          "fn": 405,
+          "tp": 251,
+          "sample_rows": 12952
+        },
+        "episodes": {
+          "days": 38,
+          "false_episodes": 246,
+          "total_episodes": 303,
+          "false_per_calendar_day": 6.473684210526316
+        },
+        "incidents": {
+          "all": {
+            "incidents": 130,
+            "detected": 37,
+            "recall": 0.2846153846153846,
+            "median_delay_s": 136.0,
+            "p90_delay_s": 374.0,
+            "within_10m": 0.2692307692307692
+          },
+          "observable": {
+            "incidents": 111,
+            "detected": 36,
+            "recall": 0.32432432432432434,
+            "median_delay_s": 128.0,
+            "p90_delay_s": 374.5,
+            "within_10m": 0.3063063063063063
+          },
+          "scenario_activite_repartie": {
+            "incidents": 27,
+            "detected": 3,
+            "recall": 0.1111111111111111,
+            "median_delay_s": 86439.0,
+            "p90_delay_s": 224675.0,
+            "within_10m": 0.037037037037037035
+          },
+          "scenario_collectif_suspect": {
+            "incidents": 15,
+            "detected": 15,
+            "recall": 1.0,
+            "median_delay_s": 101.0,
+            "p90_delay_s": 251.99999999999994,
+            "within_10m": 1.0
+          },
+          "scenario_combine": {
+            "incidents": 18,
+            "detected": 5,
+            "recall": 0.2777777777777778,
+            "median_delay_s": 226.0,
+            "p90_delay_s": 362.4,
+            "within_10m": 0.2777777777777778
+          },
+          "scenario_connexion_indiscernable": {
+            "incidents": 19,
+            "detected": 1,
+            "recall": 0.05263157894736842,
+            "median_delay_s": 281.0,
+            "p90_delay_s": 281.0,
+            "within_10m": 0.05263157894736842
+          },
+          "scenario_faible_volume": {
+            "incidents": 26,
+            "detected": 0,
+            "recall": 0.0,
+            "median_delay_s": null,
+            "p90_delay_s": null,
+            "within_10m": 0.0
+          },
+          "scenario_rafale": {
+            "incidents": 25,
+            "detected": 13,
+            "recall": 0.52,
+            "median_delay_s": 136.0,
+            "p90_delay_s": 357.20000000000005,
+            "within_10m": 0.52
+          }
+        },
+        "scenarios": {
+          "activite_repartie": {
+            "rows": 97,
+            "alerts": 4,
+            "positives": 97,
+            "alert_rate": 0.041237113402061855
+          },
+          "collectif_suspect": {
+            "rows": 238,
+            "alerts": 173,
+            "positives": 238,
+            "alert_rate": 0.726890756302521
+          },
+          "combine": {
+            "rows": 76,
+            "alerts": 12,
+            "positives": 76,
+            "alert_rate": 0.15789473684210525
+          },
+          "connexion_indiscernable": {
+            "rows": 51,
+            "alerts": 1,
+            "positives": 51,
+            "alert_rate": 0.0196078431372549
+          },
+          "faible_volume": {
+            "rows": 56,
+            "alerts": 0,
+            "positives": 56,
+            "alert_rate": 0.0
+          },
+          "nat_legitime": {
+            "rows": 546,
+            "alerts": 222,
+            "positives": 0,
+            "alert_rate": 0.4065934065934066
+          },
+          "ordinaire": {
+            "rows": 9696,
+            "alerts": 229,
+            "positives": 0,
+            "alert_rate": 0.02361798679867987
+          },
+          "rafale": {
+            "rows": 189,
+            "alerts": 62,
+            "positives": 189,
+            "alert_rate": 0.328042328042328
+          },
+          "rare_legitime": {
+            "rows": 2054,
+            "alerts": 132,
+            "positives": 0,
+            "alert_rate": 0.06426484907497566
+          }
+        },
+        "inference_seconds": 0.0860355389995675
+      }
+    },
+    "D5c": {
+      "V1": {
+        "all": {
+          "accuracy": 0.9350052118462199,
+          "precision": 0.05670665212649945,
+          "recall": 0.21052631578947367,
+          "f1": 0.08934707903780069,
+          "f2": 0.13648293963254593,
+          "balanced_accuracy": 0.5783362496641304,
+          "fpr": 0.0538538164612128,
+          "fnr": 0.7894736842105263,
+          "ap": 0.044065763186265886,
+          "roc_auc": 0.6238122316509356,
+          "tn": 15197,
+          "fp": 865,
+          "fn": 195,
+          "tp": 52,
+          "sample_rows": 16309
+        },
+        "observable": {
+          "accuracy": 0.9364406779661016,
+          "precision": 0.05670665212649945,
+          "recall": 0.23423423423423423,
+          "f1": 0.0913081650570676,
+          "f2": 0.1440443213296399,
+          "balanced_accuracy": 0.5901902088865107,
+          "fpr": 0.0538538164612128,
+          "fnr": 0.7657657657657657,
+          "ap": 0.04612439892594063,
+          "roc_auc": 0.6505643671314199,
+          "tn": 15197,
+          "fp": 865,
+          "fn": 170,
+          "tp": 52,
+          "sample_rows": 16284
+        },
+        "episodes": {
+          "days": 37,
+          "false_episodes": 354,
+          "total_episodes": 370,
+          "false_per_calendar_day": 9.567567567567568
+        },
+        "incidents": {
+          "all": {
+            "incidents": 54,
+            "detected": 14,
+            "recall": 0.25925925925925924,
+            "median_delay_s": 198.0,
+            "p90_delay_s": 456.90000000000003,
+            "within_10m": 0.24074074074074073
+          },
+          "observable": {
+            "incidents": 47,
+            "detected": 14,
+            "recall": 0.2978723404255319,
+            "median_delay_s": 198.0,
+            "p90_delay_s": 456.90000000000003,
+            "within_10m": 0.2765957446808511
+          },
+          "scenario_activite_repartie": {
+            "incidents": 5,
+            "detected": 3,
+            "recall": 0.6,
+            "median_delay_s": 0.0,
+            "p90_delay_s": 0.0,
+            "within_10m": 0.6
+          },
+          "scenario_collectif_suspect": {
+            "incidents": 1,
+            "detected": 1,
+            "recall": 1.0,
+            "median_delay_s": 300.0,
+            "p90_delay_s": 300.0,
+            "within_10m": 1.0
+          },
+          "scenario_combine": {
+            "incidents": 5,
+            "detected": 0,
+            "recall": 0.0,
+            "median_delay_s": null,
+            "p90_delay_s": null,
+            "within_10m": 0.0
+          },
+          "scenario_connexion_indiscernable": {
+            "incidents": 7,
+            "detected": 0,
+            "recall": 0.0,
+            "median_delay_s": null,
+            "p90_delay_s": null,
+            "within_10m": 0.0
+          },
+          "scenario_faible_volume": {
+            "incidents": 18,
+            "detected": 0,
+            "recall": 0.0,
+            "median_delay_s": null,
+            "p90_delay_s": null,
+            "within_10m": 0.0
+          },
+          "scenario_rafale": {
+            "incidents": 18,
+            "detected": 10,
+            "recall": 0.5555555555555556,
+            "median_delay_s": 272.5,
+            "p90_delay_s": 478.79999999999995,
+            "within_10m": 0.5
+          }
+        },
+        "scenarios": {
+          "activite_repartie": {
+            "rows": 12,
+            "alerts": 4,
+            "positives": 12,
+            "alert_rate": 0.3333333333333333
+          },
+          "collectif_suspect": {
+            "rows": 16,
+            "alerts": 8,
+            "positives": 16,
+            "alert_rate": 0.5
+          },
+          "combine": {
+            "rows": 13,
+            "alerts": 0,
+            "positives": 13,
+            "alert_rate": 0.0
+          },
+          "connexion_indiscernable": {
+            "rows": 25,
+            "alerts": 0,
+            "positives": 25,
+            "alert_rate": 0.0
+          },
+          "faible_volume": {
+            "rows": 32,
+            "alerts": 0,
+            "positives": 32,
+            "alert_rate": 0.0
+          },
+          "nat_legitime": {
+            "rows": 640,
+            "alerts": 293,
+            "positives": 0,
+            "alert_rate": 0.4578125
+          },
+          "ordinaire": {
+            "rows": 12343,
+            "alerts": 303,
+            "positives": 0,
+            "alert_rate": 0.02454832698695617
+          },
+          "rafale": {
+            "rows": 149,
+            "alerts": 40,
+            "positives": 149,
+            "alert_rate": 0.2684563758389262
+          },
+          "rare_legitime": {
+            "rows": 3079,
+            "alerts": 269,
+            "positives": 0,
+            "alert_rate": 0.08736602793114648
+          }
+        },
+        "inference_seconds": 0.10301155499973902
+      },
+      "V2": {
+        "all": {
+          "accuracy": 0.9385615304433135,
+          "precision": 0.05535924617196702,
+          "recall": 0.1902834008097166,
+          "f1": 0.08576642335766424,
+          "f2": 0.12792596624931954,
+          "balanced_accuracy": 0.570175942715903,
+          "fpr": 0.049931515377910594,
+          "fnr": 0.8097165991902834,
+          "ap": 0.054768140071600524,
+          "roc_auc": 0.6264477679356865,
+          "tn": 15260,
+          "fp": 802,
+          "fn": 200,
+          "tp": 47,
+          "sample_rows": 16309
+        },
+        "observable": {
+          "accuracy": 0.9400024563989192,
+          "precision": 0.05535924617196702,
+          "recall": 0.21171171171171171,
+          "f1": 0.08776844070961717,
+          "f2": 0.13529073114565343,
+          "balanced_accuracy": 0.5808900981669006,
+          "fpr": 0.049931515377910594,
+          "fnr": 0.7882882882882883,
+          "ap": 0.05819743076438335,
+          "roc_auc": 0.6535769052578915,
+          "tn": 15260,
+          "fp": 802,
+          "fn": 175,
+          "tp": 47,
+          "sample_rows": 16284
+        },
+        "episodes": {
+          "days": 37,
+          "false_episodes": 323,
+          "total_episodes": 335,
+          "false_per_calendar_day": 8.72972972972973
+        },
+        "incidents": {
+          "all": {
+            "incidents": 54,
+            "detected": 11,
+            "recall": 0.2037037037037037,
+            "median_delay_s": 271.0,
+            "p90_delay_s": 438.0,
+            "within_10m": 0.2037037037037037
+          },
+          "observable": {
+            "incidents": 47,
+            "detected": 11,
+            "recall": 0.23404255319148937,
+            "median_delay_s": 271.0,
+            "p90_delay_s": 438.0,
+            "within_10m": 0.23404255319148937
+          },
+          "scenario_activite_repartie": {
+            "incidents": 5,
+            "detected": 1,
+            "recall": 0.2,
+            "median_delay_s": 0.0,
+            "p90_delay_s": 0.0,
+            "within_10m": 0.2
+          },
+          "scenario_collectif_suspect": {
+            "incidents": 1,
+            "detected": 1,
+            "recall": 1.0,
+            "median_delay_s": 300.0,
+            "p90_delay_s": 300.0,
+            "within_10m": 1.0
+          },
+          "scenario_combine": {
+            "incidents": 5,
+            "detected": 0,
+            "recall": 0.0,
+            "median_delay_s": null,
+            "p90_delay_s": null,
+            "within_10m": 0.0
+          },
+          "scenario_connexion_indiscernable": {
+            "incidents": 7,
+            "detected": 0,
+            "recall": 0.0,
+            "median_delay_s": null,
+            "p90_delay_s": null,
+            "within_10m": 0.0
+          },
+          "scenario_faible_volume": {
+            "incidents": 18,
+            "detected": 0,
+            "recall": 0.0,
+            "median_delay_s": null,
+            "p90_delay_s": null,
+            "within_10m": 0.0
+          },
+          "scenario_rafale": {
+            "incidents": 18,
+            "detected": 9,
+            "recall": 0.5,
+            "median_delay_s": 271.0,
+            "p90_delay_s": 443.4,
+            "within_10m": 0.5
+          }
+        },
+        "scenarios": {
+          "activite_repartie": {
+            "rows": 12,
+            "alerts": 1,
+            "positives": 12,
+            "alert_rate": 0.08333333333333333
+          },
+          "collectif_suspect": {
+            "rows": 16,
+            "alerts": 9,
+            "positives": 16,
+            "alert_rate": 0.5625
+          },
+          "combine": {
+            "rows": 13,
+            "alerts": 0,
+            "positives": 13,
+            "alert_rate": 0.0
+          },
+          "connexion_indiscernable": {
+            "rows": 25,
+            "alerts": 0,
+            "positives": 25,
+            "alert_rate": 0.0
+          },
+          "faible_volume": {
+            "rows": 32,
+            "alerts": 0,
+            "positives": 32,
+            "alert_rate": 0.0
+          },
+          "nat_legitime": {
+            "rows": 640,
+            "alerts": 263,
+            "positives": 0,
+            "alert_rate": 0.4109375
+          },
+          "ordinaire": {
+            "rows": 12343,
+            "alerts": 265,
+            "positives": 0,
+            "alert_rate": 0.02146965891598477
+          },
+          "rafale": {
+            "rows": 149,
+            "alerts": 37,
+            "positives": 149,
+            "alert_rate": 0.2483221476510067
+          },
+          "rare_legitime": {
+            "rows": 3079,
+            "alerts": 274,
+            "positives": 0,
+            "alert_rate": 0.08898993179603767
+          }
+        },
+        "inference_seconds": 0.10221836900018388
+      }
+    }
+  }
+}
