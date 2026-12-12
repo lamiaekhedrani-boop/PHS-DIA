@@ -93,3 +93,37 @@ Les scripts temporaires de restauration, contrôle, de scan, de diagnostic et de
 ### État final Lot 7B.1
 
 Les trois blocages sont résolus sur la copie, les conteneurs de contrôle ont été arrêtés proprement en conservant les volumes. Aucun conteneur permanent démarré, aucune migration permanente. La reprise de mise en service exige la validation de l’utilisatrice. Les fichiers de test sensibles restent hors Git dans `/tmp` (mode 0600); aucune sauvegarde ni secret indexé. Rapport détaillé : `docs/PERMANENT_DEPLOYMENT_VALIDATION.md`, section « Résolution ciblée Lot 7B.1 ».
+
+## Lot 7B.2 — préconditions avant mutation permanente
+
+- Reprise `7ee8fc9`, branche correcte et worktree initialement propre. Sauvegardes SHA256SUMS/RESTORE.SHA256 passent; `.env` permanent identique au sauvegardé. Comparaison SHA-256 en lecture seule des 2061 fichiers du volume permanent : identiques à l’archive froide. Aucune modification depuis la sauvegarde restaurée et vérifiée.
+- Ressources disponibles : environ 8,5 Gio RAM et 40 Gio disque. Images validées réutilisées; aucune reconstruction ni nouveau scan.
+- Avis Guava HIGH : désérialisation Java native malveillante entraînant épuisement mémoire; pas de chemin de désérialisation native exposé identifié, interfaces loopback seulement, PostgreSQL interne de confiance. Le risque demeure pour tout futur chemin de désérialisation. Les avis système HIGH et la mitigation JVM restent résiduels, sans preuve de vulnérabilité critique exploitable sur ce périmètre local. Les critiques précédentes Perl/Brotli et prise de compte Keycloak sont corrigées dans les images choisies. Pip absent du runtime.
+- Déploiement prévu avec projet `phs-dia-dev-7b2`, sur le volume permanent existant `phs-dia-dev_postgres-data` déclaré externe. Les anciens conteneurs `phs-dia-dev-*` restent arrêtés et conservés (aucun conteneur/volume supprimé). Réseau proxy .249 distinct du réseau précédent .248; confiance limitée à .249.10. URL locale inchangée.
+
+### Lot 7B.2 — Keycloak permanent démarré
+
+Keycloak 26.8.2 a migré et démarré sur `phs_iam` permanent; le realm existant a été conservé (`IGNORE_EXISTING`, import ignoré). Application encore `0007_ml` à ce contrôle. L’ancien sous-réseau .249 était occupé; Docker a refusé avant tout démarrage, puis .247 a été inventorié libre et retenu. Le proxy de confiance final est `172.30.247.10`. Les anciens conteneurs restent arrêtés. Après migration IAM, ne pas redémarrer Keycloak 26.6.4 directement : un rollback nécessite restauration de la sauvegarde pré-migration sur une cible distincte.
+
+### Lot 7B.2 — récupération et provisionnement
+
+Récupération officielle hors ligne exécutée avec l’identité temporaire `lot7b2-recovery` sur le permanent. Script de provisionnement prêt : scope intégré optionnel, view-events, thème via GET+PUT complet, test 200 et refus 403, suppression du temporaire avec nouveau jeton après logout. Recette permanente prévue avec `PHS_TEST_BUSINESS_LOT4=1` exclusivement; `PHS_TEST_BUSINESS` est retiré car ce flag déclenche des entraînements et activations ML interdits sur le permanent.
+
+### Lot 7B.2 — migration applicative et préservation
+
+- Services permanents nouvelle révision démarrés : `phs-dia-dev-7b2-*`; backend sain, frontend publié sur loopback. Alembic `0009_security_views`, `alembic check` sans différence. Zéro modèle en base.
+- Provisionnement réalisé : thème phs-dia, scope optionnel kc-admin-api, view-events; rôles effectifs manage-users/view-events/view-realm, pas realm-admin; événements 200, opération hors droits 403. Identité temporaire supprimée 204, contrôles permanents `master_users=0`, `recovery_users=0`, `master_sessions=0`.
+- Comparaison exacte après migration avec la base source restaurée : les deux credentials d’origine (OTP/password) et les deux identités IAM d’origine sont inchangés. Le PostgreSQL de contrôle démarré pour cette lecture a été arrêté ensuite.
+- Versions observées : PostgreSQL 15.20, Nginx 1.31.4, scikit-learn 1.8.0, JDK 21.0.13.1. Pip absent du runtime. La recette Chromium des quatre rôles/parcours Lot4 est en cours; aucun flag ML activé.
+
+### Lot 7B.2 — recette permanente réussie, contrôle de persistance
+
+Chromium `auth.mjs` avec quatre rôles et `PHS_TEST_BUSINESS_LOT4=1` : 1 test passé, 0 échec, 68,02 s (aucun entraînement). Collecte/déduplication : 250 événements, 250 IDs distincts; intégrité audit valide, 66 entrées; 24 alertes. `active_row=None`, `infer=None`, zéro modèle. Le flag JVM a été vérifié sur le PID Java 93 (`UseBASE64Intrinsics=false`); PID1 était le script shell, ce qui explique les premières erreurs jcmd. Une séquence stop/up sans build est lancée pour vérifier la persistance. Les deux credentials et identités IAM originaux ont déjà été comparés inchangés.
+
+### Lot 7B.2 — état final prêt pour revue utilisateur
+
+- Stop/up permanent terminé. Compteurs avant/après identiques : 9 patients synthétiques, 6 affectations, 3 entrées médicales, 8 comptes applicatifs, aucun modèle ni dataset. Collecte reprise, intégrité valide (66), login TOTP original et dashboard passent après redémarrage. Premier affichage de statut indisponible conservé sur l’écran pendant initialisation; rechargement après le cycle périodique : disponible.
+- Seule la nouvelle révision permanente `phs-dia-dev-7b2` reste en fonctionnement, port `127.0.0.1:8080`. Anciens conteneurs `phs-dia-dev` et tous les temporaires arrêtés, volumes conservés. Ne jamais démarrer l’ancien PostgreSQL en parallèle ni l’ancien Keycloak sur la base migrée.
+- Sauvegardes logiques postmigration et inventaire protégés sous `/home/monol/.local/state/phs-dia/lot7b-post-7ee8fc9`; catalogue pg_restore et SHA256 passent. Leur restauration n’a pas été rejouée; le point pré-migration dispose déjà de sa restauration complète vérifiée.
+- `docs/PERMANENT_DEPLOYMENT_VALIDATION.md` finalisé : versions, preuves, risques HIGH, rollback sur volume neuf et commandes permanentes. Overlay `infra/deploy/compose.permanent.yaml`. Images validées réutilisées, aucun entraînement. Règle fixe 10/10 minutes conservée.
+- Lot7 livré techniquement sur le local, validation utilisateur et Lot8 en attente. Aucun push/merge.

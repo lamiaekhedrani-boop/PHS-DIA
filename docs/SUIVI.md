@@ -1,5 +1,7 @@
 # Suivi de la mission finale PHS-DIA
 
+État courant après Lot 7B.2 : nouvelle révision permanente locale `phs-dia-dev-7b2` en fonctionnement sur http://localhost:8080, volume permanent conservé, Keycloak 26.8.2 et Alembic 0009. Aucun modèle actif. Les indications antérieures ci-dessous constituent le suivi historique. Voir [rapport permanent](PERMANENT_DEPLOYMENT_VALIDATION.md).
+
 - [x] Checkpoint du Lot 2 et restauration du frontend dans `e860eaa`.
 - [x] Branche d’intégration `feat/complete-business-security-ml`.
 - [x] Reconstruction des images Docker et test Keycloak sur une pile isolée.
@@ -8,7 +10,7 @@
 - [x] CSV synthétique, Isolation Forest, inférence et décisions sur les versions.
 - [x] Documentation, scénario de démonstration et matrice SRS.
 - [x] CI GitHub consultée en lecture seule. La PR nº 4 est ouverte et ne présente aucun contrôle pour `161cb5f`.
-- [ ] Realm préexistant `phs-dia-dev`. Attribuer au compte de service de `phs-api` le rôle client `realm-management / view-events`. La pile isolée avec import neuf a validé la collecte.
+- [x] Realm permanent : `realm-management/view-events` attribué à `phs-api`, scope kc-admin-api configuré et collecte permanente validée au Lot7B.2.
 
 Les références SRS et SDD ont été relues à partir de leur extraction locale. Le SRS régit les permissions. La validation locale a couvert les quatre rôles, le JWT et le TOTP, les opérations métier et ML, les migrations, les 11 tests frontend et les 6 tests backend.
 
@@ -29,7 +31,7 @@ Les références SRS et SDD ont été relues à partir de leur extraction locale
 - Lot 1 · [Validation de la collecte Keycloak](KEYCLOAK_AUDIT_VALIDATION.md).
 - Lot 2 · [Validation des règles et d’Isolation Forest](DETECTION_ML_VALIDATION.md) au commit `ba1fb76`.
 - Lot 3 · [Validation de l’audit, des alertes et du dashboard ADMIN_SYS](AUDIT_ALERTS_DASHBOARD_VALIDATION.md) sur la pile isolée avec le volume du Lot 2.
-- Décision en attente sur la fenêtre et la population de référence du seuil de volume relatif du SDD.
+- Arbitrage utilisateur Lot7B.2 : conserver le seuil fixe 10/10 minutes; la règle relative du SDD reste non activée et cet écart est documenté.
 - Lot 4 · [Validation des modules hospitaliers EF-13 à EF-31](BUSINESS_MODULES_VALIDATION.md) sur la pile isolée, avec sept comptes de rôle et données fictives. Aucune migration supplémentaire.
 - Lot 5 · [Validation globale de sécurité](SECURITY_VALIDATION.md). Durcissement API, proxy et JWT, corrections ciblées de dépendances et limites avant déploiement.
 - Lot 6 · [Interfaces et thème Keycloak validés](UI_UX_FINALIZATION.md) au commit `1a6f028`.
@@ -50,3 +52,16 @@ Les références SRS et SDD ont été relues à partir de leur extraction locale
 - [x] Scope/audience Admin REST vérifiés : sans scope 401, avec scope 200; opération hors droits 403. Gestion des comptes et collecte réelle vers PostgreSQL/dashboard passent.
 - [x] Compte temporaire de récupération supprimé par Admin REST, utilisateurs et sessions master à zéro.
 - [ ] Reprise de la mise en service permanente en attente de validation; aucune migration ni modification permanente dans cette intervention.
+
+## Lot 7B.2 — mise en service locale
+
+- [x] Sauvegarde initiale identique au permanent arrêté : 2061 fichiers comparés, empreintes et restauration vérifiées.
+- [x] Keycloak 26.8.2, thème, scope administratif et view-events déployés, identité temporaire retirée; credentials originaux inchangés.
+- [x] Images backend/frontend validées réutilisées, migration 0009 et Alembic check propres.
+- [x] Chromium quatre rôles, MFA, parcours Lot4, RBAC/ABAC et cycle de vie des comptes : succès en 68,02 s. Aucun entraînement.
+- [x] Collecte, déduplication, intégrité, alertes par règles et persistance après redémarrage vérifiées.
+- [x] Anciens conteneurs et tous les temporaires conservés arrêtés. Seule la nouvelle révision permanente reste active.
+- [x] Arbitrage utilisateur appliqué : seuil fixe 10/10 minutes; écart au relatif du SDD documenté.
+- [ ] Aucun modèle permanent actif : fonctionnement par règles, décision ML future distincte.
+- [ ] HIGH des images/JAR, mitigation JDK provisoire, réconciliation durable et actualisation du statut de collecte restent documentés. Aucune validation d’exposition publique.
+- [ ] Revue utilisateur finale puis autorisation du Lot8.

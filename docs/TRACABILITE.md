@@ -9,7 +9,7 @@
 | EF-24 à EF-31 | Dossier clinique, historique partagé, auteur et affectation active | Recette Lot 4 avec trois médecins. Tri, trois types d’entrée, modification personnelle et refus après retrait avec JWT valide |
 | EF-32 à EF-33 | Collecte des événements Keycloak | Droit `view-events` requis sur un realm existant. Voir la recette du Lot 1 |
 | EF-34 à EF-37 | Journaux filtrés et paginés par PostgreSQL, audit chaîné | Événement ancien retrouvé, filtres combinés et intégrité vérifiés en recette |
-| EF-38 à EF-41 | Règles, inférence et génération des alertes | Recette Lot 2. L’écart du seuil de volume avec le SDD reste à arbitrer |
+| EF-38 à EF-41 | Règles, inférence et génération des alertes | Recette Lot 2. Arbitrage utilisateur Lot7B.2 : seuil fixe 10/10 minutes conservé, écart au relatif du SDD documenté |
 | EF-42 à EF-44 | Liste des alertes filtrée, détail dédié et acquittement atomique | Recette Lot 3. Détail hors page, concurrence, trace unique et refus aux trois autres rôles |
 | EF-45 | Dashboard ADMIN_SYS alimenté par des agrégats serveur | Recette Lot 3 sur période de test couvrant plusieurs pages et modèle de test v3 |
 | EF-46 à EF-48 | Tableaux de bord hospitaliers et médicaux | Parcours existants. Cette recette ne revalide pas leurs exigences métier |
@@ -22,3 +22,17 @@ Le [rapport du Lot 7](FINAL_ACCEPTANCE_REPORT.md#traçabilité-des-53-exigences-
 La restauration vérifiée, la migration de copie `0007_ml` vers `0009_security_views` et le contrôle `alembic check` ne valent pas recette permanente. Le login administrateur TOTP n’a pas été validé sur la copie lors de la reprise, et l’accès Admin REST après scope `kc-admin-api` n’a pas été confirmé. En conséquence EF-01 à EF-06 (authentification/session/MFA) et EF-32 à EF-33 (collecte Keycloak sur le realm cloné) restent des gates non validées pour la nouvelle version permanente. Aucune migration permanente n’a été lancée. Voir [PERMANENT_DEPLOYMENT_VALIDATION.md](PERMANENT_DEPLOYMENT_VALIDATION.md).
 
 Actualisation Lot 7B.1 : les gates Keycloak de la copie sont désormais vérifiées par `frontend/integration/keycloak-lot7b.mjs` (enrôlement et MFA existant des deux rôles administrateurs, refus OTP, opérations comptes, révocation et collecte disponible), sondes Admin REST 401/200/403 et contrôle du retrait des identités temporaires. Les anciennes observations d’échec sont conservées comme historique; elles ont été levées sur la copie. Cela ne constitue pas une recette permanente des EF-01 à EF-12 ni EF-32 à EF-33.
+
+## Recette permanente locale — Lot 7B.2
+
+| Périmètre | Preuve permanente | Limite |
+| --- | --- | --- |
+| EF-01 à EF-12 | `auth.mjs`, quatre rôles, OIDC/PKCE, MFA et cycle de vie des comptes; identités/credentials initiaux inchangés | Réconciliation durable ouverte; matrice exhaustive des sessions conservée dans preuves isolées Lot7 |
+| EF-13 à EF-31 | Scénario `PHS_TEST_BUSINESS_LOT4=1`, 1 test réussi sans échec; création/propriété/affectations/contenu partagé/retrait et refus | Données synthétiques locales uniquement |
+| EF-32 à EF-37 | view-events + audience/scope; collecte réelle, IDs distincts, intégrité valide avant/après redémarrage | Rétention/archivage non nouvellement validés |
+| EF-38 à EF-45 | Alertes par règles et dashboard réels; statut collecte disponible dans Chromium | Aucun modèle actif; règle fixe 10/10 minutes conservée par décision utilisateur, écart SDD |
+| EF-46 à EF-48 | Quatre espaces ouverts par le scénario connecté | Ergonomie normative non mesurée |
+| EF-49 à EF-53 | Zéro modèle/dataset permanent vérifié, absence de score fictif | Cycle ML déjà validé sur isolé; aucun entraînement/activation permanent dans ce lot |
+| ENF persistance/déploiement | stop/up sans perte : 9 patients fictifs, 6 affectations, 3 entrées médicales, 8 comptes; 0009, health sains | HTTP loopback uniquement; HIGH et mesure JVM résiduels |
+
+Le [rapport permanent](PERMANENT_DEPLOYMENT_VALIDATION.md) remplace l’état « migration non commencée » des checkpoints historiques. La pile de recette ne fournit aucune donnée à la base permanente. La conformité hospitalière réelle et l’exposition publique ne sont pas établies.

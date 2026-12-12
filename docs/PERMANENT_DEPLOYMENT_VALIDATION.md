@@ -1,136 +1,123 @@
-# Lot 7B — Validation du déploiement permanent
+# Lot 7B — Mise en service permanente locale
 
-> Actualisation Lot 7B.1 : les trois blocages Keycloak ont été levés **sur la copie uniquement**. Voir la section finale. Les observations d’échec ci-dessous sont conservées comme historique de la préparation; elles ne décrivent plus le résultat final des sondes corrigées. Aucune mise à jour permanente n’a eu lieu.
+Validation technique du 12 décembre 2026, reprise `7ee8fc9`, branche `feat/application-finalization`. Lot 7B.2 réalisé après autorisation explicite. Application disponible sur **http://localhost:8080**, Keycloak sous **http://localhost:8080/iam**. Cette recette concerne exclusivement le développement local synthétique; aucune exposition publique ni validation hospitalière réelle.
 
-Date du checkpoint : 12 décembre 2026. Branche `feat/application-finalization`, base `e6471ee`.
+## État initial et choix de déploiement
 
-## Décision d’état
+Les quatre anciens conteneurs `phs-dia-dev-*` étaient arrêtés, application Alembic `0007_ml`, Keycloak 26.6.4. La base sauvegardée contenait un compte applicatif, deux identités IAM (dont le service account), un credential password et un OTP, aucun patient, affectation, contenu clinique, dataset ou modèle ML.
 
-La mise à jour permanente n’a pas été lancée. La pile `phs-dia-dev` était arrêtée lors des contrôles et aucun conteneur permanent n’a été démarré. Aucune migration, modification du realm permanent, écriture dans ses bases ou modification de ses volumes n’a eu lieu. Les preuves disponibles ne permettent pas encore de franchir le dernier contrôle d’authentification sur la copie restaurée : le test navigateur atteint l’étape TOTP, mais Keycloak rejette le code. La vérification de collecte Admin REST après ajout du scope `kc-admin-api` n’a pas terminé avec succès. En conséquence, ce document est un état de préparation et non une validation de mise en service.
+La nouvelle révision permanente est le projet Compose **`phs-dia-dev-7b2`**. Elle utilise directement le volume permanent existant **`phs-dia-dev_postgres-data`**, déclaré externe; aucune donnée de la recette n’a été importée. Les anciens conteneurs `phs-dia-dev-*` sont conservés arrêtés. Ce choix évite leur suppression lors d’une recréation Compose et garde leurs images/configurations disponibles pour le rollback. Ne jamais démarrer simultanément les deux PostgreSQL sur ce volume.
 
-Le seuil de volume reste **10 tentatives sur 10 minutes**. La règle relative proposée par le SDD n’est pas activée. Son arbitrage demeure ouvert.
+Le proxy utilise le sous-réseau `172.30.247.0/24`, Nginx `.247.10`. Le premier choix `.249` était déjà occupé : Docker a refusé avant tout démarrage. Le réseau final libre a été choisi après inventaire. Les configurations Keycloak et Uvicorn font confiance exclusivement au proxy `.247.10`. L’adresse cliente reste limitée par Docker/NAT; aucune localisation réelle n’est déduite des IP de recette.
 
-## Environnement et sauvegardes
+## Sauvegardes et restaurabilité
 
-- Environnement permanent identifié par les conteneurs `phs-dia-dev-{postgres,backend,keycloak,frontend}-1`; tous étaient arrêtés au contrôle de reprise.
-- La copie de contrôle utilise les conteneurs `phs-dia-lot7b-app-*`, dont le frontend est publié uniquement sur `127.0.0.1:8080`. Elle utilise la restauration du volume existant `phs-dia-lot7b-restore-data`, pas les volumes permanents.
-- Sauvegarde à froid et dumps des bases app et IAM conservés hors Git dans `/home/monol/.local/state/phs-dia/lot7b-pre-e6471ee` (répertoire 0700, fichiers 0600). `SHA256SUMS` et `RESTORE.SHA256` ont été vérifiés à nouveau sans erreur.
-- La restauration a été effectuée dans un environnement distinct. Les nombres de lignes par table correspondent aux dumps, `pg_amcheck` et l’intégrité de la chaîne d’audit ont réussi. Les identités et credentials clonés correspondaient aux empreintes de référence avant les essais d’authentification.
-- La base permanente sauvegardée était en Alembic `0007_ml`; la copie a migré jusqu’à `0009_security_views`, puis `alembic check` n’a détecté aucune opération nouvelle. Il n’y a pas de dataset ni de modèle actif en base.
-- Aucun compte, secret, mot de passe, MFA ou sauvegarde n’est reproduit dans ce rapport.
+Sauvegarde initiale : `/home/monol/.local/state/phs-dia/lot7b-pre-e6471ee`, répertoire 0700, fichiers 0600, hors Git. Elle contient volume PostgreSQL froid, dumps app/IAM, globals, identités et MFA, configuration realm en base IAM, configuration Compose/Nginx, `.env`, images précédentes et inventaire.
 
-## Changements préparés
+Avant mutation, `SHA256SUMS` et `RESTORE.SHA256` ont passé à nouveau. La comparaison SHA-256 en lecture seule des **2 061 fichiers** du volume permanent arrêté avec l’archive froide a passé. Le `.env` permanent correspondait exactement à la copie sauvegardée. Les preuves de restauration demeurent donc applicables à l’état permanent de départ : volume restauré sur `phs-dia-lot7b-restore-data`, dumps restaurés sur des bases distinctes, nombres de lignes par table identiques, `pg_amcheck` et intégrité d’audit réussis. La migration `0007` → `0009` et Keycloak 26.8.2 avaient passé sur cette copie.
 
-- Backend : ajout de la portée OIDC `kc-admin-api` au jeton client-credentials, ajout idempotent de cette portée au client `phs-api`, et attribution contrôlée du rôle client `realm-management/view-events` sans `realm-admin`.
-- Backend : tests ciblés du provisionnement de portée ajoutés. La suite backend de l’image corrigée avait précédemment réussi (24 tests). Une nouvelle commande de découverte lancée pendant la reprise a échoué uniquement parce que `/app/tests` n’existe pas dans l’image; elle n’invalide pas la suite antérieure.
-- Images : correctifs système ciblés préparés pour `perl-base` (backend) et `brotli-libs` (frontend), `pip check`, puis retrait de pip de l’image runtime backend. Builds réussis. Les rescans précédents montraient zéro vulnérabilité CRITICAL dans les images app corrigées, avec des avis HIGH encore présents.
-- Keycloak 26.8.2 a démarré et migré la copie. L’ancien Keycloak 26.6.4 avait l’avis critique `CVE-2026-18963`; celui-ci n’apparaît plus au scan des JAR 26.8.2. Des avis HIGH/MODERATE/LOW restent à examiner. L’option JVM `-XX:-UseBASE64Intrinsics` est une mesure provisoire ciblée, pas un correctif JDK.
-- Les fichiers frontend d’intégration ont été ajustés pour accepter un parcours d’administration déjà enrôlé ou nouvellement enrôlé au MFA.
+Après migration, dumps logiques et inventaire des conteneurs ont aussi été enregistrés dans `/home/monol/.local/state/phs-dia/lot7b-post-7ee8fc9`, avec permissions restrictives et SHA-256 vérifiés. Le catalogue des deux dumps se lit avec `pg_restore -l`. Cette sauvegarde postmigration n’a pas été restaurée dans cette intervention; la restauration complète prouvée reste celle du point initial. Les deux sauvegardes sont préservées et aucune n’est versionnée.
 
-## Vérifications et résultats
+## Opérations effectivement réalisées
 
-| Vérification | Résultat observé | Portée / limite |
-| --- | --- | --- |
-| Sauvegardes, empreintes et restauration | Réussies; empreintes recontrôlées à la reprise | Copie isolée uniquement |
-| Migration de copie `0007_ml` → `0009_security_views` | Réussie; `alembic check` propre | Aucune migration permanente |
-| Keycloak 26.8.2 démarrage / migration sur copie | Réussis | N’autorise pas à lui seul la mise à jour permanente |
-| Backend, suite précédemment exécutée | 24 tests réussis | La tentative de reprise a utilisé un chemin de tests inexistant et n’a pas relancé la suite |
-| Frontend `npm ci` et audit | Install terminé, audit à zéro avis au contrôle précédent | Parcours applicatif dépendant de l’authentification |
-| OIDC discovery et `/health` clone | HTTP 200 au contrôle antérieur | Ne prouve pas le parcours utilisateur complet |
-| Admin REST `/events` avec service account après le nouveau scope | Non confirmé | Dernier script s’est arrêté sur une assertion d’audience avant l’appel `/events`; l’audience attendue doit être examinée sans imprimer le jeton |
-| Login navigateur / TOTP sur clone | Échec : code TOTP rejeté par Keycloak | Ne pas toucher aux credentials permanents; isoler l’origine ou documenter un blocage reproductible |
-| Scan Trivy des images app corrigées | 0 CRITICAL, 99 HIGH backend, 46 HIGH frontend | Avis HIGH non tous qualifiés; aucun déploiement permanent |
-| OSV des JAR Keycloak 26.8.2 | 0 CRITICAL, 1 HIGH, 5 MODERATE, 1 LOW recensés | 288 coordonnées extraites sur 344 JAR; couverture à expliciter |
-| Performance synthétique 100 000 événements | insertion 2,96 s; agrégat SQL p50 464,52 ms, p95 482,45 ms; règles 169,33 s | Transaction annulée, aucun événement conservé; pas une mesure HTTP ou hospitalière |
+1. Réutilisation des images validées, sans téléchargement, rebuild ni nouveau scan.
+2. Démarrage permanent PostgreSQL et Keycloak 26.8.2. Migration IAM réussie; le realm existant est conservé (`IGNORE_EXISTING`, import ignoré).
+3. Récupération administrative officielle hors ligne, Keycloak arrêté, création de `lot7b2-recovery` avec un mot de passe aléatoire protégé hors Git.
+4. Affectation optionnelle du scope intégré `kc-admin-api`, ajout minimal de `view-events` à `phs-api`, sélection du thème `phs-dia` par lecture/modification de la représentation complète du realm.
+5. Vérifications Admin REST : audience publique complète et scope présents dans un jeton neuf, événements HTTP 200, création d’un rôle realm refusée 403. Aucun `realm-admin` donné au service account. Les rôles effectifs sont `manage-users`, `view-realm` (préexistants) et `view-events`.
+6. Logout de l’identité temporaire, nouveau jeton après logout, suppression Admin REST HTTP 204. Contrôles permanents : zéro utilisateur master, zéro nom de récupération, zéro session master. Aucune table interne IAM modifiée directement.
+7. Démarrage backend/frontend validés. Migrations Alembic appliquées jusqu’à **`0009_security_views`**. `alembic check` : aucune opération nouvelle détectée.
+8. Comparaison après migration : les **deux credentials et deux identités IAM originaux sont inchangés**, par comparaison exacte en mémoire avec la base source restaurée. Aucun secret affiché.
+9. Recette synthétique des quatre rôles, puis arrêt/redémarrage de la nouvelle révision et contrôle de persistance. Aucun entraînement ou activation ML.
 
-## Inventaire fonctionnel permanent sauvegardé
+## Versions et images
 
-La copie de la base au moment de la sauvegarde indique : application `0007_ml`, un compte applicatif, aucun patient, aucune affectation, aucune entrée médicale, aucune alerte, aucun événement d’audit applicatif, aucun dataset ni modèle ML. Le realm `phs-dia` contient deux entités utilisateurs et le realm `master` aucune. Ces quantités sont des observations de sauvegarde, non un inventaire actualisé d’une pile démarrée.
+| Composant | Version / image réellement utilisée |
+| --- | --- |
+| Keycloak | 26.8.2, `sha256:606f606a94c0183c056f491c1c29c14295d5d852fc83160d5f86df39c8594971` |
+| PostgreSQL | 15.20, `sha256:6dd85ce89ef213831bb1381f41e31c252e89b98676f33e2dcc1dcb273a2083a5` |
+| Backend | `phs-dia-backend:lot7b-7ee8fc9`, `sha256:7db279d2e3b74ade38f707fe38e3222d9bf4ba48fd982f2d3d23ee8af4c6aa55` |
+| Frontend / Nginx | 1.31.4, `phs-dia-frontend:lot7b-7ee8fc9`, `sha256:e8e1813257e67931f010aa1060fbeec17e397bc806303f4b7367fe4960fbac01` |
+| Scikit-learn | 1.8.0; aucune inférence de modèle actif ni entraînement |
+| JVM | OpenJDK 21.0.13.1, `UseBASE64Intrinsics=false` vérifié sur le PID Java 93 |
 
-Le modèle ML actif permanent est absent dans cette sauvegarde. Le comportement attendu reste donc la détection par règles; aucune métrique ou prédiction modèle ne doit être présentée comme active. Aucun modèle de test n’a été transféré.
+Le backend déployé contient le correctif de scope du Lot 7B.1; les changements suivants étaient des sondes et de la documentation. L’image scannée avant cet ajout a six couches racines communes sur neuf avec l’image déployée, dont les couches de dépendances. Aucun paquet runtime n’a changé entre ces deux images.
 
-## Vulnérabilités et risques résiduels
+## Recette permanente ciblée
 
-- La mise à niveau Keycloak 26.8.2 retire l’avis critique de prise de compte observé sur 26.6.4 dans les JAR analysés. Les avis Java restants et les avis HIGH d’images ne sont pas intégralement qualifiés comme exploitables ou non.
-- La mesure JVM contre l’avis OpenJDK Base64 désactive l’intrinsèque affectée; elle ne remplace pas l’installation d’un JDK corrigé. Sa portée doit être revérifiée avec la version finale de l’image.
-- L’intégration applicative à l’Admin REST de Keycloak 26.8.2 reste non prouvée après changement de scope. Ne pas désactiver la validation d’audience.
-- Le parcours TOTP cloné n’a pas réussi; la continuité MFA doit être reproduite avant de toucher au permanent. Les credentials d’origine ont été préservés dans la sauvegarde.
-- Une détection de désynchronisation Keycloak/PostgreSQL ne constitue pas une réconciliation durable. Aucun mécanisme compensatoire complet n’est encore prouvé pour tous les échecs partiels.
-- Les adresses IP restent dépendantes des proxys de confiance et des réseaux Docker. Ne pas faire confiance à des `X-Forwarded-For` arbitraires.
-- Rétention, rotation et archivage des journaux restent hors de cette preuve de mise en service.
-- L’authentification administrative temporaire autorisée a concerné la copie. La dernière identité temporaire créée a reçu une réponse de suppression 204; un essai antérieur avait utilisé le nom littéral `LOT7B_RECOVERY_USER`, et son retrait n’a pas été confirmé après expiration du jeton. Vérifier et retirer cette identité sur la copie avant toute nouvelle utilisation. Aucun compte de récupération permanent n’a été créé.
+| Contrôle | Résultat observé / preuve |
+| --- | --- |
+| Health et exposition | Backend/PostgreSQL sains; seul port publié `127.0.0.1:8080→80`. Aucun port PG/Keycloak/backend publié |
+| OIDC, PKCE, MFA, thème | Chromium réussit avec ADMIN_SYS d’origine déjà enrôlé et nouvel ADMIN_HOSP synthétique; PKCE S256, thème local, enrollement et login vérifiés. Le refus d’un mauvais OTP pour les deux rôles a déjà passé au Lot 7B.1 |
+| Comptes et RBAC | Créations synthétiques, rôle modifié, désactivation/déblocage, révocation et refus API passent |
+| Quatre espaces / ABAC clinique | `PHS_TEST_BUSINESS_LOT4=1` : propriété assistant, affectations, trois médecins, contenu partagé, modification personnelle, refus après retrait et accès directs passent |
+| Exécution Chromium | `auth.mjs`, un test passé, zéro échec, 68,02 s au total. Log local `/tmp/7b2-browser.log` |
+| Collecte et déduplication | Deux cycles réels réussis; mesure intermédiaire 250 lignes / 250 identifiants distincts. Le compteur évolue avec les authentifications, y compris CLIENT_LOGIN du service |
+| Journaux | Chaîne valide, 66 entrées au contrôle; aucune donnée clinique ajoutée aux messages du rapport |
+| Détection / alertes | 24 alertes à la mesure intermédiaire, 25 après les contrôles suivants. Aucun modèle actif : elles proviennent des règles; aucun blocage automatique |
+| Dashboard | Connexion et indicateur réel « Collecte Keycloak disponible. » vérifiés dans Chromium, y compris après redémarrage |
+| Migration | `0009_security_views`; Alembic check propre |
+| Modèle / dataset | Zéro ligne de modèle et de dataset; `active_row=None`, `infer=None` |
+| Persistance | Avant/après stop/up : 9 patients fictifs, 6 affectations, 3 entrées médicales, 8 comptes applicatifs, zéro dataset et modèle; compteurs identiques |
+| Contrôle après redémarrage | Collecte disponible, chaîne toujours valide (66), login MFA original et dashboard réussis |
+| Temporaires / anciens services | Environnements temporaires arrêtés, volumes conservés; anciens conteneurs permanents conservés arrêtés |
 
-## Conditions obligatoires avant mise à jour
+L’option `PHS_TEST_BUSINESS` a été retirée de la recette : elle contient des entraînements et activations ML. Seul le parcours métier `PHS_TEST_BUSINESS_LOT4` a été activé. Aucun modèle de recette transféré et aucun nouvel entraînement.
 
-1. Rejouer sur la copie la demande client-credentials avec `scope=kc-admin-api`, inspecter uniquement les noms de claims requis, puis réussir réellement `GET /admin/realms/phs-dia/events` en HTTP 200 avec `view-events`, sans `realm-admin`.
-2. Finaliser un parcours OIDC/PKCE navigateur avec TOTP administrateur valide sur la copie. Ne pas modifier les credentials permanents pour contourner l’échec.
-3. Qualifier le HIGH Guava et les avis image résiduels, vérifier les versions précises du JDK et des images, et confirmer l’absence de risque critique bloquant.
-4. Vérifier le thème PHS-DIA sur le parcours de login, TOTP, configuration MFA, changement obligatoire du mot de passe et erreurs.
-5. Avant la fenêtre permanente, refaire un point de sauvegarde à froid, revalider les sommes et restaurer cette sauvegarde fraîche sur une cible distincte. Conserver l’ancienne image, la configuration et le point de restauration pour le rollback.
-6. Seulement ensuite, démarrer la procédure contrôlée : Keycloak compatible, permission minimale, migrations app vers `0009`, reconstruction des images, recette des quatre rôles, collecte/déduplication/intégrité, et persistance après redémarrage.
+Un premier contrôle du dashboard après redémarrage a expiré en attendant le libellé de collecte disponible. Le login était réussi; l’écran avait conservé le statut initial de collecte. Après le cycle périodique et rechargement, le contrôle passe. L’écran possède un bouton d’actualisation et ne rafraîchit pas automatiquement cet état. Ce comportement reste une limite ergonomique, sans faux résultat de collecte présenté comme réussi.
 
-## Procédure de rollback préparée
+## Machine Learning et arbitrage volume
 
-Ne pas employer `docker compose down -v`, `docker system prune`, ni supprimer ou remplacer un volume. En cas d’échec après démarrage, arrêter proprement les services concernés sans supprimer leurs volumes, remettre les références d’images/configuration précédentes, puis restaurer les dumps et volume sauvegardés uniquement après décision explicite et vérification de la cible. Les commandes exactes doivent être générées à partir du Compose permanent réellement inventorié au moment de la fenêtre; elles ne sont volontairement pas codées ici avec des chemins ou noms de volume supposés.
+**Aucun modèle actif permanent.** Version, dataset, recette, métriques et seuil de modèle ne sont donc pas applicables. Le contrat applicatif des quatre features et Isolation Forest sont conservés. L’absence de prédiction est réelle (`None`), sans score fictif. Les règles fonctionnent; aucun modèle expérimental n’est activé.
 
-## Reprise
+Le seuil fixe reste **10 tentatives sur 10 minutes**, conformément à la décision utilisateur. La règle relative du SDD n’est pas activée. Cet arbitrage constitue un écart documenté, et non une conformité au seuil relatif du SDD. La qualité scientifique en environnement hospitalier reste non démontrée.
+
+## Risques résiduels et portée de l’acceptation
+
+Les scans existants sont réutilisés : frontend 0 CRITICAL/46 HIGH; PostgreSQL 0/14; OS Keycloak 0/4. Le scan de l’image backend précédente sur les mêmes couches de dépendances a 0/99. Ces nombres sont des avis de scanner, pas des vulnérabilités toutes exploitables ou toutes corrigées. Perl et Brotli ont été corrigés dans les images, `pip check` a passé à la construction et pip est absent du runtime.
+
+Keycloak 26.8.2 retire l’avis critique de prise de compte observé sur 26.6.4. L’inventaire OSV Java couvre 288 coordonnées sur 344 JAR et relève encore un HIGH Guava, cinq MODERATE et un LOW. Le HIGH Guava concerne la désérialisation Java native d’un flux malveillant causant un épuisement mémoire. Aucun chemin exposé à ce type de flux n’est identifié dans cette installation; ce n’est pas une preuve générale d’inexploitabilité. [Avis Guava](https://github.com/advisories/GHSA-xxph-c9ww-hj94). Les connecteurs MariaDB signalés ne sont pas la base utilisée (PostgreSQL). Les proxys ne sont accessibles que localement et leurs en-têtes ne sont acceptés que du proxy déclaré.
+
+La mitigation JVM désactive l’intrinsèque Base64 concernée; elle a été vérifiée réellement, et ne constitue pas un correctif complet du JDK. Les HIGH d’images nécessitent une qualification suivie et de futures mises à jour ciblées avant toute exposition. Aucune exposition Internet ou mise en production hospitalière n’est autorisée par cette recette.
+
+La réconciliation IAM/PostgreSQL durable reste partielle : les erreurs connues rendent un compte non synchronisé inaccessible, mais aucune file de réconciliation persistante complète n’est prouvée. Le réenregistrement opérateur reste nécessaire. La rétention/rotation/archivage des journaux et la validation scientifique ML restent ouverts. HTTPS a été testé précédemment sur une pile isolée; l’URL permanente livrée ici est HTTP loopback uniquement, sans revendication de conformité TLS de déploiement réel.
+
+## Commandes d’exploitation
+
+Depuis `/home/monol/Projets/PHS-DIA-app`, le `.env` permanent préexistant est seulement lu :
 
 ```bash
-cd /home/monol/Projets/PHS-DIA-app
-git status -sb
-docker ps -a --format '{{.Names}} {{.Status}} {{.Ports}}'
+PHS_PERMANENT_ENV_FILE=/home/monol/Projets/PHS-DIA/.env
+# Démarrage de la nouvelle révision permanente, sans build ni pull.
+docker compose --env-file "$PHS_PERMANENT_ENV_FILE" -p phs-dia-dev-7b2 -f compose.yaml -f infra/deploy/compose.permanent.yaml up -d --no-build --pull never
+# Arrêt propre, sans suppression de conteneur ou volume.
+docker compose --env-file "$PHS_PERMANENT_ENV_FILE" -p phs-dia-dev-7b2 -f compose.yaml -f infra/deploy/compose.permanent.yaml stop
+# État.
+docker compose --env-file "$PHS_PERMANENT_ENV_FILE" -p phs-dia-dev-7b2 -f compose.yaml -f infra/deploy/compose.permanent.yaml ps
+```
+
+Ne pas utiliser l’ancien `docker compose -p phs-dia-dev up` : ses conteneurs visent le même volume, et l’ancien Keycloak n’est pas compatible avec un retour direct sur la base migrée.
+
+Recette effectuée : `PHS_TEST_BUSINESS=0 node --env-file=/tmp/7b2-e2e.env --test frontend/integration/auth.mjs`. Ce fichier est protégé et hors Git; il contient des credentials de test et ne doit pas être affiché. `PHS_TEST_BUSINESS_LOT4=1` y sélectionne le parcours clinique. Toute réexécution ajoute des comptes et patients synthétiques distincts.
+
+## Retour arrière
+
+Aucun rollback nécessaire pendant cette recette. Après migration IAM, **ne pas démarrer 26.6.4 sur le volume migré**. Arrêter la nouvelle révision avec la commande ci-dessus; sauvegarder d’abord les nouvelles écritures éventuelles. La restauration doit viser un nouveau volume, jamais écraser les données courantes.
+
+Exemple de restauration froide du point initial, à exécuter seulement dans une fenêtre de rollback autorisée et avec un nom de volume neuf :
+
+```bash
 cd /home/monol/.local/state/phs-dia/lot7b-pre-e6471ee
 sha256sum --quiet -c SHA256SUMS
 sha256sum --quiet -c RESTORE.SHA256
+# Échouer si cette cible existe déjà; ne pas réutiliser une cible inconnue.
+if docker volume inspect phs-dia-rollback-pre7b >/dev/null 2>&1; then exit 1; fi
+docker volume create phs-dia-rollback-pre7b
+docker run --rm -i --network none --mount type=volume,source=phs-dia-rollback-pre7b,target=/restore --entrypoint tar postgres:15-alpine -C /restore -xzf - < postgres-cold.tgz
 ```
 
-Les fichiers `/tmp/7b-*` et `/tmp/7b-e2e.env` sont temporaires; certains contiennent des secrets et ne doivent ni être affichés, ni copiés dans Git. Ne relancer les scripts de provisionnement qu’après inspection de leur cible et de leur logique de suppression des identités temporaires.
+La méthode de restauration a été éprouvée sur le volume distinct de contrôle. Charger les anciennes images depuis `images.tar.gz` seulement si absentes, extraire `config.tgz` dans un répertoire privé neuf et utiliser `compose.env` sauvegardé. Construire un override de rollback qui référence **le nouveau volume restauré**, les identifiants d’images sauvegardés et un réseau libre vérifié; valider `docker compose config --quiet` avant démarrage. Ne pas réutiliser aveuglément le réseau/IP de l’ancien frontend, toujours réservé à ses conteneurs conservés. Refaire contrôles comptes/MFA, migrations, journal, modèle et health avant toute bascule du port local. Les opérations de rollback ne sont pas exécutées dans cette livraison.
 
-## Résolution ciblée Lot 7B.1
+## Fichiers et livraison
 
-### TOTP : cause et correction
-
-Le défaut provenait du script de préparation du test : il utilisait la valeur interne du credential Keycloak comme si elle était déjà encodée en Base32 et la passait en majuscules. Cette valeur est ici un secret UTF-8 de 20 octets. Le générateur Node attend le Base32 de ces octets. La conversion correcte est `base64.b32encode(raw.encode()).decode().rstrip('=')`, versionnée dans `tools/lot7b_otp_env.py`. Elle lit seulement `candidate_iam` et écrit un fichier local de test protégé; elle ne met à jour aucun credential. Le secret n’est jamais affiché.
-
-Horloges hôte et Keycloak mesurées dans le même contrôle : epoch UTC `1797113419` des deux côtés. Le générateur Node utilise `Date.now()` sur le même hôte. Politique effective conservée : TOTP, HmacSHA1, 6 chiffres, période 30 s, fenêtre 1. Les codes sont calculés à la soumission; la reconnexion après enrôlement attend le prochain pas de 30 secondes. Les preuves ne nécessitent ni fenêtre élargie ni comparaison avec un ancien serveur.
-
-`frontend/integration/keycloak-lot7b.mjs` a réussi : compte ADMIN_SYS d’origine déjà enrôlé; enrôlement initial et reconnexion de deux nouveaux comptes synthétiques ADMIN_SYS et ADMIN_HOSP; refus explicite d’un mauvais code à chaque connexion déjà enrôlée; accès API 200 après le bon code. PKCE S256 et feuille CSS du thème PHS-DIA sont vérifiés. Le thème transmet correctement le formulaire natif. Les enregistrements complets des credentials du compte d’origine correspondent encore à ceux de la base source restaurée après tous les essais. Les deux nouveaux comptes de recette sont conservés désactivés.
-
-### Audience et permissions administratives
-
-La documentation officielle impose la portée `kc-admin-api` et une audience correspondant à l’URL de l’API administrative, et non la chaîne littérale `admin-api` : [guide Keycloak 26.8.2](https://www.keycloak.org/docs/26.8.2/upgrading/#_admin_rest_api_audience_check). L’ancienne assertion de la sonde était incorrecte. La portée intégrée est affectée au client comme scope optionnel et demandée par le backend déjà corrigé au commit `34f70ec`.
-
-Un nouveau jeton a effectivement `scope=kc-admin-api email profile roles` et les audiences `http://localhost:8080/iam/admin/realms/phs-dia` et `realm-management`. L’URL publique, `/iam` et la résolution d’audience concordent; l’appel transporte le jeton via l’URL interne `http://keycloak:8080/iam`. `GET /events` répond 200. Sans demander la portée optionnelle, un jeton neuf reçoit 401 sur la même route. La vérification d’audience demeure donc active.
-
-Permissions effectives : `view-realm`, `manage-users` préexistants et `view-events` ajouté précédemment. Aucun `realm-admin`. Les créations des deux comptes synthétiques, modifications des rôles, désactivations et déblocages ont réussi via les API applicatives, et une tentative de création de rôle realm par le service account a reçu 403. Le 401 correspond ici à l’audience/scope manquant; le 403 testé correspond à une autorisation insuffisante avec un jeton valide.
-
-La collecte réelle Keycloak → backend → PostgreSQL réussit. À une mesure, la table contenait 268 événements et 268 identifiants distincts. Plusieurs cycles ont réussi sans duplication d’identifiant; le nombre total peut augmenter même sans connexion utilisateur, car l’obtention des jetons service produit des événements CLIENT_LOGIN. La chaîne d’audit passe. Le test Chromium reçoit 200 sur l’API d’audit, constate `available=true` sur le statut de collecte et affiche le dashboard. Une sonde complémentaire attend explicitement le texte « Collecte Keycloak disponible. » à l’écran et passe.
-
-### Retrait de la récupération temporaire
-
-La copie contenait encore `lot7b_recovery_user`, version normalisée du nom `LOT7B_RECOVERY_USER`. Le logout du compte invalide immédiatement son jeton; supprimer ensuite le compte avec ce jeton avait provoqué 401. La procédure corrigée déconnecte le compte, obtient un nouveau jeton, puis le supprime via Admin REST (204). Vérifications finales en lecture seule : aucun utilisateur dans `master`, aucun nom de récupération et aucune session dans `master`. Aucun recours à l’écriture directe des tables Keycloak et aucun nouveau bootstrap nécessaires. La [procédure officielle](https://www.keycloak.org/server/bootstrap-admin-recovery) impose le retrait des identités temporaires; celui-ci est désormais prouvé sur la copie.
-
-### Tests et limites
-
-- Chromium ciblé : terminé avec code 0, deux rôles administrateurs couverts, opérations comptes et révocation incluses.
-- Sonde dashboard réel : code 0, collecte affichée disponible.
-- Jeton sans portée : 401; jeton avec portée : 200; opération non autorisée : 403.
-- Credentials originaux préservés : comparaison exacte réussie.
-- Nettoyage : DELETE 204, compteurs master utilisateurs/sessions à zéro.
-- ESLint réussi et syntaxe Python valide. Aucun code React de production ou backend applicatif modifié dans cette intervention; aucun rebuild ni nouveau scan requis.
-- Les essais de sondes ont connu un chemin temporaire protégé, un sélecteur d’erreur absent et une attente insuffisante avant l’échange du code OIDC. Ces problèmes ont été corrigés et les parcours complets rejoués avec succès.
-
-Les risques de dépendances et de réconciliation mentionnés précédemment restent hors de cette intervention. Les tests n’autorisent pas encore le démarrage de la mise à jour permanente. Tous les comptes et données permanents sont restés intacts.
-
-### Commandes ciblées de reproduction
-
-Les fichiers `.env` de test restent hors Git, mode 0600. Le script d’export s’exécute uniquement dans la copie avec les montages décrits dans son en-tête et l’image existante; ne pas afficher son fichier de sortie.
-
-```bash
-cd /home/monol/Projets/PHS-DIA-app
-node --env-file=/tmp/7b1-e2e.env frontend/integration/keycloak-lot7b.mjs
-cd frontend
-npm run lint
-```
-
-Chaque exécution de la recette crée deux comptes synthétiques distincts et les laisse désactivés. La sonde de nettoyage temporaire utilisée est conservée sous `/tmp/7b1-cleanup.py`; sa cible doit être vérifiée avant toute réutilisation. Il n’y a plus d’identité de récupération pour la rejouer telle quelle. Aucun jeton ni mot de passe ne figure dans ces commandes.
+`infra/deploy/compose.permanent.yaml` décrit la révision locale sans rebuild, le volume externe et le proxy de confiance. Ce rapport, `LOT7B_CHECKPOINT.md`, `SUIVI.md` et `TRACABILITE.md` sont actualisés. Les scripts et preuves locales sont sous `/tmp/7b2-*`; sauvegardes et secrets restent hors Git. Aucun push, merge, suppression de volume/conteneur permanent ni nouvel entraînement. Seule la nouvelle révision permanente est laissée en fonctionnement pour la revue utilisateur. Lot 8 en attente de validation.

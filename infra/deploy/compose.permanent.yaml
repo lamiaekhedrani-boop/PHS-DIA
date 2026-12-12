@@ -1,0 +1,25 @@
+# Révision permanente locale; anciens conteneurs phs-dia-dev conservés arrêtés.
+# Ne jamais démarrer deux PostgreSQL sur ce volume.
+services:
+  backend:
+    image: phs-dia-backend:lot7b-7ee8fc9
+    environment:
+      FORWARDED_ALLOW_IPS: 172.30.247.10
+  frontend:
+    image: phs-dia-frontend:lot7b-7ee8fc9
+    networks:
+      edge:
+        ipv4_address: 172.30.247.10
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    environment:
+      KC_PROXY_TRUSTED_ADDRESSES: 172.30.247.10
+volumes:
+  postgres-data:
+    external: true
+    name: phs-dia-dev_postgres-data
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: 172.30.247.0/24
