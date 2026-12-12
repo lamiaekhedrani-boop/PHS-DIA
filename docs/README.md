@@ -15,6 +15,15 @@ La livraison applicative validée est `50ad8e1` : révision locale `phs-dia-dev-
 | Sauvegarder, restaurer et maintenir sans perte | [Maintenance](guides/MAINTENANCE.md) |
 | Développer et sélectionner les tests sans toucher au permanent | [Développement et tests](guides/DEVELOPPEMENT_TESTS.md) |
 
+## Spécifications et conception v2.0 — Lot8B
+
+- [SRS v2.0 éditable](specifications/SRS_PHS-DIA_v2.0.md) et [PDF](specifications/SRS_PHS-DIA_v2.0.pdf).
+- [SDD v2.0 éditable](specifications/SDD_PHS-DIA_v2.0.md) et [PDF](specifications/SDD_PHS-DIA_v2.0.pdf).
+- [Catalogue UML et reproduction locale](design/README.md), [dictionnaire](design/DATA_DICTIONARY.md), [fiches UC](design/USE_CASES.md) et [décisions/écarts](design/DECISIONS_ET_ECARTS.md).
+- [Validation documentaire](DESIGN_DOCUMENTATION_VALIDATION.md).
+
+Les éditions v2.0 sont soumises à validation documentaire, sans changement du produit. Les v1.0 restent intactes et les exigences incomplètes ne sont pas supprimées.
+
 ## Références et preuves
 
 Le [SRS v1.0](specifications/SRS_PHS-DIA_v1.0.pdf) définit les comportements et autorisations; le [SDD v1.0](specifications/SDD_PHS-DIA_v1.0.pdf) décrit l’architecture proposée. Les écarts sont explicités dans l’[inventaire documentaire](DOCUMENTATION_INVENTORY.md), sans modifier les spécifications. [AGENTS.md](../AGENTS.md) définit les règles permanentes de travail.

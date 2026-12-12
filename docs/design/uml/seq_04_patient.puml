@@ -1,0 +1,22 @@
+@startuml
+!include _style.iuml
+title Création du dossier administratif
+actor "ADMIN_HOSP / ASSISTANT" as U
+participant "React / Nginx" as R
+participant "FastAPI\nroute + dépendances" as API
+participant "Service métier" as S
+database "PostgreSQL app" as DB
+U -> R : ADMIN_HOSP ou ASSISTANT : formulaire
+R -> API : POST /api/patients
+API -> API : current_user et schéma validé
+API -> S : save
+alt Rôle non administratif
+ S -> DB : Audit du refus
+ API --> R : 403
+else Autorisé
+ S -> DB : INSERT patients, created_by=acteur authentifié
+ S -> DB : Audit patient_cree; COMMIT
+ API --> R : 201, projection administrative
+end
+note over API : createdBy inattendu dans le corps : validation 422.\nAucun contenu clinique dans cette route.
+@enduml

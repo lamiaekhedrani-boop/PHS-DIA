@@ -1,0 +1,14 @@
+@startuml
+!include _style.iuml
+title États stockés d’une version ML
+state "Entraîné" as Trained
+state "Actif" as Active
+state "Archivé" as Archived
+state "Rejeté" as Rejected
+[*] --> Trained : Fitting + évaluation persistés
+Trained --> Active : Approbation ADMIN_SYS\nréférence et recette valides
+Trained --> Rejected : Rejet ADMIN_SYS
+Trained --> Trained : Décision 409 / conserver le candidat
+Active --> Archived : Approbation d’une autre version\nmême transaction
+note bottom of Active : Au plus un Actif, index unique partiel.\nZéro actif autorisé (permanent actuel).\nPas d’état Approuvé séparé, pas de réactivation exposée.
+@enduml

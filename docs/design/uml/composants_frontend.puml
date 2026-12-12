@@ -1,0 +1,28 @@
+@startuml
+!include _style.iuml
+title Frontend — organisation effective
+left to right direction
+package "SPA React" {
+ component "app/\nConnectedWorkspace" as App
+ component "routes/\nnavigation par hash" as Routes
+ component "auth/\nsession Keycloak" as Auth
+ component "pages/\nespaces par rôle" as Pages
+ component "api/\nadaptateurs HTTP" as Api
+ component "hooks / types / utils" as Helpers
+ component "components/\nUI réutilisable" as UI
+ component "styles + CSS Modules" as Styles
+ App --> Routes
+ App --> Auth
+ App --> Pages
+ Pages --> Api
+ Pages --> UI
+ Pages --> Helpers
+ UI --> Styles
+ Api --> Auth : Bearer
+}
+component "FastAPI via Nginx" as B
+component Keycloak as K
+Api --> B
+Auth --> K : OIDC + PKCE
+note bottom of App : Démonstration seulement en développement.\nPas de store/lib inventés; tokens en mémoire.
+@enduml

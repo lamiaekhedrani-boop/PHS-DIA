@@ -1,0 +1,31 @@
+@startuml
+!include _style.iuml
+title Import d’un dataset et fitting d’un candidat
+actor "ADMIN_SYS" as U
+participant "React / Nginx" as R
+participant "FastAPI\nroute + dépendances" as API
+participant "Service métier" as S
+database "PostgreSQL app" as DB
+R -> API : POST /api/ml/datasets {name,content}
+API -> API : ADMIN_SYS; schéma et taille
+API -> S : import_dataset
+S -> S : CSV exact; limites/classes; protection panels réservés
+alt Dataset invalide
+ API --> R : 422
+else Valide
+ S -> DB : samples JSONB + métadonnées + audit; COMMIT
+ API --> R : 201 id
+ R -> API : POST /api/ml/datasets/{dataset_id}/train
+ API -> S : train
+ S -> DB : Dataset; verrou 7311409; référence active
+ S -> S : Partition par vecteurs; fitting sans labels en features
+ S -> S : Évaluation train/test et benchmark commun
+ alt Échec fitting / restauration
+  API --> R : Échec; aucune activation; actif conservé
+ else Succès
+  S -> DB : Version Entraîné + evaluation + audit; COMMIT
+  API --> R : 201 version
+ end
+end
+note over S : Fonctionnalité validée sur isolé.\nAucun entraînement au Lot8B ni actif permanent.
+@enduml

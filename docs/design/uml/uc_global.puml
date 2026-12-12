@@ -1,0 +1,37 @@
+@startuml
+!include _style.iuml
+title Cas d’utilisation — périmètre PHS-DIA
+left to right direction
+actor "Utilisateur\n(personnel)" as U
+actor ADMIN_SYS as A
+actor ADMIN_HOSP as H
+actor ASSISTANT as S
+actor MEDECIN as M
+actor "Keycloak\nSystème IAM externe" as K
+U <|-- A
+U <|-- H
+U <|-- S
+U <|-- M
+rectangle "PHS-DIA — application" {
+ usecase "S’authentifier / se déconnecter" as Login
+ usecase "Consulter son dashboard" as Dash
+ usecase "Gérer comptes et rôles" as Accounts
+ usecase "Superviser audit et alertes" as Audit
+ usecase "Gérer les versions ML" as ML
+ usecase "Gérer dossiers administratifs\net affectations" as Admin
+ usecase "Consulter / alimenter\nles dossiers affectés" as Record
+}
+U -- Login
+U -- Dash
+K -- Login
+K -- Accounts
+K -- Audit
+A -- Accounts
+A -- Audit
+A -- ML
+H -- Admin
+S -- Admin
+M -- Record
+note bottom of Admin : ASSISTANT : ses créations uniquement.\nADMIN_HOSP : tous les dossiers administratifs.
+note bottom of Record : Affectation active exigée.\nÉdition : auteur connecté uniquement.
+@enduml

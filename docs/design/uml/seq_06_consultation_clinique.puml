@@ -1,0 +1,22 @@
+@startuml
+!include _style.iuml
+title Consultation clinique autorisée et refusée
+actor "MEDECIN" as U
+participant "React / Nginx" as R
+participant "FastAPI\nroute + dépendances" as API
+participant "Service métier" as S
+database "PostgreSQL app" as DB
+R -> API : GET /api/records/{patient_id}
+API -> API : JWT, session et compte
+API -> S : read
+S -> DB : Vérifier MEDECIN + affectation active
+alt Rôle interdit ou non affecté
+ S -> DB : Audit dossier refusé, sans contenu
+ API --> R : 403
+ R -> R : Nettoyer les données cliniques après refus
+else Médecin affecté
+ S -> DB : Entrées partagées + historique des affectations
+ S -> DB : Audit de consultation; COMMIT
+ API --> R : 200 dossier, auteurs et participants
+end
+@enduml

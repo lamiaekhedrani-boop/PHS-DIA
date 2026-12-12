@@ -19,7 +19,7 @@ Les guides décrivent la version livrée : Keycloak 26.8.2 via overlay, migratio
 ## Documents et livraison restant à produire
 
 - [ ] Guide utilisateur par rôle : connexion/MFA, navigation, dossiers, affectations, clinique, audit/alertes, compte et erreurs.
-- [ ] Dossier UML actualisé et fichiers sources éditables, après inspection visuelle du SDD.
+- [x] Dossier UML actualisé et sources éditables au Lot8B; approbation documentaire en attente.
 - [ ] Documentation scientifique ML consolidée : études négatives, générateurs, contrats, jeux indépendants, résultats et limites, en conservant les branches et artefacts.
 - [ ] Démonstration de livraison, durée/parcours, comptes synthétiques disponibles et procédure de présentation sans secrets.
 - [ ] Examiner la conservation portable de l’audit Lot0 présent dans le worktree voisin et rechercher l’original `FRONTEND_REVIEW.md` absent des emplacements examinés. Ne pas fabriquer cette preuve.
@@ -47,7 +47,7 @@ Les recettes applicatives, entraînements, scans, builds et opérations Docker s
 
 - [x] Diffs documentaires relus; seuls les Markdown du Lot8A sont retenus.
 - [x] Livrables validés et préparés pour le commit local `docs: organiser la documentation technique du lot 8A` sur la branche applicative; aucun push/merge. La référence de livraison est consultable dans Git.
-- [ ] Validation utilisatrice avant Lot8B. Aucune suppression de branche, donnée, preuve ou volume.
+- [x] Lot8A validé par l’utilisatrice au commit 5073aec; aucune suppression de branche, donnée, preuve ou volume.
 
 ## Résultats des contrôles Lot8A
 
@@ -59,3 +59,19 @@ Les recettes applicatives, entraînements, scans, builds et opérations Docker s
 - 13 documents Markdown préexistants directement dans docs/ : contenus distincts. Les rapports, notebooks, captures, PDF et branches ML sont conservés.
 - `git diff --check` réussi. Contrôles applicatifs, installations, builds, scans, récupérations IAM et entraînements non exécutés car aucune modification fonctionnelle ne les justifie.
 - Sondes de validation documentaires temporaires : `/tmp/lot8-validate.py` et `/tmp/lot8-links.py`. Elles ne constituent pas de nouveaux outils applicatifs. Résultats décrits ici pour ne pas dépendre de leur conservation.
+
+## Lot8B — livrables et suite
+
+Reprise `5073aec`, branche vérifiée et arbre initialement propre. SRS et SDD v1.0 lus en extraction complète; huit figures SDD inspectées visuellement sur leurs pages PDF. Les PDF v1.0 sont conservés sans changement. Éditions v2.0 Markdown/JSON et PDF produites, avec 53 EF inchangées en identité/énoncé, EI/ENF/EA conservées et statut/preuves locaux distincts des propositions.
+
+28 diagrammes PlantUML et SVG : cinq cas d’utilisation, classes et ERD, douze séquences, quatre composants, un déploiement, deux activités et deux états. 14 fiches UC; neuf tables/69 colonnes, migrations 0001–0009 et registre D-01..D-13/P-01..P-07. Outils documentaires locaux sous tools/docs; aucune pile, base ou modèle applicatif utilisé.
+
+- [ ] Validation de l’édition académique v2.0 et arbitrage des propositions; aucun changement du produit autorisé par les documents.
+- [ ] Lot8C : documentation scientifique ML; études et résultats expérimentaux inchangés.
+- [ ] Guide utilisateur, démonstration et captures finales dans les phases suivantes.
+
+Voir docs/DESIGN_DOCUMENTATION_VALIDATION.md pour les contrôles, outils et limites du Lot8B.
+
+### Contrôles et livraison Lot8B
+
+28 diagrammes : syntaxe/rendu local réussis; contrôles de texte SVG sans chevauchement détecté >2px. SRS PDF 34 pages, SDD PDF 38 pages. Liens locaux/ancres, 30 routes citées, neuf tables/69 colonnes, 53 EF et invariance des PDF v1 contrôlés. Aucune occurrence des cinq valeurs secrètes comparées, aucun JWT/clé privée. Les erreurs initiales de labels PlantUML et l’omission d’annotation SQLAlchemy ont été corrigées et les contrôles rejoués. Aucune recette ou opération sur le permanent. Livrables documentaires prêts pour commit local, sans push/merge; validation utilisatrice avant Lot8C.

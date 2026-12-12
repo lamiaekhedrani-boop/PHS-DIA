@@ -69,3 +69,7 @@ Les références SRS et SDD ont été relues à partir de leur extraction locale
 ## Lot8A — documentation technique
 
 Lot7B.2 validé par l’utilisatrice au commit `50ad8e1`. README réorganisé, [index documentaire](README.md), [inventaire](DOCUMENTATION_INVENTORY.md) et six guides techniques créés. Les rapports et artefacts historiques sont conservés. Voir [LOT8_CHECKPOINT](../LOT8_CHECKPOINT.md) pour le guide utilisateur, les UML, le dossier scientifique et la démonstration restant à produire. Aucun contrôle applicatif relancé, aucune modification du permanent ni entraînement dans ce lot documentaire.
+
+## Lot8B — spécifications et conception
+
+Lot8A validé au commit `5073aec`. SRS/SDD v2.0 éditables et PDF, 28 sources PlantUML/SVG, 14 fiches UC, dictionnaire des neuf tables et registre d’écarts produits. Les exigences initiales et preuves historiques restent conservées; aucune modification fonctionnelle ou nouvelle validation applicative. Voir [validation de conception](DESIGN_DOCUMENTATION_VALIDATION.md). Les propositions P-01 à P-07 restent à valider.

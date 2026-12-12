@@ -67,3 +67,7 @@ Les 13 fichiers Markdown initiaux directement sous `docs/` ont des contenus dist
 - Branches/worktrees expérimentaux : conservés séparément; future documentation scientifique référencera les commits et limites sans changer l’application.
 
 Les nouveaux guides renvoient aux preuves au lieu d’en recopier les métriques. Aucun déplacement global n’est nécessaire; une éventuelle arborescence `historique/` serait une décision de livraison ultérieure avec migration explicite des liens.
+
+## Complément Lot8B
+
+Les [sources SRS/SDD v2.0 et UML](design/README.md) et leur [validation](DESIGN_DOCUMENTATION_VALIDATION.md) sont désormais disponibles. Les PDF v1.0 et tous les rapports historiques restent à leurs chemins d’origine. Cette nouvelle édition ne résout pas fonctionnellement les écarts listés : elle les décrit et conserve les exigences initiales.

@@ -1,0 +1,31 @@
+@startuml
+!include _style.iuml
+title Déploiement local permanent — phs-dia-dev-7b2
+top to bottom direction
+node "Poste local\nNavigateur" as Browser
+node "Docker hôte — projet phs-dia-dev-7b2" {
+ frame "edge : 172.30.247.0/24\nfrontière proxy de confiance" {
+  node "frontend-1\nNginx + build React\n172.30.247.10:80" as N
+  node "backend-1\nFastAPI :8000" as B
+  node "keycloak-1\nKeycloak 26.8.2 :8080 /iam" as K
+ }
+ frame "data : réseau interne Docker" {
+  database "postgres-1 :5432\nPostgreSQL 15.20" as PG {
+   artifact "phs_app\n0009_security_views" as App
+   artifact "phs_iam\nIAM, comptes, MFA" as IAM
+  }
+ }
+ artifact "Volume externe permanent\nphs-dia-dev_postgres-data" as Vol
+ artifact "Thème phs-dia\nmontage lecture seule" as Theme
+}
+Browser --> N : 127.0.0.1:8080 → 80\nHTTP local seulement
+N --> B : /api + /health
+N --> K : /iam OIDC/login/ressources
+B --> K : JWKS / introspection / Admin REST
+B --> App : Réseau data
+K --> IAM : Réseau data
+PG --> Vol : Persistance
+Theme --> K
+note bottom of N : Admin REST/console IAM bloqués au proxy.\nBackend et Keycloak rejoignent edge ET data.\nPostgreSQL : data uniquement; aucun port hôte.
+note bottom of Vol : Anciens conteneurs phs-dia-dev arrêtés, conservés.\nNe jamais lancer deux PostgreSQL sur ce volume.\nSauvegardes hors Git; aucun environnement de recette représenté.
+@enduml

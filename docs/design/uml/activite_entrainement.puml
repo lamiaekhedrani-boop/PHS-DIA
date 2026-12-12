@@ -1,0 +1,30 @@
+@startuml
+!include _style.iuml
+title Activité — fitting et approbation encadrés
+start
+:ADMIN_SYS importe un CSV;
+if (Contrat et indépendance valides ?) then (oui)
+ :Persist samples et métadonnées;
+ :ADMIN_SYS déclenche le fitting;
+ :Verrou, partition, Isolation Forest sans labels en features;
+ if (Fitting réussi ?) then (oui)
+  :Évaluer train/test et benchmark;
+  :Persist version Entraîné, recette et comparaison;
+  :Décision explicite ADMIN_SYS;
+  if (Approuver ?) then (oui)
+   if (Référence inchangée et recette reconstructible ?) then (oui)
+    :Transaction : ancien actif Archivé; candidat Actif;
+   else (non)
+    :409; candidat reste Entraîné, actif conservé;
+   endif
+  else (non)
+   :Candidat Rejeté;
+  endif
+ else (non)
+  :Erreur; aucune activation;
+ endif
+else (non)
+ :422; aucun dataset enregistré;
+endif
+stop
+@enduml

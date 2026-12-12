@@ -1,0 +1,28 @@
+@startuml
+!include _style.iuml
+title Intégration IAM, audit, règles et ML
+left to right direction
+component "Keycloak\nidentités et événements" as K
+package "Backend FastAPI" {
+ component "users.Keycloak\nclient_credentials kc-admin-api" as U
+ component "audit.collector\nboucle interne" as C
+ component "detection.service" as E
+ component "ml.service\nreconstruction/cache" as M
+ component "alerts.router/repository" as A
+}
+database auth_events as Ev
+database alerts as Al
+database "ml_datasets / ml_models" as Ds
+database user_audit as J
+U --> K : Admin REST, droits minimaux
+C --> U
+C --> Ev : INSERT dédupliqué
+C --> E : Nouvel événement
+E --> M : infer
+M --> Ds
+E --> Ev : Score éventuel
+E --> Al : Règle et/ou ML
+A --> Al : Lire / acquitter
+A --> J : Audit acquittement
+note bottom of M : Aucun actif permanent au checkpoint 50ad8e1.\nLe module reste interne, pas acteur externe.
+@enduml

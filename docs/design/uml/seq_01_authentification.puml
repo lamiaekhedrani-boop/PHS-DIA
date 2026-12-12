@@ -1,0 +1,32 @@
+@startuml
+!include _style.iuml
+title OIDC, PKCE et contrôle de session
+actor Utilisateur as U
+participant React as R
+participant "Keycloak 26.8.2" as K
+participant "FastAPI security/current_user" as A
+database "PostgreSQL app" as D
+U -> R : Ouvrir une route protégée
+R -> K : /iam/realms/phs-dia/protocol/openid-connect/auth\ncode_challenge S256
+K -> U : Formulaire natif
+opt ADMIN_SYS ou ADMIN_HOSP
+ K -> U : Enrôlement ou saisie TOTP
+end
+alt Identifiants ou OTP invalides
+ K --> U : Erreur native; pas de code
+else Authentification acceptée
+ K --> R : Code d’autorisation
+ R -> K : /token : code + code_verifier
+ K --> R : Access/refresh tokens en mémoire
+ R -> A : GET /api/auth/me + Bearer
+ A -> K : JWKS puis introspection
+ A -> D : Compte actif, synchronisé et rôle cohérent
+ alt JWT/session/compte invalides
+  A --> R : 401
+ else IAM indisponible
+  A --> R : 503
+ else Contrôles réussis
+  A --> R : 200 profil; dashboard du rôle
+ end
+end
+@enduml

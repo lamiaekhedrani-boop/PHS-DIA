@@ -1,0 +1,33 @@
+@startuml
+!include _style.iuml
+title Ajout et modification d’une entrée
+actor "MEDECIN" as U
+participant "React / Nginx" as R
+participant "FastAPI\nroute + dépendances" as API
+participant "Service métier" as S
+database "PostgreSQL app" as DB
+R -> API : POST /api/records/{patient_id}/entries\nou PUT /api/records/{patient_id}/entries/{entry_id}
+API -> S : save après current_user + validation
+S -> DB : MEDECIN, affectation active
+alt Affectation/rôle absents
+ S -> DB : Audit refus
+ API --> R : 403
+else Affecté
+ alt Ajout
+  S -> DB : INSERT auteur=acteur; kind validé
+ else Modification
+  S -> DB : SELECT entrée FOR UPDATE, vérifier patient/auteur
+  alt Autre auteur
+   API --> R : 403 + audit
+  else Type changé
+   API --> R : 422
+  else Auteur et type conformes
+   S -> DB : UPDATE content, updated_at
+  end
+ end
+ opt Écriture autorisée
+  S -> DB : Audit sans contenu; COMMIT
+  API --> R : 201 ajout / 200 modification
+ end
+end
+@enduml

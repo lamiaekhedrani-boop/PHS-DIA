@@ -1,0 +1,29 @@
+@startuml
+!include _style.iuml
+title Cas d’utilisation — MEDECIN
+left to right direction
+actor MEDECIN as A
+actor "Keycloak (IAM externe)" as K
+rectangle "PHS-DIA" {
+ usecase "S’authentifier" as Auth
+ usecase "Dashboard du rôle" as D
+ usecase "Lister les patients affectés\nEF-24" as C0
+ usecase "Lire dossier et prise en charge\nEF-25, EF-26, EF-31" as C1
+ usecase "Ajouter diagnostic / prescription / observation\nEF-27 à EF-29" as C2
+ usecase "Modifier une entrée personnelle\nEF-30" as C3
+ usecase "Vérifier le périmètre autorisé" as Check
+}
+A -- Auth
+K -- Auth
+A -- D
+A -- C0
+A -- C1
+A -- C2
+A -- C3
+C0 ..> Check : <<include>>
+C1 ..> Check : <<include>>
+C2 ..> Check : <<include>>
+C3 ..> Check : <<include>>
+note bottom of Check : Affectation active; édition également limitée à l’auteur.
+note bottom of Auth : Session préalable aux autres opérations;\npas de nouveau login systématique à chaque action.
+@enduml
