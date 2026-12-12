@@ -2,8 +2,8 @@
 
 | Exigences | Implémentation | Vérification ou limite |
 | --- | --- | --- |
-| EF-01 à EF-06 | Realm Keycloak, session React et dépendance JWT FastAPI | Lot 5. Quatre rôles, PKCE, MFA, refus JWT, déconnexion et révocation. Expiration et renouvellement réels à compléter |
-| EF-07 à EF-12 | Module comptes et écran ADMIN_SYS | Lot 5. Parcours connecté, conflits, rôles invalides et refus. Réconciliation poussée après panne partielle à compléter |
+| EF-01 à EF-06 | Realm Keycloak, session React et dépendance JWT FastAPI | Lot 5. Quatre rôles, PKCE, MFA, refus JWT, déconnexion et révocation. Lot 7. Jeton expiré, renouvellement, inactivité, durée maximale, OTP déjà enrôlé et rotation observés sur la pile isolée |
+| EF-07 à EF-12 | Module comptes et écran ADMIN_SYS | Lot 5. Parcours connecté, conflits, rôles invalides et refus. Lot 7. Pannes simulées, statut à réconcilier et compensation. Réconciliation durable ouverte |
 | EF-13 à EF-18 | Dossiers administratifs, propriété backend, recherche et pagination | Recette Lot 4 avec deux assistants, création par les deux rôles autorisés, tests croisés et champs administratifs vérifiés |
 | EF-19 à EF-23 | Affectations multiples, remplacement transactionnel, fin logique et historique | Recette Lot 4. Concurrence, rollback sur doublon et retrait sans perte de données |
 | EF-24 à EF-31 | Dossier clinique, historique partagé, auteur et affectation active | Recette Lot 4 avec trois médecins. Tri, trois types d’entrée, modification personnelle et refus après retrait avec JWT valide |
@@ -14,3 +14,5 @@
 | EF-45 | Dashboard ADMIN_SYS alimenté par des agrégats serveur | Recette Lot 3 sur période de test couvrant plusieurs pages et modèle de test v3 |
 | EF-46 à EF-48 | Tableaux de bord hospitaliers et médicaux | Parcours existants. Cette recette ne revalide pas leurs exigences métier |
 | EF-49 à EF-53 | CSV numérique synthétique, Isolation Forest, métriques et validation | Import, réentraînement et approbation par API. Les métriques restent propres au dataset synthétique |
+
+Le [rapport du Lot 7](FINAL_ACCEPTANCE_REPORT.md#traçabilité-des-53-exigences-fonctionnelles) détaille chaque EF-01 à EF-53, les preuves rejouées, les preuves historiques et la couverture ENF.

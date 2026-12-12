@@ -4,7 +4,7 @@ from uuid import UUID
 
 from fastapi import HTTPException, Request
 from sqlalchemy import or_, select
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.core.rbac import Role
@@ -112,8 +112,7 @@ def update(db: Session, user_id: UUID, actor: Account, request: Request, *,
                     iam.configure(user.keycloak_id, data)
                 iam.set_active(user.keycloak_id, user.active if active is None else active)
     except HTTPException:
-        if not profile_only:
-            user.synchronized = False
+        user.synchronized = False
         repository.audit(db, actor.id, action, "echec", client_ip(request), user.id)
         db.commit()
         raise
@@ -125,7 +124,20 @@ def update(db: Session, user_id: UUID, actor: Account, request: Request, *,
     user.synchronized = True
     repository.audit(db, actor.id, action, "succes", client_ip(request), user.id)
     result = account(user)
-    db.commit()
+    try:
+        db.commit()
+    except SQLAlchemyError as exc:
+        db.rollback()
+        try:
+            pending = db.get(User, user_id)
+            if pending is not None:
+                pending.synchronized = False
+            repository.audit(db, actor.id, action, "echec", client_ip(request), user_id)
+            db.commit()
+        except SQLAlchemyError:
+            db.rollback()
+            logger.error("Réconciliation nécessaire pour le compte %s après confirmation PostgreSQL impossible.", user_id)
+        raise HTTPException(503, "Synchronisation à vérifier. Réenregistrez le profil et le rôle du compte.") from exc
     return result
 
 

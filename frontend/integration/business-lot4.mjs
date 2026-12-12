@@ -1,3 +1,5 @@
+import console from 'node:console'
+import { performance } from 'node:perf_hooks'
 import assert from 'node:assert/strict'
 import process from 'node:process'
 
@@ -143,6 +145,15 @@ export async function verifyBusiness({ api, base, admin, hospital, assistant, ot
   await call(first, record, 403)
   await call(first, record + '/entries/' + entry.id, 403, 'PUT', diag)
   assert.ok(!(await call(first, '/records/patients')).some(item => item.id === patient.id))
+  if (process.env.PHS_LOT7_METRICS) {
+    const times = []
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const started = performance.now()
+      await call(second, record)
+      times.push(Math.round(performance.now() - started))
+    }
+    console.log('LOT7_RECORD_MS', JSON.stringify(times))
+  }
   const shared = await call(second, record)
   assert.deepEqual(shared.entries.map(item => item.kind).sort(), ['Diagnostic', 'Observation', 'Prescription'])
   assert.equal(shared.doctors.length, 2)

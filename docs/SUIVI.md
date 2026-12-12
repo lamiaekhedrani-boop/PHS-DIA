@@ -32,3 +32,5 @@ Les références SRS et SDD ont été relues à partir de leur extraction locale
 - Décision en attente sur la fenêtre et la population de référence du seuil de volume relatif du SDD.
 - Lot 4 · [Validation des modules hospitaliers EF-13 à EF-31](BUSINESS_MODULES_VALIDATION.md) sur la pile isolée, avec sept comptes de rôle et données fictives. Aucune migration supplémentaire.
 - Lot 5 · [Validation globale de sécurité](SECURITY_VALIDATION.md). Durcissement API, proxy et JWT, corrections ciblées de dépendances et limites avant déploiement.
+- Lot 6 · [Interfaces et thème Keycloak validés](UI_UX_FINALIZATION.md) au commit `1a6f028`.
+- Lot 7 · [Recette finale isolée, risques et procédure de mise en service](FINAL_ACCEPTANCE_REPORT.md). Projet permanent arrêté et mise à jour soumise à autorisation explicite.

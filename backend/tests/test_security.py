@@ -122,3 +122,84 @@ class AccountSynchronizationTests(TestCase):
         self.assertFalse(user.synchronized)
         audit.assert_called_once_with(db, actor.id, "compte_desactive", "echec", "192.0.2.1", user.id)
         db.commit.assert_called_once()
+
+    def test_postgres_commit_failure_marks_account_for_reconciliation(self):
+        from fastapi import Request
+        from sqlalchemy.exc import SQLAlchemyError
+
+        from app.modules.users import service
+        from app.modules.users.schemas import UserInput
+
+        actor = SimpleNamespace(id=uuid4())
+        profile = UserInput(username="recette", email="recette@example.org", firstName="Avant",
+                            lastName="Recette", role=Role.ASSISTANT)
+        user = SimpleNamespace(id=uuid4(), keycloak_id=uuid4(), active=True, synchronized=True)
+        service.apply_profile(user, profile)
+        db = MagicMock()
+        db.get.return_value = user
+        db.scalar.return_value = None
+        db.commit.side_effect = [SQLAlchemyError("indisponible"), None]
+        request = Request({"type": "http", "client": ("192.0.2.1", 0)})
+        with patch.object(service, "Keycloak") as iam, patch.object(service.repository, "audit") as audit:
+            with self.assertRaises(HTTPException) as error:
+                service.update(db, user.id, actor, request, data=profile.model_copy(update={"firstName": "Après"}))
+            self.assertEqual(error.exception.status_code, 503)
+            iam.return_value.__enter__.return_value.update_profile.assert_called_once()
+        self.assertFalse(user.synchronized)
+        audit.assert_called_with(db, actor.id, "compte_modifie", "echec", "192.0.2.1", user.id)
+        db.rollback.assert_called_once()
+
+    def test_creation_compensates_after_remote_enable_failure(self):
+        from fastapi import Request
+
+        from app.modules.users import service
+        from app.modules.users.schemas import UserInput
+
+        actor = SimpleNamespace(id=uuid4())
+        profile = UserInput(username="recette", email="recette@example.org", firstName="Compte",
+                            lastName="Recette", role=Role.ASSISTANT)
+        request = Request({"type": "http", "client": ("192.0.2.1", 0)})
+        db = MagicMock()
+        db.scalar.return_value = None
+        db.flush.side_effect = lambda: setattr(db.add.call_args.args[0], "id", uuid4())
+        with patch.object(service, "Keycloak") as iam, patch.object(service.repository, "audit") as audit:
+            remote = iam.return_value.__enter__.return_value
+            remote.create.return_value = uuid4()
+            remote.set_active.side_effect = HTTPException(503)
+            with self.assertRaises(HTTPException) as error:
+                service.create(db, profile, actor, request)
+            self.assertEqual(error.exception.status_code, 503)
+            remote.request.assert_called_once_with("DELETE", f"/users/{remote.create.return_value}")
+        db.rollback.assert_called_once()
+        audit.assert_called_with(db, actor.id, "compte_cree", "echec", "192.0.2.1")
+
+    def test_role_change_and_unlock_failure_require_manual_reconciliation(self):
+        from fastapi import Request
+
+        from app.modules.users import service
+        from app.modules.users.schemas import UserInput
+
+        actor = SimpleNamespace(id=uuid4())
+        request = Request({"type": "http", "client": ("192.0.2.1", 0)})
+        profile = UserInput(username="recette", email="recette@example.org", firstName="Recette",
+                            lastName="Compte", role=Role.MEDECIN)
+        for action, method, arguments in (
+            ("role_modifie", "configure", {"data": profile}),
+            ("compte_debloque", "set_active", {"active": True}),
+        ):
+            with self.subTest(action=action):
+                user = SimpleNamespace(id=uuid4(), keycloak_id=uuid4(), synchronized=True,
+                                       active=False, role=Role.ASSISTANT)
+                db = MagicMock()
+                db.get.return_value = user
+                db.scalar.return_value = None
+                with patch.object(service, "Keycloak") as iam, patch.object(service.repository, "audit") as audit:
+                    remote = iam.return_value.__enter__.return_value
+                    getattr(remote, method).side_effect = HTTPException(503)
+                    with self.assertRaises(HTTPException) as error:
+                        service.update(db, user.id, actor, request, **arguments)
+                    self.assertEqual(error.exception.status_code, 503)
+                self.assertFalse(user.synchronized)
+                self.assertFalse(user.active)
+                self.assertEqual(user.role, Role.ASSISTANT)
+                audit.assert_called_once_with(db, actor.id, action, "echec", "192.0.2.1", user.id)

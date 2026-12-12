@@ -53,7 +53,7 @@ async function captureReview(page, label) {
   await page.setViewportSize({ width: 320, height: 900 })
 }
 
-async function login(page, username, initialPassword, requiresMfa) {
+async function login(page, username, initialPassword, requiresMfa, existingOtp) {
   await page.goto(base)
   await page.locator('#username').waitFor()
   if (process.env.PHS_UI_REVIEW_DIR && !capturedLogin) {
@@ -68,23 +68,35 @@ async function login(page, username, initialPassword, requiresMfa) {
   assert.ok(authorization.searchParams.get('code_challenge'))
   await page.locator('#username').fill(username)
   await fillSecret(page.locator('#password'), initialPassword)
+  const submittedAt = performance.now()
   await page.locator('#kc-login').click()
   const newPassword = page.locator('#password-new')
+  const otp = page.locator('#otp')
+  let updatedPassword
+  let enrolledSecret
+  let verifiedOtp = false
   const enrollment = page.locator('#kc-totp-secret-key')
   const enrollmentLink = page.locator('#mode-manual')
   const dashboard = page.getByRole('heading', { name: /Supervision de la sécurité|Tableau de bord hospitalier|Mon tableau de bord administratif|Tableau de bord médical/ })
   let enrolled = false
   for (let step = 0; step < 4; step++) {
-    await newPassword.or(enrollment).or(enrollmentLink).or(dashboard).first().waitFor()
+    await newPassword.or(enrollment).or(enrollmentLink).or(otp).or(dashboard).first().waitFor()
     if (await dashboard.isVisible()) break
     if (await newPassword.isVisible()) {
       const replacement = `N1!${randomBytes(24).toString('hex')}`
+      updatedPassword = replacement
       await fillSecret(newPassword, replacement)
       await fillSecret(page.locator('#password-confirm'), replacement)
       await page.locator('form input[type=submit], form button[type=submit]').first().click()
+    } else if (await otp.isVisible()) {
+      assert.ok(existingOtp, 'Un code TOTP déjà enrôlé est attendu dans cette recette.')
+      await fillSecret(otp, totp(existingOtp))
+      await page.locator('form input[type=submit], form button[type=submit]').first().click()
+      verifiedOtp = true
     } else {
       if (await enrollmentLink.isVisible()) await enrollmentLink.click()
       const secret = await enrollment.innerText()
+      enrolledSecret = secret
       await fillSecret(page.locator('#totp'), totp(secret))
       const label = page.locator('#userLabel')
       if (await label.isVisible()) await label.fill('Test local')
@@ -94,6 +106,9 @@ async function login(page, username, initialPassword, requiresMfa) {
   }
   await dashboard.waitFor()
   assert.equal(enrolled, requiresMfa)
+  assert.equal(verifiedOtp, Boolean(existingOtp))
+  if (process.env.PHS_LOT7_METRICS && existingOtp) console.log("LOT7_EXISTING_OTP_TO_DASHBOARD_MS", Math.round(performance.now() - submittedAt))
+  return { updatedPassword, enrolledSecret }
 }
 
 test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes', { timeout: (process.env.PHS_TEST_DETECTION_ML === '1' || process.env.PHS_TEST_BUSINESS_LOT4 === '1') ? 220000 : (process.env.PHS_TEST_AUDIT === '1' || process.env.PHS_TEST_SECURITY_VIEWS === '1') ? 180000 : 90000 }, async context => {
@@ -106,6 +121,17 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   context.after(() => browser.close())
   async function verifyDashboard(page, title, role) {
     await page.getByRole('heading', { name: title, exact: true }).waitFor()
+    if (process.env.PHS_LOT7_METRICS) {
+      const start = performance.now()
+      await page.reload()
+      await page.getByRole('heading', { name: title, exact: true }).waitFor()
+      if (role === 'ADMIN_SYS') await page.getByRole('heading', { name: 'Activité d’authentification (UTC)' }).waitFor()
+      if (role === 'ADMIN_HOSP' || role === 'ASSISTANT') {
+        await page.getByRole('status').filter({ hasText: 'Chargement du tableau de bord' }).waitFor({ state: 'hidden' })
+      }
+      if (role === 'MEDECIN') await page.getByRole('img', { name: /courbe|activité/i }).waitFor()
+      console.log('LOT7_DASHBOARD_RELOAD_MS', role, Math.round(performance.now() - start))
+    }
     await page.setViewportSize({ width: 320, height: 900 })
     await noOverflow(page)
     if (process.env.PHS_UI_REVIEW_DIR) {
@@ -195,7 +221,57 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   assert.equal((await adminPage.request.get(`${base}/health`)).status(), 200)
   assert.equal((await adminPage.request.get(`${base}/api/users`)).status(), 401)
   observeToken(adminPage)
-  await login(adminPage, admin, password, true)
+  const firstLogin = await login(adminPage, admin, password, true)
+  if (process.env.PHS_TEST_EXPECTED_KID) {
+    const token = tokens.get(adminPage)
+    assert.ok(token)
+    const header = JSON.parse(Buffer.from(token.split('.')[0], 'base64url').toString())
+    assert.equal(header.kid, process.env.PHS_TEST_EXPECTED_KID)
+    assert.equal((await api(adminPage, '/auth/me')).status(), 200)
+    console.log('LOT7_EXPECTED_JWKS 200')
+    return
+  }
+  const sessionProbe = process.env.PHS_TEST_SESSION_LOT7
+  if (sessionProbe) {
+    const original = tokens.get(adminPage)
+    assert.ok(original)
+    const token = JSON.parse(Buffer.from(original.split('.')[1], 'base64url').toString())
+    const read = (page, value) => page.request.get(`${base}/api/auth/me`, {
+      headers: { Authorization: `Bearer ${value}` },
+    })
+    assert.equal((await read(adminPage, original)).status(), 200)
+    assert.ok(token.exp - token.iat <= 20, 'Utiliser les durées courtes du realm de recette.')
+    if (sessionProbe === 'renew') {
+      await delay(Math.max(0, (token.exp + 1) * 1000 - Date.now()))
+      assert.equal((await read(adminPage, original)).status(), 401)
+      const refreshed = adminPage.waitForResponse(response => response.ok() &&
+        response.url().endsWith('/protocol/openid-connect/token') &&
+        new URLSearchParams(response.request().postData() ?? '').get('grant_type') === 'refresh_token')
+      await adminPage.bringToFront()
+      await adminPage.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+      const fresh = (await (await refreshed).json()).access_token
+      assert.ok(fresh !== original, 'Le jeton renouvelé est distinct du jeton expiré.')
+      assert.equal((await read(adminPage, fresh)).status(), 200)
+      console.log('LOT7_ACCESS_RENEWAL 200 401 200')
+      assert.ok(firstLogin.updatedPassword && firstLogin.enrolledSecret)
+      // La connexion suivante emploie un autre code temporel que celui de l’enrôlement.
+      await delay(31_000 - Date.now() % 30_000)
+      const relogin = await (await browser.newContext()).newPage()
+      observeToken(relogin)
+      await login(relogin, admin, firstLogin.updatedPassword, false, firstLogin.enrolledSecret)
+      assert.equal((await api(relogin, '/auth/me')).status(), 200)
+      console.log('LOT7_EXISTING_OTP 200')
+    } else {
+      assert.ok(['idle', 'max'].includes(sessionProbe))
+      await delay(16_000)
+      await adminPage.bringToFront()
+      await adminPage.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+      await adminPage.getByRole('button', { name: 'Se connecter' }).waitFor()
+      assert.equal((await read(adminPage, original)).status(), 401)
+      console.log(`LOT7_SESSION_${sessionProbe.toUpperCase()} 401 / accès protégé`)
+    }
+    return
+  }
   if (process.env.PHS_TEST_SESSION_MAX_SECONDS) {
     // Pile dédiée : le délai est appliqué par Keycloak, pas par une horloge simulée.
     const seconds = Number(process.env.PHS_TEST_SESSION_MAX_SECONDS)

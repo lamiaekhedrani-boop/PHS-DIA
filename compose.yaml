@@ -19,6 +19,8 @@ services:
     image: quay.io/keycloak/keycloak:26.6.4
     command: ["start-dev", "--import-realm"]
     environment:
+      # Mitigation transitoire CVE-2026-114938, jusqu’au passage à un JDK corrigé.
+      JAVA_OPTS_APPEND: "-XX:-UseBASE64Intrinsics"
       KC_DB: postgres
       KC_DB_URL: jdbc:postgresql://postgres:5432/phs_iam
       KC_DB_USERNAME: phs_iam
