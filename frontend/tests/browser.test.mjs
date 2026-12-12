@@ -264,6 +264,8 @@ test('Chromium vérifie les thèmes, le focus et les parcours métier', {
       assert.fail(`${error.message} ${await evaluate('location.href + " " + document.body.innerText')}`)
     })
     await captureDashboard('admin-system')
+    assert.equal(await evaluate('document.querySelector("aside nav a[aria-current=page]").textContent.trim()'), 'Tableau de bord')
+    await page.setViewportSize({ width: 768, height: 900 })
     await evaluate('window.scrollTo(0, document.body.scrollHeight)')
     assert.equal(await evaluate('Math.round(document.querySelector("#root > div > header").getBoundingClientRect().top)'), 0)
     assert.equal(await evaluate('document.querySelector("dialog").open'), false)
@@ -274,7 +276,7 @@ test('Chromium vérifie les thèmes, le focus et les parcours métier', {
     await key('Escape')
     await waitFor(() => evaluate('!document.querySelector("dialog").open'), 'tiroir fermé par Échap')
     assert.equal(await activeLabel(), 'Ouvrir la navigation')
-    await evaluate('document.querySelector("header button:nth-child(2)").click()')
+    await evaluate('document.querySelector("header button[aria-label^=PHS-DIA]").click()')
     await waitFor(() => evaluate('document.querySelector("dialog").open'), 'tiroir ouvert par le logo')
     await page.mouse.click(600, 200)
     await waitFor(() => evaluate('!document.querySelector("dialog").open'), 'tiroir fermé par le fond')
@@ -378,9 +380,9 @@ test('Chromium vérifie les thèmes, le focus et les parcours métier', {
     assert.equal(await evaluate(`document.querySelectorAll('main table[aria-label="Patients affectés"]').length`), 0)
     await navigate('/clinical-patients')
     await title('Mes patients affectés')
-    assert.equal(await evaluate('document.querySelector("tbody tr td")?.textContent'), 'PAT-20')
+    assert.equal(await evaluate('document.querySelector("tbody tr td button")?.textContent'), 'PAT-20')
     await navigate('/records?patient=PAT-2')
-    await title('Dossier médical · PAT-2')
+    await title('Dossier médical · Patient Synthétique 02')
     assert.equal(await evaluate('[...document.querySelectorAll("ol[aria-label] button")].length'), 1)
     await click('Ajouter une entrée')
     await fill('dialog select[name=kind]', 'Prescription')
@@ -397,7 +399,7 @@ test('Chromium vérifie les thèmes, le focus et les parcours métier', {
     await waitFor(() => evaluate('!document.documentElement.dataset.beforeReload && document.querySelector("h1")?.textContent === "Tableau de bord médical"'),
       'le dashboard du médecin restauré dans le nouveau document')
 
-    for (const width of [320, 768, 1280, 1920]) {
+    for (const width of [320, 768, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 })
       for (const scheme of ['light', 'dark']) {
         await media(scheme)
@@ -415,13 +417,13 @@ test('Chromium vérifie les thèmes, le focus et les parcours métier', {
             ADMIN_SYS: [['users', 'Comptes utilisateurs'], ['auth', 'Événements Keycloak'], ['audit', 'Traçabilité métier'], ['alerts', 'Alertes de sécurité'], ['models', 'Modèles de détection']],
             ADMIN_HOSP: [['patients', 'Dossiers administratifs'], ['assignments', 'Affectations']],
             ASSISTANT: [['patients', 'Mes dossiers administratifs'], ['assignments', 'Affectations']],
-            MEDECIN: [['clinical-patients', 'Mes patients affectés'], ['records?patient=PAT-2', 'Dossier médical · PAT-2']],
+            MEDECIN: [['clinical-patients', 'Mes patients affectés'], ['records?patient=PAT-2', 'Dossier médical · Patient Synthétique 02']],
           }
           for (const [path, pageTitle] of pages[value]) {
             await navigate('/' + path)
             await title(pageTitle)
             await assertNoHorizontalOverflow(`${path} / ${width}px / ${scheme}`)
-            if (width === 1280) await screenshot(`verification-${value.toLowerCase()}-${path.split('?')[0]}-${scheme}.png`)
+            if (width === 1440) await screenshot(`verification-${value.toLowerCase()}-${path.split('?')[0]}-${scheme}.png`)
           }
         }
       }

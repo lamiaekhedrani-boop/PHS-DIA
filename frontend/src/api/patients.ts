@@ -1,7 +1,7 @@
 import type { Assignment, AssignmentKind, AssignmentTarget, Patient, PatientInput } from '../types/patients'
 
 export interface PatientService {
-  search?(search: string, status: string, offset: number): Promise<{items: { patient: Patient; assignments: Assignment[] }[]; total: number}>
+  search?(search: string, status: string, offset: number, limit: number): Promise<{items: { patient: Patient; assignments: Assignment[] }[]; total: number}>
   read?(id: string): Promise<Patient>
   list(): readonly Patient[]
   save(input: PatientInput, id?: string): string | Promise<string>

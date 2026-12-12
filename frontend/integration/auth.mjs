@@ -37,9 +37,31 @@ async function fillSecret(field, secret) {
   }
 }
 
+let capturedLogin = false
+
+async function captureReview(page, label) {
+  for (const width of [320, 768, 1440]) {
+    await page.setViewportSize({ width, height: 950 })
+    for (const colorScheme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme })
+      const fits = await page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth')
+      assert.ok(fits, `Débordement de ${label} · ${width}px · ${colorScheme}`)
+      if (width === 1440) await page.screenshot({ path: `${process.env.PHS_UI_REVIEW_DIR}/${label}-${colorScheme}.png`, fullPage: true })
+    }
+  }
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.setViewportSize({ width: 320, height: 900 })
+}
+
 async function login(page, username, initialPassword, requiresMfa) {
   await page.goto(base)
   await page.locator('#username').waitFor()
+  if (process.env.PHS_UI_REVIEW_DIR && !capturedLogin) {
+    await page.locator('link[href$="/css/phs-dia.css"]').waitFor({ state: 'attached' })
+    await page.waitForFunction("Boolean(getComputedStyle(document.documentElement).getPropertyValue('--phs-action'))")
+    await captureReview(page, 'keycloak')
+    capturedLogin = true
+  }
   const authorization = new URL(page.url())
   assert.equal(authorization.searchParams.get('response_type'), 'code')
   assert.equal(authorization.searchParams.get('code_challenge_method'), 'S256')
@@ -86,6 +108,11 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
     await page.getByRole('heading', { name: title, exact: true }).waitFor()
     await page.setViewportSize({ width: 320, height: 900 })
     await noOverflow(page)
+    if (process.env.PHS_UI_REVIEW_DIR) {
+      if (role === 'ADMIN_SYS') await page.getByRole('heading', { name: 'Activité d’authentification (UTC)' }).waitFor()
+      if (role === 'ADMIN_HOSP' || role === 'ASSISTANT') await page.getByRole('status').filter({ hasText: 'Chargement du tableau de bord' }).waitFor({ state: 'hidden' })
+      await captureReview(page, role)
+    }
     if (process.env.PHS_DIA_CAPTURE_DIR) {
       await page.setViewportSize({ width: 1280, height: 900 })
       await page.screenshot({ path: `${process.env.PHS_DIA_CAPTURE_DIR}/${role}.png`, fullPage: true })
@@ -94,7 +121,7 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   }
   async function verifyRestoration(page) {
     const route = '/#/profile'
-    const profile = page.getByRole('heading', { name: 'Mon profil', exact: true })
+    const profile = page.getByRole('heading', { name: 'Mon compte', exact: true })
     await page.goto(base + route)
     await profile.waitFor()
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -104,7 +131,7 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
     }
     const sibling = await page.context().newPage()
     await sibling.goto(base + route)
-    await sibling.getByRole('heading', { name: 'Mon profil', exact: true }).waitFor()
+    await sibling.getByRole('heading', { name: 'Mon compte', exact: true }).waitFor()
     assert.equal(new URL(sibling.url()).hash, '#/profile')
     for (const current of [page, sibling]) {
       const persisted = await current.evaluate(`(() => {
@@ -188,6 +215,17 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
   await adminPage.getByRole('heading', { name: 'Comptes utilisateurs' }).waitFor()
   await adminPage.getByLabel('Rechercher un compte').fill(admin)
   await adminPage.getByRole('cell', { name: admin, exact: true }).waitFor()
+  if (process.env.PHS_UI_REVIEW_DIR) {
+    const actions = adminPage.getByRole('button', { name: `Actions pour ${admin}`, exact: true })
+    await actions.press('Enter')
+    const edit = adminPage.getByRole('button', { name: 'Modifier', exact: true })
+    await edit.waitFor()
+    await adminPage.keyboard.press('Tab')
+    assert.equal(await edit.evaluate(button => button.matches(':focus-visible')), true)
+    await adminPage.keyboard.press('Escape')
+    await edit.waitFor({ state: 'hidden' })
+    assert.equal(await actions.evaluate(button => button.matches(':focus')), true)
+  }
   for (const colorScheme of ['light', 'dark']) {
     await adminPage.emulateMedia({ colorScheme })
     await noOverflow(adminPage)
@@ -357,6 +395,11 @@ test('La pile réelle applique OIDC, TOTP, RBAC et le cycle de vie des comptes',
     if (process.env.PHS_TEST_SECURITY_CAPTURE_DIR) {
       await adminPage.screenshot({ path: `${process.env.PHS_TEST_SECURITY_CAPTURE_DIR}/lot3-dashboard.png`, fullPage: true })
     }
+  }
+  if (process.env.PHS_UI_REVIEW_DIR) {
+    await adminPage.goto(`${base}/#/models`)
+    await adminPage.getByRole('table', { name: 'Métriques et matrices de confusion' }).waitFor()
+    await captureReview(adminPage, 'models')
   }
   if (process.env.PHS_TEST_SECURITY_LOT5 === '1') {
     await verifySecurity({ api, base, admin: adminPage, nonAdmins: [hospitalPage, doctorPage] })

@@ -1,5 +1,6 @@
 {
   "realm": "phs-dia",
+  "loginTheme": "phs-dia",
   "enabled": true,
   "sslRequired": "external",
   "registrationAllowed": false,

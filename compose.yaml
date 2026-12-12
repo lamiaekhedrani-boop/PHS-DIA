@@ -34,6 +34,7 @@ services:
       PHS_ADMIN_PASSWORD: ${PHS_ADMIN_PASSWORD:?Renseignez .env}
     volumes:
       - ./infra/keycloak/phs-dia-realm.json:/opt/keycloak/data/import/phs-dia-realm.json:ro
+      - ./infra/keycloak/themes/phs-dia:/opt/keycloak/themes/phs-dia:ro
     depends_on:
       postgres:
         condition: service_healthy

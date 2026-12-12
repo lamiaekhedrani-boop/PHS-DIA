@@ -27,7 +27,11 @@ export function ModelsPage({ service, refresh }: { service: ModelService; refres
     <PageTitle title="Modèles de détection" description="Importez un CSV synthétique et examinez les métriques avant de décider de son activation." />
     <Notice value={decision ? undefined : notice} />
     <Card><h2>Importer un dataset</h2>
-      <p>CSV numérique séparé par des virgules, avec une colonne is_anomaly (0 ou 1). Limite de 2 Mo.</p>
+      <p>CSV numérique séparé par des virgules. Limite de 2 Mo.</p>
+      <details><summary>Colonnes du fichier CSV</summary>
+        <p><code>failures,attempts,hour,unusual_ip,is_anomaly</code></p>
+        <p>Échecs et tentatives sur dix minutes, heure UTC, IP inhabituelle et annotation binaire. L’annotation sert à l’évaluation.</p>
+      </details>
       {service.downloadSynthetic && <Button variant="secondary" disabled={pending} onClick={() => void run(async () => {
         if (!service.downloadSynthetic) return
         const url = URL.createObjectURL(await service.downloadSynthetic())
@@ -66,7 +70,7 @@ export function ModelsPage({ service, refresh }: { service: ModelService; refres
         <Button variant="secondary" disabled={pending} onClick={() => void run(() => service.train(item.id), service.downloadSynthetic ? 'Réentraînement terminé.' : 'Réentraînement simulé terminé.')}>Réentraîner</Button>],
     }))} /></Card>
     <Card><h2>Historique des versions</h2>
-      <p>{active ? `Modèle actif : v${active.version}` : 'Aucun modèle actif.'}</p><DataTable label="Versions" columns={['Version', 'Dataset', 'Date', 'Exactitude (entraînement)', 'Exactitude (test)', 'État', 'Décision']} rows={models.map(model => ({
+      <p><Badge tone={active ? "success" : "neutral"}>{active ? `Modèle actif · Isolation Forest v${active.version}` : 'Aucun modèle actif'}</Badge></p><DataTable label="Versions" columns={['Version', 'Dataset', 'Date', 'Exactitude (entraînement)', 'Exactitude (test)', 'État', 'Décision']} rows={models.map(model => ({
       id: String(model.version), cells: [`v${model.version}`, datasets.find(item => item.id === model.datasetId)?.name, displayDate(model.date),
         percent.format(model.train), percent.format(model.test), <Badge tone={model.status === 'Actif' ? 'success' : 'neutral'}>{model.status}</Badge>,
         <div className={styles.actions}>
@@ -79,6 +83,7 @@ export function ModelsPage({ service, refresh }: { service: ModelService; refres
         </div>],
     }))} /></Card>
     {selected?.evaluation && <>
+      <Card><h2>Portée de l’évaluation</h2><p>Les métriques mesurent des résultats sur jeux synthétiques. L’efficacité en conditions hospitalières reste à évaluer.</p></Card>
       {selected.status === 'Entraîné' && selected.evaluation.activeVersion !== (active?.version ?? null)
         && <Notice value={{ error: true, message: 'Le modèle actif a changé depuis cette comparaison. Réentraînez le candidat avant de l’approuver.' }} />}
       <ModelComparison version={selected.version} evaluation={selected.evaluation} />

@@ -1,3 +1,4 @@
+import { Identifier } from '../../components/ui/Identifier'
 import { RowActions } from '../../components/ui/RowActions'
 import { SearchField } from '../../components/ui/SearchField'
 import { useEffect, useState } from 'react'
@@ -5,37 +6,38 @@ import type { PatientService } from '../../api/patients'
 import { Badge } from '../../components/ui/Badge'
 import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
-import { DataTable, Field, Modal, Notice, PageTitle } from '../../components/ui/Workspace'
+import { DataTable, Field, Modal, Notice, PageSize, PageTitle } from '../../components/ui/Workspace'
 import styles from '../../components/ui/Workspace.module.css'
 import { useAction } from '../../hooks/useAction'
 import type { Patient } from '../../types/patients'
 import { normalizeSearch } from '../../utils/format'
 import { PatientEditor } from './PatientEditor'
 
-export function PatientsPage({ service, refresh, create, patientId, personal = false }: { service: PatientService; refresh: () => void | Promise<void>; create: boolean; patientId: string; personal?: boolean }) {
+export function PatientsPage({ service, refresh, create, patientId, personal = false, unassigned = false }: { service: PatientService; refresh: () => void | Promise<void>; create: boolean; patientId: string; personal?: boolean; unassigned?: boolean }) {
   const [editor, setEditor] = useState<Patient | 'new' | undefined>(() => create ? 'new' : undefined)
   const [detail, setDetail] = useState<Patient | undefined>(() => patientId ? service.list().find(item => item.id === patientId) : undefined)
   const [search, setSearch] = useState('')
-  const [status, setStatus] = useState('')
+  const [status, setStatus] = useState(unassigned ? 'no' : '')
   const [page, setPage] = useState(0)
+  const [pageSize, setPageSize] = useState(8)
   const [result, setResult] = useState<{ key: string; data?: Awaited<ReturnType<NonNullable<PatientService['search']>>>; error?: string }>()
   const [detailError, setDetailError] = useState('')
   const { notice, pending, run } = useAction(refresh)
-  const key = JSON.stringify([search, status, page])
+  const key = JSON.stringify([search, status, page, pageSize])
   const readPage = service.search
   const readPatient = service.read
   useEffect(() => {
     if (!readPage) return
     let current = true
     const timer = window.setTimeout(() => {
-      void readPage(search, status, page * 8).then(data => {
+      void readPage(search, status, page * pageSize, pageSize).then(data => {
         if (current) setResult({ key, data })
       }).catch((error: unknown) => {
         if (current) setResult({ key, error: error instanceof Error ? error.message : 'Recherche indisponible.' })
       })
     }, 180)
     return () => { current = false; window.clearTimeout(timer) }
-  }, [readPage, search, status, page, key])
+  }, [readPage, search, status, page, key, pageSize])
 
   useEffect(() => {
     if (!patientId || !readPatient) return
@@ -67,17 +69,18 @@ export function PatientsPage({ service, refresh, create, patientId, personal = f
       </div>
       {readPage && !visible && <p role="status">Chargement des dossiers…</p>}
       <Notice value={visible?.error ? { error: true, message: visible.error } : undefined} />
-      {(!readPage || visible?.data) && <DataTable key={key} label="Dossiers administratifs" columns={['Dossier', 'Patient', 'Affectations', 'Actions']} rows={items
-        .map(({ patient, assignments }) => ({ id: patient.id, cells: [patient.id, `${patient.firstName} ${patient.lastName}`,
+      {(!readPage || visible?.data) && <DataTable key={key} label="Dossiers administratifs" serverPaged={Boolean(readPage)} columns={['Patient', 'Affectations', 'Actions']} rows={items
+        .map(({ patient, assignments }) => ({ id: patient.id, cells: [<div><strong>{patient.firstName} {patient.lastName}</strong><br /><Identifier value={patient.id} /></div>,
           <Badge tone={assignments.length ? 'success' : 'neutral'}>{assignments.length ? assignments.map(item => item.label).join(' · ') : 'Sans affectation'}</Badge>,
           <div className={styles.actions}><Button variant="secondary" onClick={() => setDetail(patient)}>Consulter</Button>
             <RowActions label={`Actions pour ${patient.id}`}><Button variant="secondary" onClick={() => setEditor(patient)}>Modifier</Button>
             <a href={`#/assignments?patient=${encodeURIComponent(patient.id)}`}>Affectations</a></RowActions>
           </div>] }))} />}
       {readPage && visible?.data && <div className={styles.pagination}>
+        <PageSize value={pageSize} change={size => { setPageSize(size); setPage(0) }} />
         <Button variant="secondary" disabled={page === 0} onClick={() => setPage(page - 1)}>Précédent</Button>
         <span aria-live="polite">Page {page + 1} · {total} résultats</span>
-        <Button variant="secondary" disabled={(page + 1) * 8 >= total} onClick={() => setPage(page + 1)}>Suivant</Button>
+        <Button variant="secondary" disabled={(page + 1) * pageSize >= total} onClick={() => setPage(page + 1)}>Suivant</Button>
       </div>}
     </Card>
     {editor && <PatientEditor patient={editor} close={() => setEditor(undefined)} pending={pending}

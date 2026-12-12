@@ -18,21 +18,30 @@ export function Field({ label, children }: { label: string; children: ReactNode 
   return <label className={styles.field}>{label}{children}</label>
 }
 
-export function DataTable({ label, columns, rows }: { label: string; columns: string[]; rows: { id: string; cells: ReactNode[] }[] }) {
+export function PageSize({ value, change }: { value: number; change: (size: number) => void }) {
+  return <Field label="Lignes par page"><select value={value} onChange={event => change(Number(event.target.value))}>
+    {[8, 16, 32].map(size => <option key={size}>{size}</option>)}
+  </select></Field>
+}
+
+export function DataTable({ label, columns, rows, serverPaged = false }: {
+  label: string; columns: string[]; rows: { id: string; cells: ReactNode[] }[]; serverPaged?: boolean
+}) {
   const [page, setPage] = useState(0)
-  const length = 8
+  const [length, setLength] = useState(8)
   const last = Math.max(0, Math.ceil(rows.length / length) - 1)
   const current = Math.min(page, last)
   if (!rows.length) return <p className={styles.empty}><Icon name="file" size={17} />Aucun résultat.</p>
   return <>
     <div className={styles.scroll} tabIndex={0} role="region" aria-label={label}>
       <table aria-label={label}><thead><tr>{columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
-        <tbody>{rows.slice(current * length, (current + 1) * length).map(row => <tr key={row.id}>
+        <tbody>{(serverPaged ? rows : rows.slice(current * length, (current + 1) * length)).map(row => <tr key={row.id}>
           {row.cells.map((cell, index) => <td key={columns[index]}>{cell}</td>)}
         </tr>)}</tbody>
       </table>
     </div>
-    {last > 0 && <div className={styles.pagination}>
+    {!serverPaged && rows.length > 8 && <div className={styles.pagination}>
+      <PageSize value={length} change={size => { setLength(size); setPage(0) }} />
       <Button variant="secondary" disabled={current === 0} onClick={() => setPage(current - 1)}>Précédent</Button>
       <span aria-live="polite">Page {current + 1} sur {last + 1} · {rows.length} résultats</span>
       <Button variant="secondary" disabled={current === last} onClick={() => setPage(current + 1)}>Suivant</Button>

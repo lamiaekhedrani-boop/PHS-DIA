@@ -4,7 +4,7 @@ import { Metrics, PageTitle } from '../../components/ui/Workspace'
 import { displayDate } from '../../utils/format'
 import styles from './Dashboard.module.css'
 
-export function AdminDashboard({ service, personal }: { service?: PatientService; personal: boolean }) {
+export function AdminDashboard({ service, personal, loading = false }: { service?: PatientService; personal: boolean; loading?: boolean }) {
   const patients = (service?.list() ?? [])
   const latest = [...patients].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 4)
   const groups = patients.map(patient => ({ patient, assignments: (service?.assignments(patient.id) ?? []) }))
@@ -18,8 +18,10 @@ export function AdminDashboard({ service, personal }: { service?: PatientService
   return <>
     <PageTitle title={personal ? 'Mon tableau de bord administratif' : 'Tableau de bord hospitalier'}
       description={personal ? 'Retrouvez vos dossiers et les dernières mises à jour de leurs affectations.' : 'Suivez les dossiers et les affectations de l’établissement.'} actions={quick} />
+    {loading ? <p role="status">Chargement du tableau de bord…</p> : <>
     <Metrics items={[[personal ? 'Dossiers créés par moi' : 'Dossiers administratifs', service ? patients.length : '—', 'file'],
       ['Patients affectés', service ? assigned : '—', 'users'], ['En attente d’affectation', service ? patients.length - assigned : '—', 'calendar']]} />
+    {service && patients.length > assigned && <p><a href="#/patients?assigned=no">Voir les dossiers sans affectation</a></p>}
     <div className={styles.panels}>
       <Card><div className={styles.heading}><h2>Derniers dossiers créés</h2><a href="#/patients">{personal ? 'Mes dossiers' : 'Tous les dossiers'}</a></div>
         {!service ? <p>Dossiers administratifs indisponibles.</p> : latest.length ? <ul className={styles.recent}>{latest.map(item => <li key={item.id}>
@@ -38,5 +40,6 @@ export function AdminDashboard({ service, personal }: { service?: PatientService
       {!service && <p>Répartition indisponible.</p>}<ul className={styles.distribution}>{services.map(item => <li key={item.id}>
         <span>{item.label}</span><strong>{item.count}</strong><meter aria-label={item.label} min={0} max={Math.max(1, patients.length)} value={item.count} />
       </li>)}</ul></Card>}
+    </>}
   </>
 }

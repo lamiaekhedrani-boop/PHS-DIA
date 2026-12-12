@@ -7,6 +7,13 @@ import styles from './WorkspaceShell.module.css'
 type Link = { href: string; label: string; icon: IconName }
 type Props = { account: { name: string; initials: string; role: string }; navigation: readonly Link[]; current: string; children: ReactNode; demo?: boolean; logout?: () => void }
 
+function NavigationLinks({ links, current, onFollow }: { links: readonly Link[]; current: string; onFollow?: () => void }) {
+  return <nav aria-label="Espace métier">{links.map(link =>
+    <a key={link.href} href={link.href} aria-current={current === link.href ? 'page' : undefined} onClick={onFollow}>
+      <Icon name={link.icon} /><span>{link.label}</span>
+    </a>)}</nav>
+}
+
 export function WorkspaceShell({ account, navigation, current, children, demo = true, logout }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const menu = useRef<HTMLDetailsElement>(null)
@@ -15,6 +22,10 @@ export function WorkspaceShell({ account, navigation, current, children, demo = 
   const followed = useRef(false)
   const [open, setOpen] = useState(false)
   const drawerId = useId()
+  const sidebarId = useId()
+  const [collapsed, setCollapsed] = useState(false)
+  const pageLabel = navigation.find(link => link.href === current)?.label ??
+    ({ '#/records': 'Dossier médical', '#/profile': 'Mon compte', '#/settings': 'Préférences' } as Record<string, string>)[current]
 
   function openDrawer(button: HTMLButtonElement) {
     opener.current = button
@@ -24,12 +35,14 @@ export function WorkspaceShell({ account, navigation, current, children, demo = 
     setOpen(true)
   }
 
-  return <div className={styles.shell}>
+  return <div className={styles.shell} data-collapsed={collapsed}>
     <a className={styles.skip} href="#contenu" onClick={event => { event.preventDefault(); main.current?.focus(); main.current?.scrollIntoView() }}>Aller au contenu principal</a>
     <header className={styles.topbar}>
       <div className={styles.identity}>
-        <button type="button" className={styles.iconButton} aria-label="Ouvrir la navigation" aria-haspopup="dialog" aria-expanded={open} aria-controls={drawerId} onClick={event => openDrawer(event.currentTarget)}><Icon name="menu" /></button>
-        <button type="button" className={styles.brand} aria-label="PHS-DIA, ouvrir la navigation" onClick={event => openDrawer(event.currentTarget)}><span className={styles.mark} aria-hidden="true">+</span> PHS-DIA</button>
+        <button type="button" className={styles.desktopToggle} aria-label={collapsed ? "Déployer la barre latérale" : "Rétracter la barre latérale"} aria-expanded={!collapsed} aria-controls={sidebarId} onClick={() => setCollapsed(value => !value)}><Icon name="menu" /></button>
+        <button type="button" className={`${styles.iconButton} ${styles.mobileToggle}`} aria-label="Ouvrir la navigation" aria-haspopup="dialog" aria-expanded={open} aria-controls={drawerId} onClick={event => openDrawer(event.currentTarget)}><Icon name="menu" /></button>
+        <button type="button" className={`${styles.brand} ${styles.mobileToggle}`} aria-label="PHS-DIA, ouvrir la navigation" onClick={event => openDrawer(event.currentTarget)}><span className={styles.mark} aria-hidden="true">+</span> PHS-DIA</button>
+        <span className={`${styles.brand} ${styles.desktopBrand}`}><span className={styles.mark} aria-hidden="true">+</span>PHS-DIA</span>
       </div>
       <div className={styles.identity}>
         {demo && <span className={styles.demo}>Démo <span>locale</span></span>}
@@ -44,8 +57,8 @@ export function WorkspaceShell({ account, navigation, current, children, demo = 
           <summary aria-label={`Menu du profil, ${account.name}, ${account.role}`}><span className={styles.avatar}>{account.initials}</span><span className={styles.profileName}><strong>{account.name}</strong><small>{account.role}</small></span><Icon name="chevron" size={16} /></summary>
           <div className={styles.profileLinks}>
             <div className={styles.profileAccount}><strong>{account.name}</strong><small>{account.role}</small></div>
-            <a href="#/profile" onClick={() => { if (menu.current) menu.current.open = false }}>Mon profil</a>
-            <a href="#/settings" onClick={() => { if (menu.current) menu.current.open = false }}>Paramètres</a>
+            <a href="#/profile" onClick={() => { if (menu.current) menu.current.open = false }}>{demo ? "Mon profil" : "Mon compte"}</a>
+            <a href="#/settings" onClick={() => { if (menu.current) menu.current.open = false }}>{demo ? "Paramètres" : "Préférences"}</a>
             <a href="#/logout" onClick={event => {
               if (menu.current) menu.current.open = false
               if (logout) {
@@ -83,12 +96,19 @@ export function WorkspaceShell({ account, navigation, current, children, demo = 
         <button className={styles.iconButton} type="button" aria-label="Fermer la navigation" onClick={() => dialog.current?.close()}><Icon name="close" /></button>
       </div>
       <p className={styles.drawerRole}>{account.role}</p>
-      <nav aria-label="Espace métier">{navigation.map(link =>
-        <a key={link.href} href={link.href} aria-current={current === link.href ? 'page' : undefined} onClick={() => {
-          followed.current = true
-          dialog.current?.close()
-        }}><Icon name={link.icon} />{link.label}</a>)}</nav>
+      <NavigationLinks links={navigation} current={current} onFollow={() => { followed.current = true; dialog.current?.close() }} />
     </dialog>
-    <main id="contenu" ref={main} tabIndex={-1} className={styles.main}>{children}</main>
+    <div className={styles.body}>
+      <aside id={sidebarId} className={styles.sidebar}>
+        <p className={styles.drawerRole}>{account.role}</p>
+        <NavigationLinks links={navigation} current={current} />
+      </aside>
+      <main id="contenu" ref={main} tabIndex={-1} className={styles.main}>
+        {pageLabel && current !== '#/dashboard' && <nav className={styles.breadcrumb} aria-label="Fil d’Ariane">
+          <a href="#/dashboard">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">{pageLabel}</span>
+        </nav>}
+        {children}
+      </main>
+    </div>
   </div>
 }

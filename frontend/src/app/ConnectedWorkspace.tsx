@@ -10,7 +10,7 @@ import { DoctorPatientsPage } from '../pages/records/DoctorPatientsPage'
 import { MedicalRecordPage } from '../pages/records/MedicalRecordPage'
 import { AdminDashboard } from '../pages/dashboard/AdminDashboard'
 import { DoctorDashboard } from '../pages/dashboard/DoctorDashboard'
-import { ProfilePage, SettingsPage } from '../pages/profile/ProfilePages'
+import { AccountPage } from '../pages/profile/ProfilePages'
 import { administrativeNavigation, clinicalNavigation, securityNavigation, workspaceLocation } from '../routes/workspace'
 import { useTheme } from './theme/useTheme'
 import { useEffect, useState } from 'react'
@@ -143,7 +143,7 @@ export default function ConnectedWorkspace() {
   const refreshSecurity = async () => setSecurityData(await loadSecurity())
   const dashboard = admin ? <ConnectedDashboard />
     : clinical ? <DoctorDashboard {...(records ? { service: records } : {})} />
-      : <AdminDashboard personal={account.role === 'ASSISTANT'} {...(patients ? { service: patients } : {})} />
+      : <AdminDashboard loading={!patients && !businessError} personal={account.role === 'ASSISTANT'} {...(patients ? { service: patients } : {})} />
   const security = admin ? securityData : undefined
   const user = path.params.get('user') ?? ''
   const alert = path.params.get('alert') ?? ''
@@ -171,16 +171,15 @@ export default function ConnectedWorkspace() {
           setAccounts(await fetchAccounts())
           setAccountsError('')
         }} />
-      </> : path.path === 'profile' ? <ProfilePage account={account} />
-        : path.path === 'settings' ? <SettingsPage {...theme} />
+      </> : (path.path === 'profile' || path.path === 'settings') ? <AccountPage account={account} {...theme} preferencesOnly={path.path === 'settings'} />
         : path.path === 'dashboard' ? dashboard
         : admin && (path.path === 'auth' || path.path === 'audit')
-          ? <ConnectedAudit key={path.path + user} authentication={path.path === 'auth'} user={user} />
-        : admin && path.path === 'alerts' ? <ConnectedAlerts key={alert} initialAlert={alert} />
+          ? <ConnectedAudit key={path.path + user} authentication={path.path === 'auth'} user={user} accounts={accounts ?? []} />
+        : admin && path.path === 'alerts' ? <ConnectedAlerts key={alert} initialAlert={alert} accounts={accounts ?? []} />
         : security && path.path === 'models' ? <ModelsPage service={security} refresh={refreshSecurity} />
         : patients && !admin && !clinical && path.path === 'patients'
           ? <PatientsPage key={path.params.toString()} service={patients} refresh={refreshPatients}
-              create={path.params.get('create') === '1'} patientId={patientId} personal={role === 'ASSISTANT'} />
+              create={path.params.get('create') === '1'} unassigned={path.params.get('assigned') === 'no'} patientId={patientId} personal={role === 'ASSISTANT'} />
         : patients && !admin && !clinical && path.path === 'assignments'
           ? <AssignmentsPage key={patientId} service={patients} refresh={refreshPatients} patientId={patientId} />
         : records && clinical && path.path === 'clinical-patients' ? <DoctorPatientsPage service={records} />

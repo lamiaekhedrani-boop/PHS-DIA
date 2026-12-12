@@ -37,3 +37,24 @@ button.brand, .iconButton, .profile summary { cursor: pointer; }
   .profileAccount { display: grid; gap: .12rem; padding: .55rem .75rem; border-bottom: 1px solid var(--border); font-size: .85rem; }
   .profileAccount small { color: var(--muted); }
 }
+.desktopToggle, .desktopBrand, .sidebar { display: none; }
+.body, .main { min-width: 0; }
+.breadcrumb { display: flex; gap: var(--space-2); align-items: baseline; flex-wrap: wrap; color: var(--muted); margin-bottom: var(--space-4); font-size: var(--text-small); }
+.breadcrumb a { text-decoration-thickness: 1px; text-underline-offset: .18rem; }
+@media (min-width: 64rem) {
+  .desktopBrand { display: flex; }
+  .desktopToggle { display: inline-grid; place-items: center; min-width: var(--control-size); min-height: var(--control-size); border: 0; border-radius: var(--radius); background: transparent; color: var(--text); cursor: pointer; }
+  .desktopToggle:hover { background: var(--surface-subtle); }
+  .mobileToggle { display: none; }
+  .body { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
+  .shell[data-collapsed="true"] .body { grid-template-columns: 4.55rem minmax(0, 1fr); }
+  .main { width: 100%; }
+  .sidebar { display: block; position: sticky; top: 4rem; height: calc(100dvh - 4rem); background: var(--surface); border-inline-end: 1px solid var(--border); padding: var(--space-3); overflow-y: auto; }
+  .sidebar nav { display: grid; gap: .3rem; }
+  .sidebar nav a { display: flex; align-items: center; gap: .7rem; padding: .65rem; border-radius: var(--radius); color: var(--text); text-decoration: none; font-size: var(--text-small); }
+  .sidebar nav svg { flex: none; }
+  .sidebar nav a:hover { background: var(--surface-subtle); }
+  .sidebar nav a[aria-current="page"] { background: var(--selected); color: var(--action); font-weight: 700; }
+  .shell[data-collapsed="true"] .sidebar nav span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+  .shell[data-collapsed="true"] .sidebar .drawerRole { display: none; }
+}

@@ -17,8 +17,8 @@ export async function loadPatients(includeDirectory = true): Promise<PatientServ
   return {
     list: () => patients,
     read: id => request<Patient>(`/patients/${encodeURIComponent(id)}`),
-    async search(search, status, offset) {
-      const params = new URLSearchParams({ paged: 'true', limit: '8', offset: String(offset), search })
+    async search(search, status, offset, limit) {
+      const params = new URLSearchParams({ paged: 'true', limit: String(limit), offset: String(offset), search })
       if (status) params.set('assigned', String(status === 'yes'))
       const { items, total } = await request<{items: Patient[]; total: number}>(`/patients?${params}`)
       return {
