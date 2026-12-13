@@ -1,0 +1,35 @@
+{
+  "source": "/home/monol/Projets/PHS-DIA/experiments/ml/data/train.csv",
+  "source_sha256": "7539b2a9ad015f829f780fb80551605450babb31f303338de88e7d8bf5bdefee",
+  "study": "S1 — validation scientifique événementielle",
+  "source_code_commit": "5f9e1b7",
+  "source_status": "dataset local ignoré; provenance et paramètres corroborés par le manifeste S1",
+  "panel": "train",
+  "seed": 201,
+  "feature_contract": "auth-10m-v1",
+  "columns": [
+    "failures",
+    "attempts",
+    "hour",
+    "unusual_ip",
+    "is_anomaly"
+  ],
+  "rows": 3240,
+  "class_counts": {
+    "0": 2825,
+    "1": 415
+  },
+  "users": 80,
+  "period_min": "2025-01-01 00:18:38+00:00",
+  "period_max": "2025-01-14 23:08:13+00:00",
+  "operation": "Projection des cinq colonnes existantes, ordre/lignes/valeurs/labels inchangés; aucune génération, recalcul, sampling ou entraînement.",
+  "target": "docs/demonstration/fixtures/DEMO-S1-auth10m.csv",
+  "target_sha256": "c73dbd7d318b259aefe45d71371baafc7fde3adf8fd076f57322886a6ac625f7",
+  "target_bytes": 34907,
+  "limitations": [
+    "Synthétique S1; aucun label réel de compromission",
+    "Aucune performance ni aptitude hospitalière garantie",
+    "Ne contient pas de timestamps ou identifiants permettant un split temporel/groupé dans l’import applicatif",
+    "Ne sert pas de benchmark final; seul le panel train est projeté"
+  ]
+}

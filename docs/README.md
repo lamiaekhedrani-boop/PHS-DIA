@@ -22,7 +22,17 @@ La livraison applicative validée est `50ad8e1` : révision locale `phs-dia-dev-
 - [Catalogue UML et reproduction locale](design/README.md), [dictionnaire](design/DATA_DICTIONARY.md), [fiches UC](design/USE_CASES.md) et [décisions/écarts](design/DECISIONS_ET_ECARTS.md).
 - [Validation documentaire](DESIGN_DOCUMENTATION_VALIDATION.md).
 
-Les éditions v2.0 sont soumises à validation documentaire, sans changement du produit. Les v1.0 restent intactes et les exigences incomplètes ne sont pas supprimées.
+La production documentaire des éditions v2.0 a été acceptée au commit `fd70300`, sans changement du produit. Les sept propositions de conception restent en attente d’arbitrage explicite. Les v1.0 restent intactes et les exigences incomplètes ne sont pas supprimées.
+
+## Guide utilisateur et démonstration — Lot8D
+
+- [Guide utilisateur](GUIDE_UTILISATEUR.md) et [PDF](GUIDE_UTILISATEUR.pdf) : connexion/MFA, quatre rôles, droits, erreurs et captures du design validé.
+- [Démonstration principale et secours](GUIDE_DEMONSTRATION.md), préparée sans exécution sur la pile.
+- [Cycle ML manuel](GUIDE_ACTIVATION_ML.md), avec un CSV léger issu du train synthétique existant; aucun entraînement ou activation effectués.
+- [Sept propositions à valider](DECISIONS_A_VALIDER.md), toutes en attente de décision explicite.
+- [Supports/provenance et reproduction](demonstration/README.md), [rapport de validation](USER_DOCUMENTATION_VALIDATION.md).
+
+Les captures sont historiques et identifiées; l’état permanent validé reste sans modèle actif jusqu’à une éventuelle manipulation explicite ultérieure par l’utilisatrice. Le scénario n’est pas une nouvelle recette réussie.
 
 ## Références et preuves
 
@@ -47,4 +57,4 @@ Ces rapports sont des preuves datées. Les ports de recette, anciens worktrees t
 
 Le [protocole d’évaluation applicatif](ML_EVALUATION_PROTOCOL.md), l’[état initial ML](ML_SECURITY_BASELINE.md), le [guide historique ML/sécurité](ML_SECURITY_TECHNICAL_GUIDE.md) et les [notebooks](notebooks/) sont conservés. Le guide historique contient des conventions remplacées, notamment l’ancienne règle nocturne. Le contrat actuel et ses limites sont décrits dans les guides d’architecture et sécurité.
 
-Les études `experiment/ml-*` et leurs artefacts restent dans le dépôt/worktree expérimental voisin. Aucun dataset, modèle ou résultat n’a été déplacé ou fusionné pendant le Lot8A. Les UML et éditions v2.0 ont été produits au Lot8B. Le Lot8C consolide désormais le parcours scientifique dans le [dossier ML](ml_scientific/README.md), avec [document autonome](ml_scientific/ML_SCIENTIFIC_STUDY.md), [PDF](ml_scientific/ML_SCIENTIFIC_STUDY.pdf), [synthèse pour la soutenance](ml_scientific/SYNTHESIS.md), [index des preuves](ml_scientific/EVIDENCE_INDEX.md) et [validation documentaire](ML_DOCUMENTATION_VALIDATION.md). Les branches et fichiers expérimentaux restent inchangés; seuls des instantanés légers vérifiés sont ajoutés ici. Le guide utilisateur et la démonstration restent à produire dans les lots suivants. Les sept propositions de conception du Lot8B restent en attente de validation explicite.
+Les études `experiment/ml-*` et leurs artefacts restent dans le dépôt/worktree expérimental voisin. Aucun dataset, modèle ou résultat n’a été déplacé ou fusionné pendant le Lot8A. Les UML et éditions v2.0 ont été produits au Lot8B. Le Lot8C consolide désormais le parcours scientifique dans le [dossier ML](ml_scientific/README.md), avec [document autonome](ml_scientific/ML_SCIENTIFIC_STUDY.md), [PDF](ml_scientific/ML_SCIENTIFIC_STUDY.pdf), [synthèse pour la soutenance](ml_scientific/SYNTHESIS.md), [index des preuves](ml_scientific/EVIDENCE_INDEX.md) et [validation documentaire](ML_DOCUMENTATION_VALIDATION.md). Les branches et fichiers expérimentaux restent inchangés; seuls des instantanés légers vérifiés sont ajoutés ici. Le guide utilisateur et le scénario sont disponibles au Lot8D; leur déroulement live reste à effectuer personnellement. Les sept propositions de conception du Lot8B restent en attente de validation explicite.

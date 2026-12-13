@@ -86,7 +86,7 @@ Reprise après validation de la production documentaire Lot8B au commit `fd70300
 - [x] Contrôles : 222 instantanés; 1 532 enregistrements de matrices/métriques sans divergence; 304 cellules d’agrégats CV concordantes; 41 panels documentés. AP/AUC restent des valeurs enregistrées lorsqu’aucun score n’est disponible.
 - [x] Liens et secrets contrôlés; rendu PDF local, aucune requête HTTP du navigateur. Voir [rapport de validation](docs/ML_DOCUMENTATION_VALIDATION.md) et résultats machine.
 - [x] Aucun entraînement, notebook, téléchargement de dataset, transfert de modèle, modification applicative, opération Docker ou modification de la pile permanente. Aucun push/merge.
-- [ ] Validation documentaire utilisatrice du Lot8C avant Lot8D.
+- [x] Lot8C validé explicitement par l’utilisatrice au commit `334f0d7`; Lot8D autorisé.
 
 ### Preuves manquantes et reprise
 
@@ -97,3 +97,31 @@ Le guide utilisateur, la démonstration, les captures finales et les décisions 
 ### Finalisation du Lot8C sous contrainte de crédits
 
 Les contrôles numériques déjà réussis ne sont pas relancés. Inspection visuelle du PDF effectuée; correction de deux formules Markdown de cardinalité puis régénération du PDF. Six empreintes de sources figées S4 concordantes. Livrables cohérents préparés pour un commit local documentaire; limites conservées dans ML_DOCUMENTATION_VALIDATION.md. Aucun Lot8D commencé. La prochaine étape est la validation utilisatrice; aucun entraînement ni opération sur la pile n’est nécessaire pour reprendre la documentation.
+
+## Lot8D — guide utilisateur et démonstration
+
+Reprise sur `feat/application-finalization`, commit `334f0d7`, worktree initial propre. AGENTS, checkpoint, spécifications v1 et sources des parcours connectés relus. Les anciennes cases non cochées ci-dessus décrivent leur date de rédaction; cette section constitue le dernier état documentaire.
+
+- [x] [Guide utilisateur](docs/GUIDE_UTILISATEUR.md) et [PDF](docs/GUIDE_UTILISATEUR.pdf) : fonctions communes et quatre rôles, restrictions/erreurs, captures existantes du design validé.
+- [x] [Scénario principal et secours](docs/GUIDE_DEMONSTRATION.md) : parcours académique, données fictives et preuve de refus; scénario préparé mais non exécuté dans ce lot.
+- [x] [Guide ML manuel](docs/GUIDE_ACTIVATION_ML.md) : chemin exact du fichier synthétique compatible, import, fitting, évaluation, décision et limites de vérification des scores.
+- [x] [CSV prêt](docs/demonstration/fixtures/DEMO-S1-auth10m.csv) et provenance : projection de cinq colonnes du train S1 existant,3 240 lignes/34 907 octets, sans génération ni changement des valeurs. Source expérimentale conservée.
+- [x] [Sept arbitrages](docs/DECISIONS_A_VALIDER.md) extraits de P-01..P-07; recommandations distinctes des décisions, toutes encore en attente.
+- [x] [Rapport documentaire](docs/USER_DOCUMENTATION_VALIDATION.md), supports, outils de rendu/validation et index actualisés.
+- [ ] Validation utilisatrice du Lot8D avant Lot8E.
+
+### Contraintes et reprise
+
+Aucune fonctionnalité modifiée. Aucun appel à la pile, connexion, entraînement/inférence/activation, téléchargement de dataset, démarrage/arrêt Docker, modification de compte/volume ou nouveau scénario de recette exécuté. L’application permanente n’est pas requalifiée par cette documentation. Les états/versions des captures Lot6B isolées sont historiques, en particulier le modèle de test v3. La pile permanente de référence reste sans actif selon le Lot7.
+
+Le PDF est rendu localement avec HTTP bloqué. L’environnement Markdown temporaire précédent avait disparu; un environnement documentaire léger a été reconstitué sous `/tmp/phs-user-docs-venv` à partir du paquet en cache, sans installation globale. Reproduction et résultats dans les [supports](docs/demonstration/README.md). Aucun push/merge; seuls les documents, outils et supports légers sont retenus pour le commit local.
+
+### Éléments restant manuels ou ouverts
+
+La présentatrice doit constater les comptes disponibles, dérouler la démonstration et, si elle le décide, réaliser elle-même l’entraînement et l’activation décrits. Ne pas préremplir ces résultats comme réussis. Aucune capture sûre de QR/TOTP ou changement de mot de passe n’est fabriquée. Les sept propositions, limites ML, sécurité/performance résiduelles et besoins de livraison Git restent distincts de l’acceptation des guides. Ne pas commencer le Lot8E sans autorisation.
+
+### Contrôles et livraison Lot8D
+
+Contrôle documentaire final : 159 liens locaux sans cible absente, sept propositions exactes et en attente, 28 libellés d’interface vérifiés, 14 captures existantes inchangées. CSV de démonstration conforme et identique aux cinq colonnes de sa source S1; aucun entraînement lancé. PDF utilisateur de 15 pages, quatre figures chargées, aucun appel HTTP, texte sélectionnable et pages représentatives relues. Cinq valeurs secrètes comparées sans occurrence; aucune clé privée/JWT complet. Syntaxe des outils et bloc de reproduction contrôlés. Les deux différences de guillemets et le lien de résultat initialement absent ont été corrigés avant livraison.
+
+Les livrables sont enregistrés dans un commit local documentaire après contrôle de l’index, sans push/merge. La référence exacte est consultable dans Git. Le prochain travail attend l’autorisation explicite du Lot8E; la démonstration/activation restent personnelles et futures.
