@@ -108,7 +108,7 @@ Reprise sur `feat/application-finalization`, commit `334f0d7`, worktree initial 
 - [x] [CSV prêt](docs/demonstration/fixtures/DEMO-S1-auth10m.csv) et provenance : projection de cinq colonnes du train S1 existant,3 240 lignes/34 907 octets, sans génération ni changement des valeurs. Source expérimentale conservée.
 - [x] [Sept arbitrages](docs/DECISIONS_A_VALIDER.md) extraits de P-01..P-07; recommandations distinctes des décisions, toutes encore en attente.
 - [x] [Rapport documentaire](docs/USER_DOCUMENTATION_VALIDATION.md), supports, outils de rendu/validation et index actualisés.
-- [ ] Validation utilisatrice du Lot8D avant Lot8E.
+- [x] Lot8D validé explicitement par l’utilisatrice au commit `7f507de`; Lot8E autorisé.
 
 ### Contraintes et reprise
 
@@ -125,3 +125,33 @@ La présentatrice doit constater les comptes disponibles, dérouler la démonstr
 Contrôle documentaire final : 159 liens locaux sans cible absente, sept propositions exactes et en attente, 28 libellés d’interface vérifiés, 14 captures existantes inchangées. CSV de démonstration conforme et identique aux cinq colonnes de sa source S1; aucun entraînement lancé. PDF utilisateur de 15 pages, quatre figures chargées, aucun appel HTTP, texte sélectionnable et pages représentatives relues. Cinq valeurs secrètes comparées sans occurrence; aucune clé privée/JWT complet. Syntaxe des outils et bloc de reproduction contrôlés. Les deux différences de guillemets et le lien de résultat initialement absent ont été corrigés avant livraison.
 
 Les livrables sont enregistrés dans un commit local documentaire après contrôle de l’index, sans push/merge. La référence exacte est consultable dans Git. Le prochain travail attend l’autorisation explicite du Lot8E; la démonstration/activation restent personnelles et futures.
+
+## Lot8E — préparation finale de livraison
+
+Départ `7f507de`, branche `feat/application-finalization`, arbre initial propre. Les sections/cases antérieures conservent l’état à leur date de rédaction; cette section est le dernier bilan documentaire. Le code applicatif frontend/backend/infra/Compose est inchangé depuis la recette permanente `50ad8e1`.
+
+### Terminé
+
+- [x] [FINAL_PROJECT_REPORT](docs/FINAL_PROJECT_REPORT.md), [RELEASE_CHECKLIST](docs/RELEASE_CHECKLIST.md), [RELEASE_NOTES](docs/RELEASE_NOTES.md), [PULL_REQUEST_FINAL](docs/PULL_REQUEST_FINAL.md).
+- [x] [Inventaire](docs/release/INVENTORY.md) de 26 groupes de livrables et [conformité](docs/release/CONFORMITY.md) : 53 EF (46 satisfaites dans leur périmètre local, six partielles, un écart accepté), 18 ENF, 16 EI, cinq EA; pas de conformité totale.
+- [x] Audit local des 1 328 objets Git accessibles au point7f507de : 807 blobs/16 247 754 octets, six PDF et 40 messages de commit. Zéro secret confirmé; dix littéraux triés comme politiques/protocole/références de variables. Aucun blob≥1 Mio, backup sensible, modèle binaire ou temporaire suivi détecté. Méthode et limites documentées.
+- [x] GitHub consulté en lecture seule : dépôt privé, main distant observé égal au main local 8bbfdba, PR nº4 frontend encore ouverte, nº1–3 fusionnées. Aucun fetch, push, merge, rebase ou changement distant.
+- [x] Ancêtre main confirmé; 28 commits applicatifs avant le commit de ce lot, sans merge; aucun commit scientifique 5f9e1b7/9b61c56/29c627c/1efe6a4 dans l’ascendance applicative.
+- [x] `.gitignore` renforcé pour backups/dumps/archives/modèles/données expérimentales et sorties temporaires sans modifier les fichiers existants.
+- [x] [Audit initial](docs/APPLICATION_STATUS.md) retrouvé et copié à l’identique, original non suivi préservé; FRONTEND_REVIEW.md reste manquant et n’est pas reconstitué.
+- [x] README et index actualisés. Liens actuels et références contrôlés;18 liens absents d’archives scientifiques sont signalés et conservés à l’identique.
+- [x] Preuves expérimentales et 35 fichiers non suivis protégés par comparaison au relevé initial du Lot8E; six références scientifiques préservées.
+
+### En attente d’intervention
+
+- [ ] Validation de cette livraison locale et autorisation explicite avant publication GitHub.
+- [ ] Choix du traitement de la PR nº4 et revue de la future PR finale; aucune fermeture/fusion automatique.
+- [ ] Arbitrages individuels P-01..P-07; aucune proposition approuvée dans ce lot.
+- [ ] Démonstration personnelle et éventuel cycle ML manuel. CSV exact : `/home/monol/Projets/PHS-DIA-app/docs/demonstration/fixtures/DEMO-S1-auth10m.csv`.
+- [ ] Avant toute extension : IAM durable/TLS/HIGH, cohérence IAM/PostgreSQL, qualification ENF et licence/modalité de diffusion à décider.
+
+L’absence de modèle ML actif, les sept propositions ouvertes, performances à 100 000 événements non entièrement qualifiées, vulnérabilités/JVM provisoire et déploiement local restent explicites. Aucun test applicatif, nouvelle expérimentation, entraînement ou opération Docker/permanente n’a été exécuté. Les commandes futures Git sont seulement documentées et suspendues à l’autorisation. Les preuves machine et outils d’audit sont dans docs/release et tools/release; commit local après contrôle des fichiers, de l’index et de la confidentialité.
+
+### Résultat final des contrôles Lot8E
+
+1 553 liens locaux examinés, aucun lien/ancres actuels manquants;18 cibles absentes uniquement dans les archives scientifiques intouchées. Les26 groupes de livrables et les statuts53 EF/18 ENF/16 EI/5 EA sont cohérents, neuf migrations jusqu’à0009_security_views. Vingt-deux sondes.gitignore conformes. Vingt-cinq fichiers texte contrôlés sans occurrence des cinq valeurs secrètes comparées, aucune clé privée/JWT. Six blocs de commandes analysés sans exécution de publication. Préservation différentielle des35 fichiers non suivis et six références expérimentales réussie. Aucune nouvelle recette applicative. Diff/index/whitespace relus avant commit; la référence finale figure dans Git et le bilan de conversation. Autorisation GitHub toujours attendue.

@@ -1,0 +1,184 @@
+[
+  {
+    "deliverable": "Frontend connecté",
+    "path": "frontend/src/",
+    "version": "50ad8e1, inchangé depuis la recette; paquet0.0.0",
+    "status": "Livré et recetté localement",
+    "limit": "React19.3.1, TS6.0.3, Vite8.3.8, keycloak-js26.2.5; pas de version semver de livraison inventée"
+  },
+  {
+    "deliverable": "Backend modulaire",
+    "path": "backend/app/",
+    "version": "50ad8e1, inchangé depuis la recette",
+    "status": "Livré et recetté localement",
+    "limit": "FastAPI0.135.1, SQLAlchemy2.0.48, Scikit-learn1.8.0; règles et autorisations conservées"
+  },
+  {
+    "deliverable": "Docker et Nginx",
+    "path": "compose.yaml",
+    "version": "Révision déployée phs-dia-dev-7b2, overlay requis",
+    "status": "Configuration/procédure livrées",
+    "limit": "Compose générique reste26.6.4; ne pas l’utiliser seul pour le permanent"
+  },
+  {
+    "deliverable": "Overlay permanent",
+    "path": "infra/deploy/compose.permanent.yaml",
+    "version": "50ad8e1",
+    "status": "Déployé selon Lot7B; non redémarré au Lot8E",
+    "limit": "Keycloak26.8.2, imagesbackend/frontend lot7b-7ee8fc9, volume externe et proxy de confiance"
+  },
+  {
+    "deliverable": "Realm et thème Keycloak",
+    "path": "infra/keycloak/",
+    "version": "Thème1a6f028; serveur26.8.2 selon recette",
+    "status": "Livré et testé en recette",
+    "limit": "Realm existant conservé; export initial ne reconfigure pas automatiquement un realm déjà importé"
+  },
+  {
+    "deliverable": "Migrations PostgreSQL",
+    "path": "backend/migrations/versions/",
+    "version": "0001→0009_security_views",
+    "status": "Appliquées/vérifiées au Lot7B",
+    "limit": "Neuf migrations; pas de migration nouvelle ni lecture de base au Lot8E"
+  },
+  {
+    "deliverable": "Tests backend",
+    "path": "backend/tests/",
+    "version": "Sources50ad8e1",
+    "status": "Disponibles; 22 tests passés au contrôle final Lot7",
+    "limit": "Certains tests font un fitting; ne pas lancer globalement sur le permanent"
+  },
+  {
+    "deliverable": "Tests frontend/Chromium",
+    "path": "frontend/tests/",
+    "version": "Sources50ad8e1",
+    "status": "11 tests passés au Lot7; parcours connectés historiques",
+    "limit": "Scénarios sous frontend/integration; pas de relance au Lot8E"
+  },
+  {
+    "deliverable": "CI GitHub",
+    "path": ".github/workflows/frontend-ci.yml",
+    "version": "Workflow frontend existant",
+    "status": "Versionné; pas de CI distante de la livraison non poussée",
+    "limit": "Aucune CI backend nouvelle revendiquée"
+  },
+  {
+    "deliverable": "SRS initial",
+    "path": "docs/specifications/SRS_PHS-DIA_v1.0.pdf",
+    "version": "v1.0",
+    "status": "Conservé intact",
+    "limit": "53 exigences initiales non effacées"
+  },
+  {
+    "deliverable": "SDD initial",
+    "path": "docs/specifications/SDD_PHS-DIA_v1.0.pdf",
+    "version": "v1.0",
+    "status": "Conservé intact",
+    "limit": "Conception historique distincte du réalisé"
+  },
+  {
+    "deliverable": "SRS actualisé",
+    "path": "docs/specifications/SRS_PHS-DIA_v2.0.md",
+    "version": "v2.0, fd70300",
+    "status": "Production documentaire acceptée",
+    "limit": "PDF34 pages et JSON sources; propositions non approuvées"
+  },
+  {
+    "deliverable": "SDD actualisé",
+    "path": "docs/specifications/SDD_PHS-DIA_v2.0.md",
+    "version": "v2.0, fd70300",
+    "status": "Production documentaire acceptée",
+    "limit": "PDF38 pages, décisions D-01..D-13/P-01..P-07"
+  },
+  {
+    "deliverable": "UML et données",
+    "path": "docs/design/README.md",
+    "version": "fd70300",
+    "status": "28 PlantUML/SVG vérifiés au Lot8B",
+    "limit": "Classes, ERD, séquences, composants, déploiement, activités/états; dictionnaire9 tables/69 colonnes"
+  },
+  {
+    "deliverable": "Guides techniques",
+    "path": "docs/guides/",
+    "version": "5073aec",
+    "status": "Six guides livrés/validés documentairement",
+    "limit": "Installation, architecture, API, sécurité, maintenance et développement/tests"
+  },
+  {
+    "deliverable": "Utilisateur",
+    "path": "docs/GUIDE_UTILISATEUR.md",
+    "version": "7f507de",
+    "status": "Guide/PDF15 pages validés au Lot8D",
+    "limit": "Quatre rôles; captures historiques identifiées"
+  },
+  {
+    "deliverable": "ML scientifique",
+    "path": "docs/ml_scientific/README.md",
+    "version": "334f0d7",
+    "status": "Dossier/PDF51 pages validés au Lot8C",
+    "limit": "Six études, 222 preuves légères, 26 notebooks archivés; aucune reproduction des entraînements"
+  },
+  {
+    "deliverable": "Démonstration",
+    "path": "docs/GUIDE_DEMONSTRATION.md",
+    "version": "7f507de",
+    "status": "Scénarios principal/secours prêts",
+    "limit": "Exécution personnelle restant à effectuer"
+  },
+  {
+    "deliverable": "Cycle ML manuel",
+    "path": "docs/GUIDE_ACTIVATION_ML.md",
+    "version": "7f507de",
+    "status": "Procédure prête; non exécutée",
+    "limit": "CSV34907 octets, projection S1 existant; aucun modèle actif permanent"
+  },
+  {
+    "deliverable": "Décisions ouvertes",
+    "path": "docs/DECISIONS_A_VALIDER.md",
+    "version": "7f507de",
+    "status": "Sept propositions en attente",
+    "limit": "Aucune acceptation automatique au Lot8E"
+  },
+  {
+    "deliverable": "Audit initial",
+    "path": "docs/APPLICATION_STATUS.md",
+    "version": "Rapport10/12/2026, copie documentaire Lot8E",
+    "status": "Source locale retrouvée et préservée à l’identique",
+    "limit": "Original non suivi conservé dans le worktree expérimental; pas de FRONTEND_REVIEW retrouvé"
+  },
+  {
+    "deliverable": "Sécurité",
+    "path": "docs/SECURITY_VALIDATION.md",
+    "version": "Lot5, e9532d0",
+    "status": "Preuve historique complétée par Lots6/7/7B",
+    "limit": "Restauration du checkpoint revalidée ensuite; risques résiduels maintenus"
+  },
+  {
+    "deliverable": "Recette finale isolée",
+    "path": "docs/FINAL_ACCEPTANCE_REPORT.md",
+    "version": "e6471ee",
+    "status": "Preuve historique, avant mise à jour permanente",
+    "limit": "Ne pas lire ses demandes d’autorisation comme encore ouvertes après Lot7B"
+  },
+  {
+    "deliverable": "Recette permanente",
+    "path": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+    "version": "50ad8e1",
+    "status": "Validée par l’utilisatrice",
+    "limit": "État au12/12/2026; pas de requalification au Lot8E"
+  },
+  {
+    "deliverable": "Sauvegarde/restauration",
+    "path": "docs/guides/MAINTENANCE.md",
+    "version": "5073aec, fondé Lot7B",
+    "status": "Procédures et restauration de contrôle documentées",
+    "limit": "Sauvegardes privées horsGit; sauvegarde postmigration non restaurée lors de ce lot"
+  },
+  {
+    "deliverable": "Suivi/traçabilité",
+    "path": "docs/TRACABILITE.md",
+    "version": "Lots1–8, preuves datées",
+    "status": "Conservés; synthèse actuelle dans rapport final",
+    "limit": "Statuts locaux ne sont pas certification hospitalière"
+  }
+]

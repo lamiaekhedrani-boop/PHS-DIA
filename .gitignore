@@ -26,3 +26,26 @@ id_ed25519
 *.swp
 *.swo
 *~
+
+# Livraison : sauvegardes locales, archives et modèles entraînés hors Git.
+/backups/
+/backup/
+/recovery/
+/PHS-DIA-recovery/
+*.dump
+*.pgdump
+*.sql.gz
+*.tgz
+*.tar
+*.tar.gz
+*.tar.zst
+*.zip
+*.7z
+*.pkl
+*.joblib
+*.csv.gz
+/experiments/ml/**/data/
+/experiments/ml/**/artifacts/
+.ipynb_checkpoints/
+/frontend/playwright-report/
+/frontend/test-results/

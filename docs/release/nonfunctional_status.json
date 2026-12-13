@@ -1,0 +1,236 @@
+[
+  {
+    "id": "EI-01",
+    "requirement": "Le système doit fournir une page de connexion redirigeant vers Keycloak.",
+    "priority": "M",
+    "status": "Satisfaite dans les cas locaux cités; pas de nouvelle preuve Lot8B"
+  },
+  {
+    "id": "EI-02",
+    "requirement": "Le système doit fournir un tableau de bord Admin système avec indicateurs de sécurité et liste d'alertes.",
+    "priority": "M",
+    "status": "Satisfaite dans les cas locaux cités; pas de nouvelle preuve Lot8B"
+  },
+  {
+    "id": "EI-03",
+    "requirement": "Le système doit fournir un écran de gestion des comptes et rôles pour l'Admin système.",
+    "priority": "M",
+    "status": "Satisfaite dans les cas locaux cités; pas de nouvelle preuve Lot8B"
+  },
+  {
+    "id": "EI-04",
+    "requirement": "Le système doit fournir un écran de consultation des logs d'authentification et de traçabilité.",
+    "priority": "M",
+    "status": "Satisfaite dans les cas locaux cités; pas de nouvelle preuve Lot8B"
+  },
+  {
+    "id": "EI-05",
+    "requirement": "Le système doit fournir un écran de gestion des patients pour l'Admin hospitalier et l'Assistant.",
+    "priority": "M",
+    "status": "Satisfaite dans les cas locaux cités; pas de nouvelle preuve Lot8B"
+  },
+  {
+    "id": "EI-06",
+    "requirement": "Le système doit fournir un écran de gestion des affectations.",
+    "priority": "M",
+    "status": "Satisfaite dans les cas locaux cités; pas de nouvelle preuve Lot8B"
+  },
+  {
+    "id": "EI-07",
+    "requirement": "Le système doit fournir un écran de consultation du dossier médical pour le Médecin.",
+    "priority": "M",
+    "status": "Satisfaite dans les cas locaux cités; pas de nouvelle preuve Lot8B"
+  },
+  {
+    "id": "EI-08",
+    "requirement": "Le système doit fournir un écran d'import de dataset et de suivi du réentraînement pour l'Admin système.",
+    "priority": "M",
+    "status": "Satisfaite dans les cas locaux cités; pas de nouvelle preuve Lot8B"
+  },
+  {
+    "id": "EI-09",
+    "requirement": "L'interface doit être en français.",
+    "priority": "M",
+    "status": "Satisfaite dans les cas locaux cités; pas de nouvelle preuve Lot8B"
+  },
+  {
+    "id": "EI-10",
+    "requirement": "Le système doit s'interfacer avec Keycloak via OIDC (authentification) et Admin API (gestion comptes, événements).",
+    "priority": "M",
+    "status": "Satisfaite dans les cas locaux cités; pas de nouvelle preuve Lot8B"
+  },
+  {
+    "id": "EI-11",
+    "requirement": "Le système doit exposer une API REST documentée (OpenAPI/Swagger).",
+    "priority": "M",
+    "status": "Partielle : schéma OpenAPI présent, Swagger/ReDoc désactivés"
+  },
+  {
+    "id": "EI-12",
+    "requirement": "Le système doit persister les données dans PostgreSQL.",
+    "priority": "M",
+    "status": "Satisfaite dans les cas locaux cités; pas de nouvelle preuve Lot8B"
+  },
+  {
+    "id": "EI-13",
+    "requirement": "Le système doit intégrer un module ML en Python (Scikit-learn) pour l'entraînement et l'inférence.",
+    "priority": "M",
+    "status": "Satisfaite dans les cas locaux cités; pas de nouvelle preuve Lot8B"
+  },
+  {
+    "id": "EI-14",
+    "requirement": "Toutes les communications client-serveur doivent utiliser HTTPS.",
+    "priority": "M",
+    "status": "Non satisfaite sur HTTP local; obligation conservée"
+  },
+  {
+    "id": "EI-15",
+    "requirement": "Les échanges API doivent utiliser le format JSON.",
+    "priority": "M",
+    "status": "Satisfaite dans les cas locaux cités; pas de nouvelle preuve Lot8B"
+  },
+  {
+    "id": "EI-16",
+    "requirement": "Les jetons doivent être transmis via l'en-tête Authorization: Bearer.",
+    "priority": "M",
+    "status": "Satisfaite dans les cas locaux cités; pas de nouvelle preuve Lot8B"
+  },
+  {
+    "id": "ENF-01",
+    "requirement": "Le système doit afficher les tableaux de bord en moins de 2 secondes pour un volume de 100 000 logs.",
+    "priority": "S",
+    "status": "Non vérifiée à 100000 logs / rendu complet"
+  },
+  {
+    "id": "ENF-02",
+    "requirement": "L'API doit répondre en moins de 500 ms pour les requêtes CRUD simples.",
+    "priority": "S",
+    "status": "Partielle, quelques lectures locales seulement"
+  },
+  {
+    "id": "ENF-03",
+    "requirement": "L'analyse batch des logs doit s'exécuter en moins de 5 minutes pour 100 000 événements.",
+    "priority": "S",
+    "status": "Partielle : règles 100000 en 169,33s; batch ML complet non qualifié"
+  },
+  {
+    "id": "ENF-04",
+    "requirement": "Les mots de passe doivent être gérés et hashés par Keycloak (aucun stockage en clair côté application).",
+    "priority": "M",
+    "status": "Satisfaite localement : Keycloak"
+  },
+  {
+    "id": "ENF-05",
+    "requirement": "Les JWT doivent être validés (signature, expiration, audience) à chaque requête.",
+    "priority": "M",
+    "status": "Satisfaite dans les cas testés, incluant introspection"
+  },
+  {
+    "id": "ENF-06",
+    "requirement": "Les secrets (clés, identifiants BDD) doivent être externalisés (variables d'environnement ou gestionnaire de secrets).",
+    "priority": "M",
+    "status": "Partielle : fichiers externalisés, pas de coffre éprouvé"
+  },
+  {
+    "id": "ENF-07",
+    "requirement": "Le système doit être protégé contre les vulnérabilités OWASP Top 10 (injection, XSS, CSRF, contrôle d'accès cassé).",
+    "priority": "M",
+    "status": "Partielle : protections et HIGH résiduels"
+  },
+  {
+    "id": "ENF-08",
+    "requirement": "Les logs de traçabilité métier doivent être protégés contre la modification non autorisée.",
+    "priority": "S",
+    "status": "Partielle : protections SQL contournables par privilèges DDL"
+  },
+  {
+    "id": "ENF-09",
+    "requirement": "Le système doit appliquer le principe du moindre privilège pour chaque rôle.",
+    "priority": "M",
+    "status": "Satisfaite pour la matrice recettée"
+  },
+  {
+    "id": "ENF-10",
+    "requirement": "Le dataset d'entraînement du modèle doit être synthétique (aucune donnée patient réelle).",
+    "priority": "M",
+    "status": "Satisfaite sur les datasets contrôlés, origine future à vérifier"
+  },
+  {
+    "id": "ENF-11",
+    "requirement": "Le système doit exposer un endpoint /health retournant l'état des composants.",
+    "priority": "S",
+    "status": "Satisfaite : DB et JWKS, sans promettre tous les sous-systèmes"
+  },
+  {
+    "id": "ENF-12",
+    "requirement": "Le système doit redémarrer proprement via Docker Compose sans perte de données.",
+    "priority": "M",
+    "status": "Satisfaite sur la révision permanente recettée"
+  },
+  {
+    "id": "ENF-13",
+    "requirement": "L'interface doit être utilisable sans formation préalable pour un utilisateur familier d'un navigateur.",
+    "priority": "S",
+    "status": "Partielle : revue UI sans mesure normative d’utilisabilité"
+  },
+  {
+    "id": "ENF-14",
+    "requirement": "Les messages d'erreur doivent être explicites et en français.",
+    "priority": "M",
+    "status": "Partielle : API métier en français, erreurs proxy/IAM non exhaustives"
+  },
+  {
+    "id": "ENF-15",
+    "requirement": "Le code doit être organisé en modules à faible couplage (frontend, backend, ML).",
+    "priority": "M",
+    "status": "Satisfaite dans le périmètre d’architecture inspecté"
+  },
+  {
+    "id": "ENF-16",
+    "requirement": "Le projet doit être déployable via docker compose up.",
+    "priority": "M",
+    "status": "Satisfaite pour la révision existante avec overlay; installation neuve non requalifiée"
+  },
+  {
+    "id": "ENF-17",
+    "requirement": "Le code doit être versionné sur Git avec une stratégie de branches documentée.",
+    "priority": "M",
+    "status": "Satisfaite : branches et commits, pas de publication distante nouvelle"
+  },
+  {
+    "id": "ENF-18",
+    "requirement": "L'architecture doit permettre l'ajout d'un module sans modification majeure des modules existants.",
+    "priority": "S",
+    "status": "Non vérifiée par une extension complète nouvelle"
+  },
+  {
+    "id": "EA-01",
+    "requirement": "Le système doit documenter sa politique de conservation des logs (opérationnels, sécurité, audit).",
+    "priority": "M",
+    "status": "Documentée / présente; ne pas confondre politique et automatisation"
+  },
+  {
+    "id": "EA-02",
+    "requirement": "Le système ne doit pas implémenter de suppression automatique des logs sans validation explicite.",
+    "priority": "M",
+    "status": "Documentée / présente; ne pas confondre politique et automatisation"
+  },
+  {
+    "id": "EA-03",
+    "requirement": "Le système doit documenter les mesures RGPD/HDS appliquées (pseudonymisation, minimisation, absence de données réelles).",
+    "priority": "M",
+    "status": "Partielle : mesures documentées, pas de conformité réglementaire revendiquée"
+  },
+  {
+    "id": "EA-04",
+    "requirement": "Le système doit être livré avec un README, un guide de déploiement et une documentation de sécurité.",
+    "priority": "M",
+    "status": "Documentée / présente; ne pas confondre politique et automatisation"
+  },
+  {
+    "id": "EA-05",
+    "requirement": "L'interface et la documentation doivent être en français.",
+    "priority": "M",
+    "status": "Documentée / présente; ne pas confondre politique et automatisation"
+  }
+]

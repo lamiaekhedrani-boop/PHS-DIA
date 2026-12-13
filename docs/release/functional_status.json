@@ -1,0 +1,380 @@
+{
+  "counts": {
+    "Satisfaite dans le périmètre recetté": 46,
+    "Partiellement satisfaite": 6,
+    "Écart accepté (SDD)": 1
+  },
+  "requirements": [
+    {
+      "id": "EF-01",
+      "title": "Connexion via Keycloak",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, requête code et défi S256"
+    },
+    {
+      "id": "EF-02",
+      "title": "Déconnexion",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, accès protégé dans deux onglets après logout"
+    },
+    {
+      "id": "EF-03",
+      "title": "Validation du JWT",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "U7 et C7, JWT invalides refusés"
+    },
+    {
+      "id": "EF-04",
+      "title": "MFA pour Admin système et Admin hospitalier",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7 et recette session, enrôlement puis OTP"
+    },
+    {
+      "id": "EF-05",
+      "title": "Redirection des utilisateurs non authentifiés",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, redirection OIDC et accès anonyme 401"
+    },
+    {
+      "id": "EF-06",
+      "title": "Gestion des sessions expirées",
+      "status": "Partiellement satisfaite",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "Le JWT expiré est refusé côté API. Le frontend tente un renouvellement autorisé; la reconnexion est présentée si la session ne peut pas être renouvelée. Clarification de rédaction proposée P-02, pas suppression de l’exigence initiale."
+    },
+    {
+      "id": "EF-07",
+      "title": "Création de compte",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, création 201 et première connexion"
+    },
+    {
+      "id": "EF-08",
+      "title": "Modification de compte",
+      "status": "Partiellement satisfaite",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "Les succès sont recettés; une panne entre IAM et PostgreSQL peut nécessiter une réconciliation opérateur. Aucune transaction distribuée ni file durable."
+    },
+    {
+      "id": "EF-09",
+      "title": "Désactivation de compte",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, ancien jeton 401"
+    },
+    {
+      "id": "EF-10",
+      "title": "Déblocage de compte",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, compte réactivé et ancien jeton toujours rejeté"
+    },
+    {
+      "id": "EF-11",
+      "title": "Attribution de rôle",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, changement de rôle et refus de la session précédente"
+    },
+    {
+      "id": "EF-12",
+      "title": "Consultation des rôles",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/SECURITY_VALIDATION.md",
+      "observation": "Lot 5, rôles affichés et rapprochés du contrôle backend"
+    },
+    {
+      "id": "EF-13",
+      "title": "Création d'un dossier administratif patient",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, formulaire assistant et API hospitalière"
+    },
+    {
+      "id": "EF-14",
+      "title": "Modification d'un dossier administratif",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, propriétaire autorisé, refus croisés"
+    },
+    {
+      "id": "EF-15",
+      "title": "Consultation des patients (Admin hospitalier)",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, nom, prénom, UUID et neuf résultats paginés"
+    },
+    {
+      "id": "EF-16",
+      "title": "Consultation des dossiers créés (Assistant)",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, deux assistants, périmètres distincts"
+    },
+    {
+      "id": "EF-17",
+      "title": "Consultation des informations administratives",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, lecture et vérification de projection administrative"
+    },
+    {
+      "id": "EF-18",
+      "title": "Consultation des affectations d'un patient",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, historique autorisé et refus hors périmètre"
+    },
+    {
+      "id": "EF-19",
+      "title": "Affectation d'un patient à un ou plusieurs services",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, deux services et collision concurrente 201/409"
+    },
+    {
+      "id": "EF-20",
+      "title": "Affectation d'un patient à un ou plusieurs médecins",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, deux médecins, auto-affectation refusée"
+    },
+    {
+      "id": "EF-21",
+      "title": "Modification des affectations",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, remplacement, rollback du doublon, type invalide"
+    },
+    {
+      "id": "EF-22",
+      "title": "Retrait d'une affectation",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, retrait logique et perte d’accès"
+    },
+    {
+      "id": "EF-23",
+      "title": "Historique des affectations",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, début, fin et lien clos consultable"
+    },
+    {
+      "id": "EF-24",
+      "title": "Consultation de la liste des patients (Médecin)",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, tri et retrait immédiat à la requête suivante"
+    },
+    {
+      "id": "EF-25",
+      "title": "Consultation d'un dossier médical",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, deux médecins autorisés et refus tiers"
+    },
+    {
+      "id": "EF-26",
+      "title": "Consultation de l'historique médical",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, historique partagé conservé après retrait"
+    },
+    {
+      "id": "EF-27",
+      "title": "Ajout d'un diagnostic",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, diagnostic et auteur authentifié"
+    },
+    {
+      "id": "EF-28",
+      "title": "Ajout d'une prescription",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, prescription"
+    },
+    {
+      "id": "EF-29",
+      "title": "Ajout d'une observation médicale",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, observation ajoutée depuis le formulaire"
+    },
+    {
+      "id": "EF-30",
+      "title": "Modification des données médicales",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, édition personnelle et refus de l’autre auteur"
+    },
+    {
+      "id": "EF-31",
+      "title": "Consultation des acteurs de la prise en charge",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, participants et services historiques"
+    },
+    {
+      "id": "EF-32",
+      "title": "Collecte des événements Keycloak",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "Collecte permanente 26.8.2 et déduplication validées Lot7B; la mention « Permanent en attente » de la fiche v2 est antérieure/incohérente avec cette preuve plus récente."
+    },
+    {
+      "id": "EF-33",
+      "title": "Journalisation des actions métier sensibles",
+      "status": "Partiellement satisfaite",
+      "proof": "docs/FINAL_ACCEPTANCE_REPORT.md",
+      "observation": "Les actions sensibles et refus d’identités exploitables sont tracés. Les refus anonymes/JWT invalides et toutes erreurs de validation ne produisent pas systématiquement une trace métier."
+    },
+    {
+      "id": "EF-34",
+      "title": "Consultation des logs d'authentification (Admin système)",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, journal, période et pagination"
+    },
+    {
+      "id": "EF-35",
+      "title": "Consultation des logs d'un utilisateur particulier",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, filtre utilisateur avec événement ancien"
+    },
+    {
+      "id": "EF-36",
+      "title": "Consultation de la traçabilité métier",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, action, cible et résultat"
+    },
+    {
+      "id": "EF-37",
+      "title": "Intégrité des logs d'audit",
+      "status": "Partiellement satisfaite",
+      "proof": "docs/FINAL_ACCEPTANCE_REPORT.md",
+      "observation": "Chaîne et triggers protègent les écritures ordinaires. Le terme initial « inviolables » ne vaut pas garantie face à un administrateur SQL; absence d’ancrage externe."
+    },
+    {
+      "id": "EF-38",
+      "title": "Analyse par règles complémentaires",
+      "status": "Écart accepté (SDD)",
+      "proof": "docs/FINAL_ACCEPTANCE_REPORT.md",
+      "observation": "Quatre signaux présents. Décision D-01 : seuil fixe ≥10/10 min au lieu du relatif du SDD; sévérité Haute au lieu de WARNING pour le volume. Les règles ne sont pas une vérité terrain."
+    },
+    {
+      "id": "EF-39",
+      "title": "Application du modèle ML",
+      "status": "Partiellement satisfaite",
+      "proof": "docs/FINAL_ACCEPTANCE_REPORT.md",
+      "observation": "Capacité d’inférence éprouvée avec un modèle de test isolé; aucun modèle permanent actif. Pas de score fictif en l’absence d’actif."
+    },
+    {
+      "id": "EF-40",
+      "title": "Génération d'alertes",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "U7, trois alertes annulées et 21 cas règle seule"
+    },
+    {
+      "id": "EF-41",
+      "title": "Absence de désactivation automatique",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/DETECTION_ML_VALIDATION.md",
+      "observation": "Lot 2, vérification des comptes après détection"
+    },
+    {
+      "id": "EF-42",
+      "title": "Consultation des alertes (Admin système)",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, liste paginée et tests de rôles"
+    },
+    {
+      "id": "EF-43",
+      "title": "Consultation du détail d'une alerte",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, détail hors page avec origine, seuil et version"
+    },
+    {
+      "id": "EF-44",
+      "title": "Marquage d'une alerte comme traitée",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "C7, idempotence et audit. Concurrence initiale au Lot 3"
+    },
+    {
+      "id": "EF-45",
+      "title": "Tableau de bord Admin système",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
+      "observation": "Agrégats serveur/état sans actif validés; la présence v3 dans C7 était isolée."
+    },
+    {
+      "id": "EF-46",
+      "title": "Tableau de bord Admin hospitalier",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/UI_UX_FINALIZATION.md",
+      "observation": "Lot 6B, dashboard réel et chargement"
+    },
+    {
+      "id": "EF-47",
+      "title": "Tableau de bord Assistant",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/UI_UX_FINALIZATION.md",
+      "observation": "Lot 6B et tests UI, périmètre personnel"
+    },
+    {
+      "id": "EF-48",
+      "title": "Tableau de bord Médecin",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/UI_UX_FINALIZATION.md",
+      "observation": "Lot 6B, dashboard et tests UI des affectations"
+    },
+    {
+      "id": "EF-49",
+      "title": "Import d'un dataset synthétique",
+      "status": "Partiellement satisfaite",
+      "proof": "docs/DETECTION_ML_VALIDATION.md",
+      "observation": "Import et métadonnées persistés. L’état importé est représenté par l’existence du dataset; aucune colonne status ne stocke ce mot (proposition P-03)."
+    },
+    {
+      "id": "EF-50",
+      "title": "Déclenchement du réentraînement",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/DETECTION_ML_VALIDATION.md",
+      "observation": "Lot 2, entraînement et benchmark. U7 fit synthétique en mémoire; capacité testée sur isolé, pas d’actif ni de nouveau fitting permanent."
+    },
+    {
+      "id": "EF-51",
+      "title": "Affichage des indicateurs de performance",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/UI_UX_FINALIZATION.md",
+      "observation": "Lot 6B, matrices et résultats backend affichés; capacité testée sur isolé, pas d’actif ni de nouveau fitting permanent."
+    },
+    {
+      "id": "EF-52",
+      "title": "Validation du modèle par l'Admin système",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/DETECTION_ML_VALIDATION.md",
+      "observation": "Lot 2, approbation et rejet explicites, C7 refus non-admin; capacité testée sur isolé, pas d’actif ni de nouveau fitting permanent."
+    },
+    {
+      "id": "EF-53",
+      "title": "Versioning des modèles",
+      "status": "Satisfaite dans le périmètre recetté",
+      "proof": "docs/DETECTION_ML_VALIDATION.md",
+      "observation": "Lot 2, historique, archivage, version v3 observée dans U7; capacité testée sur isolé, pas d’actif ni de nouveau fitting permanent."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "observation_date": "2026-12-13",
+  "method": "Métadonnées gh pr list/gh api en lecture seule, sans fetch ni modification distante.",
+  "repository": {
+    "name": "lamiaekhedrani-boop/PHS-DIA",
+    "private": true,
+    "default_branch": "main"
+  },
+  "main": {
+    "sha": "8bbfdbafcc76a2e961708f83c077b409a08ee7a9",
+    "protected": false
+  },
+  "pull_requests": [
+    {
+      "number": 4,
+      "state": "OPEN",
+      "head": "feat/frontend-mvp",
+      "base": "main",
+      "url": "https://github.com/lamiaekhedrani-boop/PHS-DIA/pull/4",
+      "updatedAt": "2026-12-02T17:06:25Z"
+    },
+    {
+      "number": 3,
+      "state": "MERGED",
+      "head": "chore/frontend-ci",
+      "base": "main",
+      "mergedAt": "2026-11-26T15:05:50Z"
+    },
+    {
+      "number": 2,
+      "state": "MERGED",
+      "head": "feat/design-system",
+      "base": "main",
+      "mergedAt": "2026-11-24T06:31:17Z"
+    },
+    {
+      "number": 1,
+      "state": "MERGED",
+      "head": "chore/project-bootstrap",
+      "base": "main",
+      "mergedAt": "2026-11-23T15:33:17Z"
+    }
+  ],
+  "restriction": "Réexaminer cet état avant publication. Aucune PR de finalisation créée ou modifiée."
+}

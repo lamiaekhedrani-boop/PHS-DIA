@@ -2,7 +2,7 @@
 
 Plateforme Hospitalière Sécurisée avec Détection Intelligente des Anomalies. PHS-DIA sépare la gestion administrative des patients, la prise en charge médicale et la supervision de sécurité, avec des autorisations contrôlées par le backend et un journal d’audit.
 
-Le projet répond au besoin de protéger les dossiers selon le rôle, l’auteur et les affectations actives, tout en rapprochant les événements d’authentification et les actions sensibles. Il utilise exclusivement des données synthétiques et des comptes de développement. Il n’est ni certifié ni qualifié pour une exploitation hospitalière réelle.
+Le projet répond au besoin de protéger les dossiers selon le rôle, l’auteur et les affectations actives, tout en rapprochant les événements d’authentification et les actions sensibles. L’application locale utilise uniquement des données patients fictives et des comptes de développement. Les études scientifiques, séparées de l’application, comprennent aussi RBA public resynthétisé; elles ne sont pas des données hospitalières réelles. Il n’est ni certifié ni qualifié pour une exploitation hospitalière réelle.
 
 ## État livré
 
@@ -88,3 +88,11 @@ L’[index documentaire](docs/README.md) oriente vers les six guides, les [spéc
 Limites explicites : avis HIGH résiduels, mitigation JVM provisoire, réconciliation IAM/PostgreSQL partielle, rétention/archivage non automatisés et performances SRS incomplètement qualifiées. Le seuil reste fixe à 10 tentatives/10 minutes, écart arbitré au volume relatif du SDD. Les scores synthétiques ne prouvent pas une efficacité réelle; aucun modèle permanent n’est actif. HTTP loopback est un compromis local; il ne satisfait pas l’exigence générale HTTPS d’un déploiement réel. Voir [sécurité et écarts](docs/guides/SECURITE.md).
 
 Les [spécifications et UML v2.0](docs/design/README.md) du Lot8B décrivent la conception réalisée et les écarts à valider; les PDF v1.0 restent conservés.
+
+## Livraison académique finale — Lot8E
+
+Le dossier de livraison rassemble le [bilan global et les exigences](docs/FINAL_PROJECT_REPORT.md), la [checklist](docs/RELEASE_CHECKLIST.md), les [notes de livraison](docs/RELEASE_NOTES.md) et la [proposition de Pull Request](docs/PULL_REQUEST_FINAL.md). L’[inventaire final](docs/release/INVENTORY.md) précise emplacements, versions et niveaux de preuve. Les rapports d’audit sont des contrôles datés, pas une certification.
+
+Le [guide utilisateur/PDF](docs/GUIDE_UTILISATEUR.md), le [scénario principal et de secours](docs/GUIDE_DEMONSTRATION.md) et le [cycle ML manuel](docs/GUIDE_ACTIVATION_ML.md) sont prêts. La démonstration personnelle reste à effectuer et les [sept propositions](docs/DECISIONS_A_VALIDER.md) restent à arbitrer. Le CSV léger prêt à sélectionner provient des cinq colonnes déjà calculées du train S1, sans nouvelle génération ni entraînement.
+
+La dernière recette permanente conserve zéro modèle actif, le seuil fixe de 10 tentatives/10 minutes et le périmètre local. Performance à grande échelle, cohérence IAM durable et risques résiduels restent ouverts. Aucune conformité totale ou aptitude hospitalière n’est revendiquée. Aucun push/merge n’a été effectué pendant la finalisation documentaire; toute publication GitHub attend une autorisation explicite.

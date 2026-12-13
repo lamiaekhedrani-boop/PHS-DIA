@@ -34,6 +34,14 @@ La production documentaire des éditions v2.0 a été acceptée au commit `fd703
 
 Les captures sont historiques et identifiées; l’état permanent validé reste sans modèle actif jusqu’à une éventuelle manipulation explicite ultérieure par l’utilisatrice. Le scénario n’est pas une nouvelle recette réussie.
 
+## Livraison finale — Lot8E
+
+- [Bilan global](FINAL_PROJECT_REPORT.md), [checklist de livraison](RELEASE_CHECKLIST.md), [release notes](RELEASE_NOTES.md) et [proposition de Pull Request](PULL_REQUEST_FINAL.md).
+- [Inventaire final](release/INVENTORY.md), [synthèse des 53 EF et autres exigences](release/CONFORMITY.md), [preuves d’audit et reproduction](release/README.md).
+- [Audit initial retrouvé](APPLICATION_STATUS.md), copie exacte du rapport du 10 décembre 2026, avec [provenance](release/initial_audit_provenance.json); à lire comme état avant corrections, pas comme état final.
+
+Publication GitHub en attente d’autorisation. Les sept arbitrages et la démonstration personnelle restent ouverts; aucun entraînement ni intervention sur la pile n’est effectué au Lot8E. Les archives scientifiques restent intactes, y compris leurs 18 liens vers des données/anciens chemins absents. FRONTEND_REVIEW.md reste non retrouvé; aucune preuve n’est fabriquée.
+
 ## Références et preuves
 
 Le [SRS v1.0](specifications/SRS_PHS-DIA_v1.0.pdf) définit les comportements et autorisations; le [SDD v1.0](specifications/SDD_PHS-DIA_v1.0.pdf) décrit l’architecture proposée. Les écarts sont explicités dans l’[inventaire documentaire](DOCUMENTATION_INVENTORY.md), sans modifier les spécifications. [AGENTS.md](../AGENTS.md) définit les règles permanentes de travail.
@@ -42,6 +50,7 @@ Le [suivi](SUIVI.md) et la [traçabilité](TRACABILITE.md) regroupent les valida
 
 | Étape historique | Rapport conservé |
 | --- | --- |
+| Audit initial statique historique | [APPLICATION_STATUS](APPLICATION_STATUS.md) |
 | Lot1, collecte IAM | [KEYCLOAK_AUDIT_VALIDATION](KEYCLOAK_AUDIT_VALIDATION.md) |
 | Lot2, règles et cycle ML isolé | [DETECTION_ML_VALIDATION](DETECTION_ML_VALIDATION.md) |
 | Lot3, audit/alertes/dashboard | [AUDIT_ALERTS_DASHBOARD_VALIDATION](AUDIT_ALERTS_DASHBOARD_VALIDATION.md) |

@@ -1,0 +1,267 @@
+{
+  "reference": "7f507de3f1d613430d8c2440381a5806733f40cf",
+  "date_utc": "2026-12-13T09:06:31.335412+00:00",
+  "scope": "Blobs Git accessibles depuis toutes les références locales; comparaison aux secrets locaux et motifs. Aucun contenu suspect affiché.",
+  "counts": {
+    "reachable_objects": 1328,
+    "unique_blobs": 807,
+    "bytes_scanned": 16247754,
+    "pdf_blobs_text_extracted": 6,
+    "known_local_values": 5,
+    "current_files": 609,
+    "current_bytes": 14955545,
+    "placeholder_occurrences": 4
+  },
+  "findings": [],
+  "literal_candidates": [
+    {
+      "blob": "0c689e398996d018876f266bd3560f9ea8f0550a",
+      "path": "backend/app/core/security.py",
+      "head_paths": [
+        "backend/app/core/security.py"
+      ],
+      "reachable_from_release": true,
+      "kind": "credential_literal_candidate",
+      "line": 38,
+      "key_name": "token_type_hint",
+      "candidate_length": 12,
+      "triage": "Faux positif : valeur de protocole, pas un jeton."
+    },
+    {
+      "blob": "eccdc12519dcdd46d6f1423c874d1386b2a41b7b",
+      "path": "infra/keycloak/phs-dia-realm.json",
+      "head_paths": [
+        "infra/keycloak/phs-dia-realm.json"
+      ],
+      "reachable_from_release": true,
+      "kind": "credential_literal_candidate",
+      "line": 25,
+      "key_name": "passwordPolicy",
+      "candidate_length": 26,
+      "triage": "Faux positif : déclaration de politique de mot de passe."
+    },
+    {
+      "blob": "95224bd02d1e082dfb6107f320aa213f0b2a879a",
+      "path": "infra/postgres/10-databases.sh",
+      "head_paths": [
+        "infra/postgres/10-databases.sh"
+      ],
+      "reachable_from_release": true,
+      "kind": "credential_literal_candidate",
+      "line": 4,
+      "key_name": "app_password",
+      "candidate_length": 16,
+      "triage": "Faux positif : références de variables shell externalisées."
+    },
+    {
+      "blob": "95224bd02d1e082dfb6107f320aa213f0b2a879a",
+      "path": "infra/postgres/10-databases.sh",
+      "head_paths": [
+        "infra/postgres/10-databases.sh"
+      ],
+      "reachable_from_release": true,
+      "kind": "credential_literal_candidate",
+      "line": 4,
+      "key_name": "iam_password",
+      "candidate_length": 21,
+      "triage": "Faux positif : références de variables shell externalisées."
+    },
+    {
+      "blob": "95224bd02d1e082dfb6107f320aa213f0b2a879a",
+      "path": "infra/postgres/10-databases.sh",
+      "head_paths": [
+        "infra/postgres/10-databases.sh"
+      ],
+      "reachable_from_release": true,
+      "kind": "credential_literal_candidate",
+      "line": 5,
+      "key_name": "PASSWORD",
+      "candidate_length": 12,
+      "triage": "Faux positif : référence de paramètre psql."
+    },
+    {
+      "blob": "95224bd02d1e082dfb6107f320aa213f0b2a879a",
+      "path": "infra/postgres/10-databases.sh",
+      "head_paths": [
+        "infra/postgres/10-databases.sh"
+      ],
+      "reachable_from_release": true,
+      "kind": "credential_literal_candidate",
+      "line": 6,
+      "key_name": "PASSWORD",
+      "candidate_length": 12,
+      "triage": "Faux positif : référence de paramètre psql."
+    },
+    {
+      "blob": "7de640cf7b20bcd28d6bc1bae072bed474aeb34c",
+      "path": "infra/keycloak/phs-dia-realm.json",
+      "head_paths": [],
+      "reachable_from_release": true,
+      "kind": "credential_literal_candidate",
+      "line": 24,
+      "key_name": "passwordPolicy",
+      "candidate_length": 26,
+      "triage": "Faux positif : déclaration de politique de mot de passe."
+    },
+    {
+      "blob": "bd3c85d522857a7ff29ec0eec70fbec953271887",
+      "path": "backend/app/core/security.py",
+      "head_paths": [],
+      "reachable_from_release": true,
+      "kind": "credential_literal_candidate",
+      "line": 38,
+      "key_name": "token_type_hint",
+      "candidate_length": 12,
+      "triage": "Faux positif : valeur de protocole, pas un jeton."
+    },
+    {
+      "blob": "fac62dee437f97dd677d03c60c591422e4f3b215",
+      "path": "infra/keycloak/phs-dia-realm.json",
+      "head_paths": [],
+      "reachable_from_release": true,
+      "kind": "credential_literal_candidate",
+      "line": 24,
+      "key_name": "passwordPolicy",
+      "candidate_length": 26,
+      "triage": "Faux positif : déclaration de politique de mot de passe."
+    },
+    {
+      "blob": "fb9b32a5a27ee9e0e85428344574aedb2660e80c",
+      "path": "infra/keycloak/phs-dia-realm.json",
+      "head_paths": [],
+      "reachable_from_release": true,
+      "kind": "credential_literal_candidate",
+      "line": 24,
+      "key_name": "passwordPolicy",
+      "candidate_length": 26,
+      "triage": "Faux positif : déclaration de politique de mot de passe."
+    }
+  ],
+  "sensitive_paths": [],
+  "large_blobs": [],
+  "tracked_temporary_paths": [],
+  "largest_current": [
+    {
+      "path": "docs/ml_scientific/evidence/S2/experiments/ml/performance/results/curves.csv",
+      "bytes": 696471,
+      "blob": "e9b1b558c3a65b4db8da81900bfa90c922233381"
+    },
+    {
+      "path": "docs/specifications/SDD_PHS-DIA_v2.0.pdf",
+      "bytes": 655638,
+      "blob": "3c7b5e3b9547e5987dde3f37dc7ec2b3cb403440"
+    },
+    {
+      "path": "docs/ml_scientific/ML_SCIENTIFIC_STUDY.pdf",
+      "bytes": 501125,
+      "blob": "9527386046c2846f79787937c54901d5fe7716cb"
+    },
+    {
+      "path": "docs/ml_scientific/tables/verified_metrics.csv",
+      "bytes": 488302,
+      "blob": "6f9033f37f02917e8d28a988b32fcb49bc4c5010"
+    },
+    {
+      "path": "docs/ml_scientific/evidence/S2/experiments/ml/performance/results/historical_scores.csv",
+      "bytes": 410748,
+      "blob": "7cca41c94d32d59c13606d3fa78677f2e5e46c5b"
+    },
+    {
+      "path": "docs/GUIDE_UTILISATEUR.pdf",
+      "bytes": 399523,
+      "blob": "64a1191fd8b28bb17ec9477d4467dfe24904b606"
+    },
+    {
+      "path": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/notebooks/02_feature_selection.ipynb",
+      "bytes": 366341,
+      "blob": "9ebbda7097dec409186a04c6c4a891fe060e6c1d"
+    },
+    {
+      "path": "docs/captures/lot6b/models-dark.png",
+      "bytes": 288635,
+      "blob": "ab024f25672866f1a4d581b5dbc5ad6b7fb25884"
+    },
+    {
+      "path": "docs/captures/lot6b/models-light.png",
+      "bytes": 283902,
+      "blob": "c3a90c110cd94a2a9b5a0e3c3b4481b3e81c884b"
+    },
+    {
+      "path": "docs/ml_scientific/evidence/S3/experiments/ml/public_dataset/notebooks/03_exploratory_analysis.ipynb",
+      "bytes": 281396,
+      "blob": "e05053581c2a48bb35c4fb99567a043ca0f2d1bf"
+    },
+    {
+      "path": "docs/ml_scientific/evidence/S3/experiments/ml/public_dataset/notebooks/04_decision_tree_feature_selection.ipynb",
+      "bytes": 277558,
+      "blob": "c372b9b8ae7622b8fae1414f656cd97b828b737d"
+    },
+    {
+      "path": "docs/captures/lot6b/ADMIN_SYS-dark.png",
+      "bytes": 245081,
+      "blob": "b7a6af5830ed2c17f8bc180c96a7b69a7fa7aef1"
+    }
+  ],
+  "experimental_refs": {
+    "experiment/ml-behavioral-ip": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "experiment/ml-corrected-dataset": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "experiment/ml-performance-optimization": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "experiment/ml-public-dataset": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "experiment/ml-scientific-validation": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "experiment/ml-supervised-boosting": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec"
+  },
+  "experimental_commit_ancestors": {
+    "5f9e1b7": false,
+    "9b61c56": false,
+    "29c627c": false,
+    "1efe6a4": false
+  },
+  "git": {
+    "main": "8bbfdbafcc76a2e961708f83c077b409a08ee7a9",
+    "merge_base": "8bbfdbafcc76a2e961708f83c077b409a08ee7a9",
+    "ahead_behind": "0\t28",
+    "commits": [
+      "7f507de docs(user): livrer les guides et la démonstration du lot 8D",
+      "334f0d7 docs(ml): consolider les six études scientifiques du lot 8C",
+      "fd70300 docs(design): actualiser les spécifications et UML v2.0",
+      "5073aec docs: organiser la documentation technique du lot 8A",
+      "50ad8e1 feat(deploy): mettre en service la révision permanente locale",
+      "7ee8fc9 test(keycloak): lever les blocages TOTP et Admin REST du lot 7B",
+      "6b69b42 docs: actualiser le checkpoint du lot 7B",
+      "34f70ec fix(security): préparer la migration Keycloak 26.8.2",
+      "e6471ee fix(security): finaliser la recette et préparer la mise en service",
+      "1a6f028 feat(ui): harmoniser les espaces et le thème Keycloak",
+      "e9532d0 fix(security): durcir et valider les accès applicatifs",
+      "cd68577 feat(business): valider les parcours hospitaliers",
+      "087c728 feat(security): finaliser les vues audit et alertes",
+      "ba1fb76 fix(detection): aligner la règle horaire et valider Isolation Forest",
+      "f79b688 fix(audit): signaler l’échec de collecte Keycloak",
+      "2c5f9e6 feat(ml): comparer les modèles sur un benchmark indépendant",
+      "738ece5 fix(auth): restaurer la session SSO Keycloak et renouveler les jetons",
+      "11cc93e chore(audit): faciliter l’activation de la collecte Keycloak",
+      "3caa8c8 feat: intégrer le métier hospitalier, la traçabilité et Isolation Forest",
+      "e860eaa fix(frontend): restaurer les tableaux de bord authentifiés",
+      "3deedfb feat(auth): intégrer le socle Keycloak et corriger le profil initial",
+      "161cb5f fix(ci): stabiliser les tests frontend avec Chromium verrouillé",
+      "e11001b test: stabiliser le parcours clavier dans Chrome",
+      "337c7a5 feat: refondre les espaces métier et la navigation du frontend",
+      "b7cf949 feat: ajouter le dossier médical et vérifier le frontend métier",
+      "dd36951 feat: ouvrir le tableau de bord personnel des assistants",
+      "c44b336 feat: gérer les dossiers administratifs et leurs affectations",
+      "bcba698 feat: ajouter les écrans de sécurité et les modèles simulés"
+    ],
+    "merge_commits": []
+  },
+  "limitations": [
+    "Motifs et valeurs connus, pas preuve universelle d’absence de secret",
+    "Images et données compressées non OCRisées; métadonnées et revues historiques réutilisées",
+    "Objets inaccessibles/reflogs non destinés à la publication exclus",
+    "Références distantes seulement connues localement; métadonnées GitHub documentées séparément"
+  ],
+  "triage_summary": "10 candidats revus : politiques, protocole et références de variables; aucun secret confirmé dans le périmètre.",
+  "commit_message_scan": {
+    "commits": 40,
+    "findings": [],
+    "values_printed": false
+  }
+}
