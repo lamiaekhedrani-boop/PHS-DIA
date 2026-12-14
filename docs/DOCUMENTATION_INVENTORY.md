@@ -6,7 +6,6 @@ Référence inspectée : `50ad8e1`, branche `feat/application-finalization`, wor
 
 | Document | Rôle et traitement |
 | --- | --- |
-| [AGENTS](../AGENTS.md) | Consignes permanentes, conservées intactes |
 | [SRS](specifications/SRS_PHS-DIA_v1.0.pdf), [SDD](specifications/SDD_PHS-DIA_v1.0.pdf) | Références v1.0 conservées; pas de réécriture des exigences |
 | [README](../README.md) | Ancienne prise en main mêlant socle, démo et livraison; remplacée par l’entrée actuelle |
 | [SUIVI](SUIVI.md) | Chronologie, actualisée avec état courant; anciennes étapes explicitement historiques |
@@ -22,7 +21,7 @@ Référence inspectée : `50ad8e1`, branche `feat/application-finalization`, wor
 | [ML_SECURITY_BASELINE](ML_SECURITY_BASELINE.md) | État initial ancien, preuve conservée |
 | [ML_EVALUATION_PROTOCOL](ML_EVALUATION_PROTOCOL.md) | Protocole applicatif et résultats synthétiques, distincts de toutes les études ML |
 | [ML_SECURITY_TECHNICAL_GUIDE](ML_SECURITY_TECHNICAL_GUIDE.md) | Guide historique, ajouté un avertissement d’obsolescence opératoire, contenu conservé |
-| [LOT7B_CHECKPOINT](../LOT7B_CHECKPOINT.md) | Reprise progressive et incidents, conservé intact au Lot8A |
+| [Historique de mise en service](DEPLOYMENT_HISTORY.md) | Chronologie opératoire, incidents, mesures et décisions conservés |
 | [notebooks](notebooks/) | Trois notebooks applicatifs historiques; non exécutés ni modifiés |
 | [captures](captures/) | 30 images suivies dans Git, preuves historiques; aucune nouvelle capture |
 
@@ -58,7 +57,7 @@ Les 13 fichiers Markdown initiaux directement sous `docs/` ont des contenus dist
 
 ## Organisation retenue
 
-- Racine : README de présentation, AGENTS, checkpoints de reprise.
+- Racine : README de présentation, code et configuration; pilotage temporaire archivé hors dépôt. L’historique technique utile reste sous docs/.
 - `docs/README.md` : index unique pour choisir une référence actuelle ou une preuve historique.
 - `docs/guides/` : six guides techniques actuels, sans déplacement des rapports.
 - `docs/specifications/` : PDF v1.0 intacts.

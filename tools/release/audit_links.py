@@ -33,8 +33,8 @@ for name in sorted(n for n in names if n.endswith('.md')):
   if not q.exists():missing.append(dict(source=name,target=target,category=category));continue
   if anchor and q.suffix=='.md' and anchor not in slugs(q.read_text()):bad_anchors.append(dict(source=name,target=target,category=category))
 result=dict(local_links=checked,external_links_not_requested=external,by_category=dict(groups),missing=missing,bad_anchors=bad_anchors,
- note='Les archives restent exactes, y compris leurs liens vers données supprimées/ignorées ou anciens chemins. Aucun lien externe balayé.')
-(OUT/'link_audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+ note='Liens locaux après révision éditoriale; originaux et corrections tracés séparément. Les CSV non livrés sont décrits sans lien fictif. Aucun lien externe balayé.')
+(OUT/'editorial_link_audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(dict(local_links=checked,by_category=dict(groups),missing=len(missing),bad_anchors=len(bad_anchors),missing_by_category=dict(Counter(x['category'] for x in missing))),ensure_ascii=False,indent=2))
 print('Liens actuels manquants:',json.dumps([x for x in missing if x['category']=='current_documentation'],ensure_ascii=False))
 print('Ancres hors archives:',json.dumps([x for x in bad_anchors if x['category']!='scientific_archive'],ensure_ascii=False))

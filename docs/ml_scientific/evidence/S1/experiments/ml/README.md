@@ -31,6 +31,6 @@ Le runner exécute d’abord la reproduction applicative et s’arrête si les c
 | `reports/figures/` | Sept figures compactes |
 | `data/` et `artifacts/` | Exports synthétiques et copies exécutées, ignorés par Git |
 
-[Rapport scientifique](reports/SCIENTIFIC_VALIDATION.md) · [Résumé à transmettre](reports/HANDOFF_CHATGPT.md)
+[Rapport scientifique](reports/SCIENTIFIC_VALIDATION.md) · [Synthèse scientifique](reports/HANDOFF_CHATGPT.md)
 
 Les commandes d’étude ne commencent aucun service et ne contactent ni Keycloak ni PostgreSQL. Les graines ne sont pas des secrets. Les CSV synthétiques peuvent être régénérés; seuls les petits résultats agrégés et graphiques sont versionnés.

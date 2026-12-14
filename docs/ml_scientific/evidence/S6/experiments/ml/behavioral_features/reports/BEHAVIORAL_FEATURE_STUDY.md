@@ -31,7 +31,7 @@ Les hypothèses de 1 % et 5 % portent sur les sessions. Le niveau par événemen
 | B | 30 | A et historique natif du compte, nouveaux compteurs utilisateur et deux indicateurs |
 | C | 43 | B et historique global IP, dont users_per_ip_10min |
 
-Le contrat précédent fournit déjà les compteurs utilisateur de 10 et 60 min, de 24 h, les indicateurs historiques par compte et l’écart horaire circulaire. `users_per_ip_10min` vient aussi du contrat corrigé. Les formules du socle et sa gestion des données absentes figurent dans les rapports précédents. [Analyse précédente](../../supervised_boosting/reports/DATASET_ANALYSIS.md) · [Contrat d’heure circulaire](../../corrected_dataset/reports/CORRECTED_DATASET_STUDY.md)
+Le contrat précédent fournit déjà les compteurs utilisateur de 10 et 60 min, de 24 h, les indicateurs historiques par compte et l’écart horaire circulaire. `users_per_ip_10min` vient aussi du contrat corrigé. Les formules du socle et sa gestion des données absentes figurent dans les rapports précédents. [Analyse précédente](../../../../../S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md) · [Contrat d’heure circulaire](../../../../../S5/experiments/ml/corrected_dataset/reports/CORRECTED_DATASET_STUDY.md)
 
 Pour une clé compte ou adresse et une fenêtre w de 1, 5, 10 ou 60 min, soit N le nombre de tentatives et F le nombre d’échecs dans [t−w,t). Les compteurs de tentatives valent N+1, les compteurs d’échecs F+e, où e indique LOGIN_ERROR pour l’événement courant. Les instants égaux voient le même passé et sont ajoutés en lot. Les clés absentes donnent zéro pour leurs nouveaux compteurs. Une IP présente sans userId garde ses tentatives, avec un cardinal de comptes qui exclut les identifiants inconnus.
 
@@ -46,7 +46,7 @@ Pour une clé compte ou adresse et une fenêtre w de 1, 5, 10 ou 60 min, soit N 
 
 `new_ip_since_success` compare au seul dernier succès. `unusual_ip` teste une absence dans l’ensemble des IP de succès antérieurs. Aucun identifiant, IP brute, scénario, paramètre de génération ou label ne fait partie du vecteur.
 
-Le collecteur persiste subject, ip, occurred_at et kind depuis userId, ipAddress, time et type. Les nouvelles caractéristiques utilisent seulement ces champs et l’historique, après réception de l’issue d’authentification. Le User-Agent n’est pas persisté par ce collecteur. Son exploration demanderait une collecte dédiée et vérifiée avant toute utilisation. GeoIP et Impossible Travel restent hors de ce contrat. [Collecteur](../../../../backend/app/modules/audit/collector.py) · [Extracteur](../src/features.py)
+Le collecteur persiste subject, ip, occurred_at et kind depuis userId, ipAddress, time et type. Les nouvelles caractéristiques utilisent seulement ces champs et l’historique, après réception de l’issue d’authentification. Le User-Agent n’est pas persisté par ce collecteur. Son exploration demanderait une collecte dédiée et vérifiée avant toute utilisation. GeoIP et Impossible Travel restent hors de ce contrat. [Collecteur](../../../../../APP_DELIVERED/backend/app/modules/audit/collector.py) · [Extracteur](../src/features.py)
 
 ## Distributions et classement sur développement
 

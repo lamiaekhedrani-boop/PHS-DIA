@@ -39,7 +39,7 @@ Le runner importe directement `synthetic.generate`, `pipeline.estimator`, `metad
 | Test final exactitude / rappel / F1 | 79,75 / 60,00 / 47,06 % | 81,00 / 61,67 / 49,33 % |
 | Test final VN / FP / FN / VP | 566 / 114 / 48 / 72 | 574 / 106 / 46 / 74 |
 
-Les empreintes des panels directs sont identiques à celles du [protocole applicatif](../../../docs/ML_EVALUATION_PROTOCOL.md). Le JSON conserve toutes les métriques avec leurs jeux respectifs. [Reproduction complète](results/baseline.json)
+Les empreintes des panels directs sont identiques à celles du [protocole applicatif](../../../../../../ML_EVALUATION_PROTOCOL.md). Le JSON conserve toutes les métriques avec leurs jeux respectifs. [Reproduction complète](results/baseline.json)
 
 ## 5. Limites initiales
 

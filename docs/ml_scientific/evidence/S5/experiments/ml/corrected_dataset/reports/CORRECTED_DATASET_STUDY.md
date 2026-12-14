@@ -1,6 +1,6 @@
 # Correction ciblée du générateur synthétique PHS-DIA
 
-Branche `experiment/ml-corrected-dataset`, base `1efe6a4`. Analyse initiale dans [DATASET_ANALYSIS.md](../../supervised_boosting/reports/DATASET_ANALYSIS.md). Les anciennes études, leurs données, leurs modèles et leurs résultats ont été conservés. Les nouveaux artefacts expérimentaux sont dans ce répertoire.
+Branche `experiment/ml-corrected-dataset`, base `1efe6a4`. Analyse initiale dans [DATASET_ANALYSIS.md](../../../../../S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md). Les anciennes études, leurs données, leurs modèles et leurs résultats ont été conservés. Les nouveaux artefacts expérimentaux sont dans ce répertoire.
 
 ## Protocole contrôlé
 
@@ -105,7 +105,7 @@ Pour Gradient Boosting Top 10, le bras corrigé perd 1,23 point de rappel évén
 | M4_GB_top10 | D3 équilibré | 32,62 % | 87,60 % | 4,48 % |
 | M4_GB_top10 | D4b à 5 % échantillonné | 37,50 % | 21,99 % | 7,00 % |
 
-L’archive n’a testé que le Gradient Boosting choisi sur D4b. Elle ne donne aucun rappel par incident, délai ou faux épisode sur une séquence complète comparable. Les chiffres historiques ne sont pas une estimation de l’effet causal de la correction. [Archive supervisée](../../supervised_boosting/reports/SUPERVISED_ML_STUDY.md)
+L’archive n’a testé que le Gradient Boosting choisi sur D4b. Elle ne donne aucun rappel par incident, délai ou faux épisode sur une séquence complète comparable. Les chiffres historiques ne sont pas une estimation de l’effet causal de la correction. [Archive supervisée](../../../../../S4/experiments/ml/supervised_boosting/reports/SUPERVISED_ML_STUDY.md)
 
 ### Sensibilité au bruit, seuils de référence inchangés
 

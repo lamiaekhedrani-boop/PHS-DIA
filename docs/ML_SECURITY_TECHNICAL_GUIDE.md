@@ -91,7 +91,7 @@ Le déclencheur prend un verrou transactionnel, trouve la dernière position et 
 
 ## Realm permanent et procédure minimale
 
-Sur le realm déjà importé, utiliser l’onglet **Service account roles** du client `phs-api` pour lui attribuer uniquement le rôle client `realm-management / view-events`, avec un compte Keycloak habilité. L’outil documenté dans le README et ajouté par `11cc93e` réalise exactement ce mapping avec un jeton administratif fourni sur stdin, puis vérifie le HTTP 200 avec les identifiants existants du compte de service. L’outil n’ajoute aucun rôle global. Ne pas placer le jeton dans un fichier de projet, dans une conversation ou dans l’historique shell. [Administration des comptes de service Keycloak](https://www.keycloak.org/docs/26.6.4/server_admin/)
+Sur le realm déjà importé, utiliser l’onglet **Service account roles** du client `phs-api` pour lui attribuer uniquement le rôle client `realm-management / view-events`, avec un compte Keycloak habilité. L’outil documenté dans le README et ajouté par `11cc93e` réalise exactement ce mapping avec un jeton administratif fourni sur stdin, puis vérifie le HTTP 200 avec les identifiants existants du compte de service. L’outil n’ajoute aucun rôle global. Ne pas placer le jeton dans un fichier de projet, sur un canal non protégé ou dans l’historique shell. [Administration des comptes de service Keycloak](https://www.keycloak.org/docs/26.6.4/server_admin/)
 
 ## Notebooks et soutenance
 

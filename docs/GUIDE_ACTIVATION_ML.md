@@ -87,6 +87,6 @@ Le score applicatif est `−decision_function`; **score>0** déclenche la compos
 
 ## 8. Traçabilité de la manipulation manuelle
 
-Après la manipulation, noter uniquement : nom/SHA du dataset, date, version du candidat, décision, version active constatée et limites de la vérification des scores. Ne pas consigner de jeton, mot de passe, secret TOTP ou contenu clinique. Cette fiche ne sera complétée qu’avec les résultats effectivement observés par l’utilisatrice; elle est vide de résultats nouveaux à la livraison du Lot8D.
+Après la manipulation, noter uniquement : nom/SHA du dataset, date, version du candidat, décision, version active constatée et limites de la vérification des scores. Ne pas consigner de jeton, mot de passe, secret TOTP ou contenu clinique. Cette fiche ne sera complétée qu’avec les résultats effectivement observés par la responsable du projet; elle est vide de résultats nouveaux à la livraison du Lot8D.
 
 Références : [guide utilisateur](GUIDE_UTILISATEUR.md), [guide applicatif ML détaillé](ml_scientific/INTEGRATED_ML_GUIDE.md), [résultats scientifiques et limites](ml_scientific/README.md), [recette permanente sans actif](PERMANENT_DEPLOYMENT_VALIDATION.md), [tests fonctionnels historiques Lot2](DETECTION_ML_VALIDATION.md).

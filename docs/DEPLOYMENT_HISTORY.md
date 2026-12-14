@@ -1,6 +1,8 @@
-# Lot 7B — Point de reprise
+> Chronologie historique extraite du dossier opératoire de qualification. Les états successifs, erreurs, mesures et décisions sont conservés; les instructions anciennes ne décrivent pas un état courant ni une opération à relancer. L’état final et la procédure de maintenance sont définis dans le [rapport permanent](PERMANENT_DEPLOYMENT_VALIDATION.md) et le [guide de maintenance](guides/MAINTENANCE.md). Source : version `fefd429`, fichier de pilotage original archivé localement hors dépôt avant retrait.
 
-Dernière mise à jour le 12 décembre 2026. Branche `feat/application-finalization`, HEAD `e6471ee`. Le dépôt expérimental `/home/monol/Projets/PHS-DIA` n’a pas été modifié. Le worktree applicatif a été recréé dans `/home/monol/Projets/PHS-DIA-app` après disparition de l’ancien worktree temporaire.
+# Historique technique de la mise en service locale
+
+État initial de qualification, puis opérations du 12 décembre 2026. Branche `feat/application-finalization`, HEAD `e6471ee`. Le dépôt expérimental `/home/monol/Projets/PHS-DIA` n’a pas été modifié. Le worktree applicatif a été recréé dans `/home/monol/Projets/PHS-DIA-app` après disparition de l’ancien worktree temporaire.
 
 ## Étapes achevées
 
@@ -17,7 +19,7 @@ Dernière mise à jour le 12 décembre 2026. Branche `feat/application-finalizat
 - Thème et permission `view-events` testés dans le realm IAM candidat, avec création temporaire officiellement autorisée d’un administrateur. L’identité temporaire a été retirée. Le thème a été configuré. Le rôle figure dans le jeton. L’appel Admin REST reçoit toujours 401 car Keycloak 26.8.2 exige le scope d’audience `kc-admin-api`. Cette incompatibilité du provisionnement doit être corrigée et retestée sur la copie avant d’envisager le permanent.
 - Le fichier de sauvegarde et restauration est vérifié, mais la mise à jour permanente n’a pas commencé.
 
-## Modifications non commitées
+## Correctifs préparés pendant la qualification
 
 - `backend/Dockerfile` met à niveau `perl-base` au correctif Debian confirmé, vérifie la version, exécute `pip check` puis désinstalle pip.
 - `frontend/Dockerfile` met à niveau `brotli-libs` au correctif Alpine confirmé.
@@ -39,7 +41,7 @@ Les builds des deux images ont réussi. La suite backend sur l’image corrigée
 - `phs-dia-lot7b-restore-data` contient la restauration permanente de contrôle. Le conteneur `phs-dia-lot7b-control` est arrêté mais conservé.
 - Volume permanent `phs-dia-dev_postgres-data` intact. Aucun volume supprimé.
 
-## Prochaines étapes
+## Conditions préalables définies avant la mise en service
 
 1. Corriger l’acquisition de jeton de service pour inclure l’audience `kc-admin-api` puis éprouver sur la copie que l’Admin REST accepte `view-events` sans rôle `realm-admin`. Rejouer `frontend/integration` OIDC/TOTP sur la copie Keycloak 26.8.2 en conservant les comptes, OTP, politiques et données clonés. Confirmer PKCE et thème PHS-DIA. Si les tests échouent, suspendre le déploiement.
 2. Exécuter les scans Trivy Keycloak 26.8.2 et images corrigées avec la base déjà téléchargée. Vérifier le niveau de l’avis Guava. Ne pas refaire le téléchargement de la base.
@@ -48,7 +50,7 @@ Les builds des deux images ont réussi. La suite backend sur l’image corrigée
 5. Si aucune vulnérabilité critique exploitable ne reste et que le test OIDC/Admin REST passe, préparer la sauvegarde finale, appliquer la migration, reconstruire et recette permanente. Conserver le seuil fixe de 10 tentatives.
 6. Compléter `docs/PERMANENT_DEPLOYMENT_VALIDATION.md`, `docs/SUIVI.md`, `docs/TRACABILITE.md`, puis mettre à jour ce checkpoint et effectuer des commits locaux.
 
-## Reprise reproductible
+## Contrôles opératoires historiques
 
 ```bash
 cd /home/monol/Projets/PHS-DIA-app
@@ -60,7 +62,7 @@ docker ps -a --format '{{.Names}} {{.Status}} {{.Ports}}'
 
 Les scripts temporaires de restauration, contrôle, de scan, de diagnostic et de provisionnement sont sous `/tmp/7b-*`. L’archive permanente est restreinte et ne doit pas être copiée dans le dépôt ou affichée.
 
-## Reprise du 12 décembre 2026
+## Qualification du 12 décembre 2026
 
 - Branche et base vérifiées : `feat/application-finalization`, HEAD `e6471ee`; aucune opération permanente n’a été observée. Les conteneurs `phs-dia-dev-*` sont arrêtés.
 - Docker était inaccessible au premier contrôle sandboxé; la lecture de l’état a ensuite été autorisée. La pile clone `phs-dia-lot7b-app-*` est active, avec son frontend lié uniquement à `127.0.0.1:8080`. Aucun volume n’a été supprimé.
@@ -88,11 +90,11 @@ Les scripts temporaires de restauration, contrôle, de scan, de diagnostic et de
 - **Récupération** : compte restant `lot7b_recovery_user` (normalisation du nom par Keycloak). Le logout invalide immédiatement son jeton, expliquant le 401 lors du DELETE suivant. Nouveau jeton obtenu après logout, puis DELETE 204. Lecture de vérification : `master_users=0`, `recovery_named_users=0`, `master_sessions=0`. Aucune table IAM modifiée directement.
 - **Échecs de développement des sondes** : premier export du secret vers un fichier temporaire déjà protégé a été refusé, résolu avec un nouveau fichier protégé; premier sélecteur d’erreur OTP inexistant, corrigé vers le texte natif; première vérification API trop tôt avant l’échange du code, corrigée avec attente du dashboard réel et du jeton. Ces erreurs concernent les sondes, pas une désactivation des contrôles de sécurité.
 - **Validation finale ciblée** : script Chromium sortie 0; sonde dashboard sortie 0; ESLint zéro erreur; syntaxe Python valide. Images réutilisées, aucun build, téléchargement, scan, test de charge ni entraînement répété.
-- Aucun démarrage ni changement permanent. Seuil fixe 10/10 minutes conservé. Les gates techniques de cette intervention sont levées uniquement sur la copie; reprise du déploiement permanent soumise à validation utilisateur.
+- Aucun démarrage ni changement permanent. Seuil fixe 10/10 minutes conservé. Les gates techniques de cette intervention sont levées uniquement sur la copie; déploiement permanent soumis à autorisation préalable à cette date.
 
 ### État final Lot 7B.1
 
-Les trois blocages sont résolus sur la copie, les conteneurs de contrôle ont été arrêtés proprement en conservant les volumes. Aucun conteneur permanent démarré, aucune migration permanente. La reprise de mise en service exige la validation de l’utilisatrice. Les fichiers de test sensibles restent hors Git dans `/tmp` (mode 0600); aucune sauvegarde ni secret indexé. Rapport détaillé : `docs/PERMANENT_DEPLOYMENT_VALIDATION.md`, section « Résolution ciblée Lot 7B.1 ».
+Les trois blocages sont résolus sur la copie, les conteneurs de contrôle ont été arrêtés proprement en conservant les volumes. Aucun conteneur permanent démarré, aucune migration permanente. La mise en service était soumise à une autorisation préalable, obtenue avant la phase 7B.2. Les fichiers de test sensibles restent hors Git dans `/tmp` (mode 0600); aucune sauvegarde ni secret indexé. Rapport détaillé : `docs/PERMANENT_DEPLOYMENT_VALIDATION.md`, section « Résolution ciblée Lot 7B.1 ».
 
 ## Lot 7B.2 — préconditions avant mutation permanente
 
@@ -126,4 +128,4 @@ Chromium `auth.mjs` avec quatre rôles et `PHS_TEST_BUSINESS_LOT4=1` : 1 test pa
 - Seule la nouvelle révision permanente `phs-dia-dev-7b2` reste en fonctionnement, port `127.0.0.1:8080`. Anciens conteneurs `phs-dia-dev` et tous les temporaires arrêtés, volumes conservés. Ne jamais démarrer l’ancien PostgreSQL en parallèle ni l’ancien Keycloak sur la base migrée.
 - Sauvegardes logiques postmigration et inventaire protégés sous `/home/monol/.local/state/phs-dia/lot7b-post-7ee8fc9`; catalogue pg_restore et SHA256 passent. Leur restauration n’a pas été rejouée; le point pré-migration dispose déjà de sa restauration complète vérifiée.
 - `docs/PERMANENT_DEPLOYMENT_VALIDATION.md` finalisé : versions, preuves, risques HIGH, rollback sur volume neuf et commandes permanentes. Overlay `infra/deploy/compose.permanent.yaml`. Images validées réutilisées, aucun entraînement. Règle fixe 10/10 minutes conservée.
-- Lot7 livré techniquement sur le local, validation utilisateur et Lot8 en attente. Aucun push/merge.
+- Lot7 livré techniquement sur le local, Recette locale terminée; acceptation ensuite enregistrée au commit `50ad8e1`. Aucun push/merge.

@@ -6,5 +6,11 @@
   "origin": "Fichier non suivi du worktree expérimental, copie exacte sans modification de sa source.",
   "date_of_report": "2026-12-10",
   "status": "Audit initial historique, pas état actuel. Les rapports Lots1–8 le complètent.",
-  "missing_evidence": "FRONTEND_REVIEW.md non versionné retrouvé nulle part dans les emplacements de référence précédemment inspectés; aucune reconstitution."
+  "missing_evidence": "FRONTEND_REVIEW.md non versionné retrouvé nulle part dans les emplacements de référence précédemment inspectés; aucune reconstitution.",
+  "editorial_revision": {
+    "baseline_commit": "fefd429",
+    "sha256": "0da40e9e0c148a20b966f7d0fcfa6b00bfc8a853cd8224f99598bb3a6de5eb84",
+    "bytes": 36005,
+    "changes": "Retrait du lien vers les consignes internes de développement; constats inchangés."
+  }
 }

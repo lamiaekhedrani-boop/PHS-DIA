@@ -21,6 +21,7 @@ table { border-collapse:collapse; width:100%; font-size:9pt; margin:10px 0; }
 th,td { border:1px solid #CBD5E1; padding:5px; vertical-align:top; overflow-wrap:anywhere; }
 th { background:#EFF6FF; color:#1E40AF; }
 tr { break-inside:avoid; } thead { display:table-header-group; }
+table:first-of-type th:first-child { white-space:nowrap; }
 code { font:9pt monospace; overflow-wrap:anywhere; } pre { white-space:pre-wrap; background:#F8FAFF; padding:10px; }
 .diagram { break-before:page; }
 img { display:block; max-width:100%; max-height:240mm; margin:12px auto; object-fit:contain; break-inside:avoid; }

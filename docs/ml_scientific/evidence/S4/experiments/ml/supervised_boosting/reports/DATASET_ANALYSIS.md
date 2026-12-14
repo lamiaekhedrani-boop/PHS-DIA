@@ -91,14 +91,14 @@ Le **label final appartient à l’incident simulé**. Toutes ses tentatives hé
 
 | Jeu | Rôle | Dimensions | Normales | Anormales | Comptes | Sites | Graine | CSV |
 |---|---|---|---|---|---|---|---|---|
-| D1 | Fitting et CV | 6 600 × 34 | 3 350 | 3 250 | 240 | 30 | 421 | [D1.csv](../data/D1.csv) |
-| D2 | Calibration du seuil | 1 320 × 34 | 670 | 650 | 90 | 12 | 715 | [D2.csv](../data/D2.csv) |
-| D3 | Sélection du modèle | 1 320 × 34 | 670 | 650 | 90 | 12 | 182 | [D3.csv](../data/D3.csv) |
-| D4a | Test final équilibré | 1 320 × 34 | 670 | 650 | 90 | 12 | 297 | [D4a.csv](../data/D4a.csv) |
-| D4b | Test final à 5 % | 4 000 × 34 | 3 800 | 200 | 130 | 17 | 818 | [D4b.csv](../data/D4b.csv) |
-| D5a | Fitting V2 | 1 320 × 34 | 670 | 650 | 90 | 12 | 623 | [D5a.csv](../data/D5a.csv) |
-| D5b | Calibration V2 | 660 × 34 | 335 | 325 | 65 | 9 | 995 | [D5b.csv](../data/D5b.csv) |
-| D5c | Test V2 | 1 320 × 34 | 670 | 650 | 90 | 12 | 564 | [D5c.csv](../data/D5c.csv) |
+| D1 | Fitting et CV | 6 600 × 34 | 3 350 | 3 250 | 240 | 30 | 421 | D1.csv (`../data/D1.csv`, CSV local non livré) |
+| D2 | Calibration du seuil | 1 320 × 34 | 670 | 650 | 90 | 12 | 715 | D2.csv (`../data/D2.csv`, CSV local non livré) |
+| D3 | Sélection du modèle | 1 320 × 34 | 670 | 650 | 90 | 12 | 182 | D3.csv (`../data/D3.csv`, CSV local non livré) |
+| D4a | Test final équilibré | 1 320 × 34 | 670 | 650 | 90 | 12 | 297 | D4a.csv (`../data/D4a.csv`, CSV local non livré) |
+| D4b | Test final à 5 % | 4 000 × 34 | 3 800 | 200 | 130 | 17 | 818 | D4b.csv (`../data/D4b.csv`, CSV local non livré) |
+| D5a | Fitting V2 | 1 320 × 34 | 670 | 650 | 90 | 12 | 623 | D5a.csv (`../data/D5a.csv`, CSV local non livré) |
+| D5b | Calibration V2 | 660 × 34 | 335 | 325 | 65 | 9 | 995 | D5b.csv (`../data/D5b.csv`, CSV local non livré) |
+| D5c | Test V2 | 1 320 × 34 | 670 | 650 | 90 | 12 | 564 | D5c.csv (`../data/D5c.csv`, CSV local non livré) |
 
 | Jeu | Début du calendrier brut UTC | Première ligne retenue UTC | Dernière ligne retenue UTC | Brut | Avant tirage |
 |---|---|---|---|---|---|
@@ -155,7 +155,7 @@ Les CSV contiennent **34 colonnes** : neuf métadonnées et **25 caractéristiqu
 | `missing_ip` | binaire | 1 si IP absente ou invalide après normalisation | IP |
 | `users_per_ip_10min` | entier | nombre de comptes distincts à cette IP dans [t−10 min,t), union avec le compte courant si connu. 0 sans IP. | IP globale |
 
-**Compatibilité Keycloak.** Les 25 variables sont calculables en différé à partir de `userId`, `ipAddress`, `time` et du type LOGIN/LOGIN_ERROR. Les horaires seuls n’exigent que `time`. Les signaux `IP+C` exigent un contexte par compte et une IP exploitable. Le signal `IP globale` exige aussi toutes les tentatives sur l’adresse pendant la fenêtre, avec déduplication et politique de retard. Les champs nécessaires existent dans le contrat de collecte, mais cela n’atteste pas le calcul applicatif de ces 25 features. L’inférence courante applique un autre contrat de quatre variables. [Extracteur causal historique](../../public_dataset/src/events.py#L89) · [Fenêtre réseau globale](../src/dataset.py#L70) · [Collecteur Keycloak](../../../../backend/app/modules/audit/collector.py)
+**Compatibilité Keycloak.** Les 25 variables sont calculables en différé à partir de `userId`, `ipAddress`, `time` et du type LOGIN/LOGIN_ERROR. Les horaires seuls n’exigent que `time`. Les signaux `IP+C` exigent un contexte par compte et une IP exploitable. Le signal `IP globale` exige aussi toutes les tentatives sur l’adresse pendant la fenêtre, avec déduplication et politique de retard. Les champs nécessaires existent dans le contrat de collecte, mais cela n’atteste pas le calcul applicatif de ces 25 features. L’inférence courante applique un autre contrat de quatre variables. [Extracteur causal historique](../../public_dataset/src/events.py#L89) · [Fenêtre réseau globale](../src/dataset.py#L70) · [Collecteur Keycloak](../../../../../APP_DELIVERED/backend/app/modules/audit/collector.py)
 
 ### Statistiques réelles sur les CSV conservés
 
@@ -287,7 +287,7 @@ Les deux colonnes Gini sont les `feature_importances_` du diagnostic D1 arbre et
 
 ## 5. Exemples vérifiables
 
-Vingt lignes véritables de D1, choisies dans l’ordre du CSV à l’intérieur de chaque classe. Les tableaux sont des projections des mêmes lignes. L’identifiant de l’incident correspond à l’identifiant d’événement sans son dernier segment. Le CSV indiqué contient les valeurs exactes et les autres colonnes. [D1.csv](../data/D1.csv)
+Vingt lignes véritables de D1, choisies dans l’ordre du CSV à l’intérieur de chaque classe. Les tableaux sont des projections des mêmes lignes. L’identifiant de l’incident correspond à l’identifiant d’événement sans son dernier segment. Le CSV indiqué contient les valeurs exactes et les autres colonnes. D1.csv (`../data/D1.csv`, CSV local non livré)
 
 | Événement | Classe | Scénario | Profil | Rôle | Site | Instant UTC |
 |---|---|---|---|---|---|---|
@@ -422,3 +422,6 @@ Le coefficient ci-dessous est la somme des minima des fréquences normalisées p
 - **La mobilité nominale n’a pas l’effet annoncé par le paramètre.** Les deux IP régulières du même compte ont le même octet final. Le remappage supprime le préfixe et donc le choix selon le taux de mobilité. Les changements restant observables viennent du NAT et des exceptions de scénario. L’heure d’entrée et le warm-up sont définis par le jour nominal. Le décalage D5 et les intervalles peuvent faire franchir minuit, comme le dernier instant effectivement retenu de D5b. Le tri causal utilise bien les timestamps finaux.
 
 **Portée des preuves.** Le contexte intersite disjoint et les cohortes chronologiques protègent contre la réutilisation directe d’utilisateurs et d’incidents. Ils partagent néanmoins les mêmes mécanismes de scénario, espaces IP remappés et formes de lois. Les profils artificiels, la contrainte d’une session de base par jour et l’équilibrage par événements limitent la transposition. Il manque des cas de comptes inconnus, d’IP absentes, une véritable mobilité des IP régulières, des activités de terminaux et des preuves d’incident indépendantes. Le scénario réparti étale une session sur plusieurs fenêtres, sans constituer une campagne sur plusieurs jours. Les remplacements de l’issue et le NAT diluent des signaux, sans modéliser fidèlement la charge ou l’infrastructure d’un déploiement Keycloak. Aucun des chiffres présentés ne démontre une discrimination en exploitation.
+
+
+> Note de diffusion : les huit CSV D1 à D5c cités ici existent localement sous `/home/monol/Projets/PHS-DIA/experiments/ml/supervised_boosting/data/`, mais ne sont pas livrés dans Git. Leurs chemins relatifs historiques restent indiqués comme texte. Le lien du collecteur vise l’instantané applicatif de référence conservé, sans prétendre reconstituer une source absente.

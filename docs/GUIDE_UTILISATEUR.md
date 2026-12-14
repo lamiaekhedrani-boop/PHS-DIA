@@ -4,7 +4,7 @@
 
 Ce guide décrit les fonctions présentes dans la version de référence `334f0d7`, après la refonte UI/UX validée. Adresse de l’application : **http://localhost:8080**. La connexion Keycloak utilise le même site sous `/iam`. Cette livraison est destinée au développement et à la démonstration avec des données exclusivement fictives. Elle n’est ni certifiée ni qualifiée pour un usage hospitalier réel.
 
-L’état de référence validé de la pile permanente `phs-dia-dev-7b2` ne comporte **aucun modèle ML actif**. Il n’est pas recontrôlé en ligne pendant la rédaction de ce guide. Les règles de détection restent disponibles. Si l’utilisatrice active ensuite un candidat manuellement, l’état de son écran peut naturellement différer.
+L’état de référence validé de la pile permanente `phs-dia-dev-7b2` ne comporte **aucun modèle ML actif**. Il n’est pas recontrôlé en ligne pendant la rédaction de ce guide. Les règles de détection restent disponibles. Si ADMIN_SYS active ensuite un candidat manuellement, l’état de son écran peut naturellement différer.
 
 Les captures sont celles de la recette isolée du **Lot6B**, correspondant au design validé, et non de nouvelles captures de la pile permanente. Comptes fictifs, compteurs, dates, versions de test et métriques visibles sont historiques. En particulier, **Isolation Forest v3 visible dans certaines captures n’est pas un modèle actif permanent**. Les figures ne doivent pas servir de valeurs attendues pour une nouvelle démonstration.
 

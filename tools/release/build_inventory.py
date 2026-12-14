@@ -26,10 +26,10 @@ items=[
 ('Démonstration','docs/GUIDE_DEMONSTRATION.md','7f507de','Scénarios principal/secours prêts','Exécution personnelle restant à effectuer'),
 ('Cycle ML manuel','docs/GUIDE_ACTIVATION_ML.md','7f507de','Procédure prête; non exécutée','CSV34907 octets, projection S1 existant; aucun modèle actif permanent'),
 ('Décisions ouvertes','docs/DECISIONS_A_VALIDER.md','7f507de','Sept propositions en attente','Aucune acceptation automatique au Lot8E'),
-('Audit initial','docs/APPLICATION_STATUS.md','Rapport10/12/2026, copie documentaire Lot8E','Source locale retrouvée et préservée à l’identique','Original non suivi conservé dans le worktree expérimental; pas de FRONTEND_REVIEW retrouvé'),
+('Audit initial','docs/APPLICATION_STATUS.md','Rapport10/12/2026, copie documentaire Lot8E','Original local préservé; lien de pilotage retiré de la copie avec traçabilité','Original non suivi conservé dans le worktree expérimental; pas de FRONTEND_REVIEW retrouvé'),
 ('Sécurité','docs/SECURITY_VALIDATION.md','Lot5, e9532d0','Preuve historique complétée par Lots6/7/7B','Restauration du checkpoint revalidée ensuite; risques résiduels maintenus'),
 ('Recette finale isolée','docs/FINAL_ACCEPTANCE_REPORT.md','e6471ee','Preuve historique, avant mise à jour permanente','Ne pas lire ses demandes d’autorisation comme encore ouvertes après Lot7B'),
-('Recette permanente','docs/PERMANENT_DEPLOYMENT_VALIDATION.md','50ad8e1','Validée par l’utilisatrice','État au12/12/2026; pas de requalification au Lot8E'),
+('Recette permanente','docs/PERMANENT_DEPLOYMENT_VALIDATION.md','50ad8e1','Recette acceptée','État au12/12/2026; pas de requalification au Lot8E'),
 ('Sauvegarde/restauration','docs/guides/MAINTENANCE.md','5073aec, fondé Lot7B','Procédures et restauration de contrôle documentées','Sauvegardes privées horsGit; sauvegarde postmigration non restaurée lors de ce lot'),
 ('Suivi/traçabilité','docs/TRACABILITE.md','Lots1–8, preuves datées','Conservés; synthèse actuelle dans rapport final','Statuts locaux ne sont pas certification hospitalière'),
 ]

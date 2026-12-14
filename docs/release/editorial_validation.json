@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-14",
+  "baseline_commit": "fefd429",
+  "checks": {
+    "initial_tracked_files": 630,
+    "removed_agent_files": 3,
+    "changed_existing_files": 49,
+    "protected_files_identical": 369,
+    "notebooks_identical": 29,
+    "original_scientific_entries": 222,
+    "editorial_markdown_revisions": 8,
+    "supplements_recovered_without_execution": 1,
+    "private_archive_verified": true,
+    "pdfs": {
+      "docs/GUIDE_UTILISATEUR.pdf": {
+        "pages": 15,
+        "bytes": 399519,
+        "sha256": "68cbc411d3746e7cb78bed018f578c782e9c78cadf70b6d69d56cbc0dc71089b",
+        "regenerated": true
+      },
+      "docs/ml_scientific/ML_SCIENTIFIC_STUDY.pdf": {
+        "pages": 51,
+        "bytes": 501125,
+        "sha256": "f5a1c6f196bc8c877f7a8a27061555004c3ba9fe1130af93b1009574b6bab69f",
+        "regenerated": false
+      },
+      "docs/specifications/SDD_PHS-DIA_v1.0.pdf": {
+        "pages": 14,
+        "bytes": 152105,
+        "sha256": "67b9a72ec47f5077a208c5030f669c5176aee71b1fd57a1f9ed585ee4ac534d0",
+        "regenerated": false
+      },
+      "docs/specifications/SDD_PHS-DIA_v2.0.pdf": {
+        "pages": 38,
+        "bytes": 655667,
+        "sha256": "f39dc980f896ccb471c090fca74100c9c9c7e74e1202f0ea864440aa5b18cd3a",
+        "regenerated": true
+      },
+      "docs/specifications/SRS_PHS-DIA_v1.0.pdf": {
+        "pages": 21,
+        "bytes": 118248,
+        "sha256": "00f1a80253aeb875d59fc426b794f2b44d775bb26013fcbe73e971a758ffb5d1",
+        "regenerated": false
+      },
+      "docs/specifications/SRS_PHS-DIA_v2.0.pdf": {
+        "pages": 34,
+        "bytes": 196721,
+        "sha256": "03e7a9cf82c9dda4a6db3581e28781372ceb6a0327f048ed2d03c0c2e4107b99",
+        "regenerated": true
+      }
+    },
+    "secret_checked_files": 543,
+    "known_secret_values_compared": 5,
+    "experimental_untracked_preserved": 35,
+    "local_links": 1537
+  },
+  "errors": [],
+  "limitations": [
+    "Aucun contrôle applicatif, Docker ou entraînement exécuté",
+    "Aucune métrique scientifique recalculée",
+    "Liens externes non balayés",
+    "Rapport frontend initial non retrouvé",
+    "Historique Git conservé; noms de preuves historiques maintenus pour la provenance"
+  ]
+}

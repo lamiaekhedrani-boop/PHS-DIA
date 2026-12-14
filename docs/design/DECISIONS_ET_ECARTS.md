@@ -4,7 +4,7 @@
 
 | ID | Objet / référence initiale | Réalisation et preuve | Statut / décision |
 | --- | --- | --- | --- |
-| D-01 | SDD §5.5 volume >3× moyenne, WARNING; EF-38 | ≥10 LOGIN/LOGIN_ERROR en dix minutes, Haute; tests bornes, étude relative Lot7 | Écart accepté explicitement par l’utilisatrice au Lot7B. Maintenir le fixe; aucun relatif activé |
+| D-01 | SDD §5.5 volume >3× moyenne, WARNING; EF-38 | ≥10 LOGIN/LOGIN_ERROR en dix minutes, Haute; tests bornes, étude relative Lot7 | Écart accepté explicitement par la responsable du projet au Lot7B. Maintenir le fixe; aucun relatif activé |
 | D-02 | EI-14 et H-05 HTTPS | HTTP sur 127.0.0.1:8080; TLS éprouvé seulement sur isolé | Restriction locale autorisée; EI-14 non satisfaite dans la révision permanente. Pas d’acceptation pour Internet |
 | D-03 | EF-39 application d’un modèle | Aucun actif permanent; règles fonctionnelles; modèle de test isolé seulement | État opérationnel accepté pour la recette locale, obligation/capacité ML conservée. Toute activation future exige décision explicite |
 | D-04 | SDD modèle.pkl / AnomalyScore / features larges | Reconstruction depuis samples/recette/version; score dans auth_events; quatre features | Conception réalisée et recettée, distincte de la proposition v1; aucun transfert d’étude XGBoost |

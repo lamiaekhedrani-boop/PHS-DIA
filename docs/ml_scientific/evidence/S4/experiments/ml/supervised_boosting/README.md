@@ -2,7 +2,7 @@
 
 Le [rapport unique](reports/SUPERVISED_ML_STUDY.md) contient le protocole, les résultats et les décisions. Les données synthétiques et modèles locaux sont ignorés par Git. La liste des fichiers RBA supprimés est [conservée ici](results/rba_cleanup.json).
 
-Depuis ce répertoire, activer l'environnement expérimental existant en Python 3.12. Les versions utilisées sont listées dans [les dépendances de l'étude RBA](../public_dataset/requirements.txt).
+Depuis ce répertoire, activer l'environnement expérimental existant en Python 3.12. Les versions utilisées sont listées dans [les dépendances de l'étude RBA](../../../../S3/experiments/ml/public_dataset/requirements.txt).
 
 ```bash
 source /tmp/phs-public-venv/bin/activate

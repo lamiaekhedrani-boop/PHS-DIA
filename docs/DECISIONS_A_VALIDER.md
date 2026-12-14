@@ -6,7 +6,7 @@ L’acceptation de la production des SRS/SDD v2.0 au commit `fd70300` ne vaut pa
 
 ## Tableau de décision
 
-| ID | Objet | Statut actuel | Décision utilisatrice |
+| ID | Objet | Statut actuel | Décision de projet |
 | --- | --- | --- | --- |
 | P-01 | Garantie d’intégrité et modèle de menace | En attente | À renseigner explicitement |
 | P-02 | Expiration de jeton et renouvellement SSO | En attente | À renseigner explicitement |

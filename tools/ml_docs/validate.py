@@ -6,8 +6,18 @@ R=Path(__file__).resolve().parents[2];D=R/'docs/ml_scientific';errors=[];counts=
 def require(ok,msg):
  if not ok:errors.append(msg)
 m=json.loads((D/'evidence_manifest.json').read_text())
+editorial_path=D/'editorial_provenance.json'
+editorial=json.loads(editorial_path.read_text()) if editorial_path.exists() else {'revisions':[]}
+revisions={e['snapshot']:e for e in editorial['revisions']}
 for e in m:
- p=D/e['snapshot'];b=p.read_bytes();require(hashlib.sha256(b).hexdigest()==e['sha256'],'snapshot hash '+e['snapshot']);require(len(b)==e['bytes'],'snapshot bytes '+e['snapshot'])
+ p=D/e['snapshot'];b=p.read_bytes();revision=revisions.get(e['snapshot'])
+ if revision:
+  require(p.suffix=='.md','editorial changes outside Markdown '+e['snapshot'])
+  require(hashlib.sha256(b).hexdigest()==revision['editorial_sha256'],'editorial hash '+e['snapshot'])
+  require(len(b)==revision['editorial_bytes'],'editorial bytes '+e['snapshot'])
+  require(revision['original_sha256']==e['sha256'],'original hash declaration '+e['snapshot'])
+  b=subprocess.check_output(['git','show',revision['original_repository_revision']+':'+str(p.relative_to(R))],cwd=R)
+ require(hashlib.sha256(b).hexdigest()==e['sha256'],'snapshot hash '+e['snapshot']);require(len(b)==e['bytes'],'snapshot bytes '+e['snapshot'])
  if e['origin']=='git':original=subprocess.check_output(['git','show',e['commit']+':'+e['source']],cwd=R)
  else:original=(Path('/home/monol/Projets/PHS-DIA')/e['source']).read_bytes()
  require(original==b,'original mismatch '+e['snapshot'])
@@ -40,8 +50,8 @@ for f in ['selected_results.csv','verified_metrics.csv']:
    tolerance=max(1e-8,2/min(tn+fp,tp+fn)) if row.get('study')=='S3' else 1e-8
    require(abs(float(row['balanced_accuracy'])-expected)<=tolerance,'balanced accuracy '+row['source'])
 mc=json.loads((D/'tables/metric_checks.json').read_text());require(not mc['discrepancies'],'metric discrepancies');counts['metric_records']=mc['metric_records']
-# Liens des documents produits (archives inchangées explicitement séparées).
-files=list(D.glob('*.md'))+[R/'docs/ML_DOCUMENTATION_VALIDATION.md',R/'LOT8_CHECKPOINT.md',R/'docs/README.md']
+# Liens des documents produits (révisions des archives tracées séparément).
+files=list(D.glob('*.md'))+[R/'docs/ML_DOCUMENTATION_VALIDATION.md',R/'docs/EDITORIAL_CLEANUP_REPORT.md',R/'docs/README.md']
 missing=[];links=0
 for p in files:
  if not p.exists():continue
@@ -73,5 +83,5 @@ if baseline.exists():
  for n,h in old.items():require((exp/n).is_file() and hashlib.sha256((exp/n).read_bytes()).hexdigest()==h,'untracked changed '+n)
  counts['preserved_untracked_files']=len(old)
 else:counts['preserved_untracked_files']='baseline absente : contrôle différentiel non rejoué'
-result=dict(checks=counts,errors=errors,missing_links=missing,limitations=['Pas de recalcul AP/AUC sans scores','Pas de réexécution des notebooks/entraînements','Pas de nouvelle recette applicative ou Docker','Archives historiques conservées à l’identique; liens historiques exclus du contrôle éditorial'])
+result=dict(checks=counts,errors=errors,missing_links=missing,limitations=['Pas de recalcul AP/AUC sans scores','Pas de réexécution des notebooks/entraînements','Pas de nouvelle recette applicative ou Docker','Originaux des archives préservés; révisions éditoriales Markdown tracées séparément'])
 (D/'tables/documentation_checks.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');print(json.dumps(result,ensure_ascii=False,indent=2));raise SystemExit(bool(errors))

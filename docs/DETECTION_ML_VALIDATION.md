@@ -4,7 +4,7 @@
 
 Référence `f79b688` sur `feat/application-finalization`. Recette dans le worktree `/tmp/phs-dia-lot1` avec le projet Compose `phs-dia-lot1`, le proxy local sur 18881 et un volume dédié `phs-dia-lot2_postgres-data`. Les deux volumes du Lot 1 sont conservés. `phs-dia-dev` est hors de cette recette. Les études ML ne sont pas intégrées. Aucun modèle ne préexiste dans la base neuve. Les imports de cette recette sont nommés `TEST-Lot2-*.csv`. Les activations ne valent que sur cette pile et ne constituent pas une validation scientifique.
 
-Références examinées : [AGENTS.md](../AGENTS.md), [SRS EF-38 à EF-44 et EF-49 à EF-53](specifications/SRS_PHS-DIA_v1.0.pdf), [SDD §5](specifications/SDD_PHS-DIA_v1.0.pdf), audit `docs/APPLICATION_STATUS.md` dans le worktree expérimental et [recette du Lot 1](KEYCLOAK_AUDIT_VALIDATION.md). Les PDF ont été exploités à partir de leur extraction texte.
+Références examinées : [SRS EF-38 à EF-44 et EF-49 à EF-53](specifications/SRS_PHS-DIA_v1.0.pdf), [SDD §5](specifications/SDD_PHS-DIA_v1.0.pdf), audit `docs/APPLICATION_STATUS.md` dans le worktree expérimental et [recette du Lot 1](KEYCLOAK_AUDIT_VALIDATION.md). Les PDF ont été exploités à partir de leur extraction texte.
 
 ## Conformité des règles
 

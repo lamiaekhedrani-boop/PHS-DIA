@@ -80,15 +80,15 @@ Les écritures interrogeant PostgreSQL ont été revues pour l’utilisation de 
 - Le certificat local éphémère `localhost` a été approuvé explicitement par le client de test. Le port TLS parallèle 18882 a répondu 200 sur `/health` avec TLS 1.3. Le parcours OIDC complet utilise le port 18881 configuré dans le realm existant. La configuration TLS de production reste à éprouver de bout en bout.
 - Une première relance du build npm a échoué parce que l’override du manifeste fixait toujours 11.0.9. Manifeste et verrou sont désormais alignés, `npm ci` et l’audit complet ont réussi. La variante finale de l’image backend conserve les versions transitives observées avant le changement.
 
-## Reprise de la session
+## Restauration des sources et portée des preuves
 
-Le worktree temporaire a disparu avant le commit. Les corrections et le rapport ont été restaurés à partir du journal de la session. Les sources backend, les contraintes Python et le test de sécurité restaurés correspondent aux fichiers lus dans le conteneur testé. Les vérifications de syntaxe des scénarios JavaScript et des sources Python modifiées ainsi que `git diff --check` ont été rejouées. Les résultats de la recette connectée proviennent de la session précédente. Les deux piles ont été observées à l’arrêt et leurs volumes sont présents.
+Le worktree temporaire a disparu avant le commit. Les corrections et le rapport ont été restaurés à partir du journal de travail conservé. Les sources backend, les contraintes Python et le test de sécurité restaurés correspondent aux fichiers lus dans le conteneur testé. Les vérifications de syntaxe des scénarios JavaScript et des sources Python modifiées ainsi que `git diff --check` ont été rejouées. Les résultats de la recette connectée proviennent de l’exécution antérieure à cette restauration. Les deux piles ont été observées à l’arrêt et leurs volumes sont présents.
 
 ## Modifications et reproduction
 
 `backend/app/core/security.py`, `backend/app/main.py`, routeurs ML et comptes, `backend/requirements.txt`, `backend/tests/test_security.py`, configuration Nginx, verrou et override npm, contraintes transitives Python, Dockerfile backend, client API React, vue clinique et scénarios Chromium. Le SRS et le suivi sont référencés dans [TRACABILITE.md](TRACABILITE.md) et [SUIVI.md](SUIVI.md).
 
-Reprendre la pile et le fichier d’environnement protégé du Lot 4. Le fichier temporaire `/tmp/phs-dia-lot2.env` a disparu entre les sessions. Pour rejouer la recette sur le volume conservé, il faut restaurer ce fichier depuis une copie protégée avec les valeurs de recette d’origine et `PHS_LOT1_VOLUME=phs-dia-lot2_postgres-data`. Exécuter ensuite le scénario sans activer les options historiques qui entraînent un modèle.
+Reprendre la pile et le fichier d’environnement protégé du Lot 4. Le fichier temporaire `/tmp/phs-dia-lot2.env` n’était plus disponible lors du contrôle suivant. Pour rejouer la recette sur le volume conservé, il faut restaurer ce fichier depuis une copie protégée avec les valeurs de recette d’origine et `PHS_LOT1_VOLUME=phs-dia-lot2_postgres-data`. Exécuter ensuite le scénario sans activer les options historiques qui entraînent un modèle.
 
 ```bash
 docker compose --env-file /tmp/phs-dia-lot2.env -f compose.yaml -f infra/qa/compose.audit.yaml -p phs-dia-lot1 up --build --wait --wait-timeout 240

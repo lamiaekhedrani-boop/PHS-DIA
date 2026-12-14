@@ -20,7 +20,7 @@ for p in ROOT.glob('docs/specifications/*v1.0.pdf'):
 print('53 EF uniques, titres et énoncés conservés; deux PDF v1.0 inchangés')
 links=anchors=0
 errors=[]
-files=[ROOT/'README.md',ROOT/'LOT8_CHECKPOINT.md',*sorted((ROOT/'docs').rglob('*.md'))]
+files=[ROOT/'README.md',ROOT/'docs/EDITORIAL_CLEANUP_REPORT.md',*sorted((ROOT/'docs').rglob('*.md'))]
 for p in files:
     for raw in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)',p.read_text()):
         raw=raw.strip().strip('<>')

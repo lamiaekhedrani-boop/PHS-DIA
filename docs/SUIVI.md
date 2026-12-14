@@ -64,11 +64,11 @@ Les références SRS et SDD ont été relues à partir de leur extraction locale
 - [x] Arbitrage utilisateur appliqué : seuil fixe 10/10 minutes; écart au relatif du SDD documenté.
 - [ ] Aucun modèle permanent actif : fonctionnement par règles, décision ML future distincte.
 - [ ] HIGH des images/JAR, mitigation JDK provisoire, réconciliation durable et actualisation du statut de collecte restent documentés. Aucune validation d’exposition publique.
-- [ ] Revue utilisateur finale puis autorisation du Lot8.
+- [x] Acceptation de la recette permanente enregistrée au commit `50ad8e1`.
 
 ## Lot8A — documentation technique
 
-Lot7B.2 validé par l’utilisatrice au commit `50ad8e1`. README réorganisé, [index documentaire](README.md), [inventaire](DOCUMENTATION_INVENTORY.md) et six guides techniques créés. Les rapports et artefacts historiques sont conservés. Voir [LOT8_CHECKPOINT](../LOT8_CHECKPOINT.md) pour le guide utilisateur, les UML, le dossier scientifique et la démonstration restant à produire. Aucun contrôle applicatif relancé, aucune modification du permanent ni entraînement dans ce lot documentaire.
+Recette Lot7B.2 acceptée au commit `50ad8e1`. README réorganisé, [index documentaire](README.md), [inventaire](DOCUMENTATION_INVENTORY.md) et six guides techniques créés. Les rapports et artefacts historiques sont conservés. Le guide utilisateur, les UML, le dossier scientifique et la démonstration sont recensés dans l’[index documentaire](README.md). Aucun contrôle applicatif relancé, aucune modification du permanent ni entraînement dans ce lot documentaire.
 
 ## Lot8B — spécifications et conception
 

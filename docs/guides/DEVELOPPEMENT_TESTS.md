@@ -1,6 +1,6 @@
 # Développement et tests
 
-[Documentation](../README.md) · [Consignes AGENTS](../../AGENTS.md)
+[Documentation](../README.md) · [Checklist de livraison](../RELEASE_CHECKLIST.md)
 
 ## Environnement et branches
 
@@ -54,7 +54,7 @@ Les migrations se trouvent dans [versions](../../backend/migrations/versions/). 
 
 [ keycloak-lot7b.mjs](../../frontend/integration/keycloak-lot7b.mjs) est une sonde de copie de contrôle : crée deux comptes administrateurs synthétiques, les enrôle, teste mauvais/bons OTP et les conserve désactivés. [lot7b_otp_env.py](../../tools/lot7b_otp_env.py) lit uniquement la base de contrôle `candidate_iam`; il ne doit pas être détourné vers la base permanente. La valeur interne OTP Keycloak doit être encodée en Base32 pour le générateur de la sonde; ne jamais afficher cette valeur.
 
-Un fichier `--env-file` doit être local, ignoré et protégé (0600). Il contient les identifiants de la cible choisie. Les fichiers temporaires historiques sous `/tmp` ne sont pas des dépendances reproductibles garanties après redémarrage. Les recréer de manière autorisée depuis les scripts versionnés ou la procédure IAM; ne pas demander les mots de passe dans une conversation.
+Un fichier `--env-file` doit être local, ignoré et protégé (0600). Il contient les identifiants de la cible choisie. Les fichiers temporaires historiques sous `/tmp` ne sont pas des dépendances reproductibles garanties après redémarrage. Les recréer de manière autorisée depuis les scripts versionnés ou la procédure IAM; ne pas transmettre les mots de passe par des canaux non protégés.
 
 Exemple de syntaxe, **sur une pile de test isolée préparée**, avec son fichier de configuration :
 
@@ -68,4 +68,4 @@ Le chemin doit être remplacé par celui d’un fichier réellement préparé. A
 
 [frontend-ci.yml](../../.github/workflows/frontend-ci.yml) vise les PR/pushs sur `main`, avec droits de lecture, Node 24, npm ci, lint, typage, Chromium, tests, build et audit npm. Aucune CI backend ou livraison automatique n’est définie dans ce workflow. Aucune nouvelle exécution distante n’a été consultée ou déclenchée au Lot8A.
 
-Pour une modification documentaire, contrôler les liens/fichiers, les commandes contre les sources, les versions et les secrets; `git diff --check` complète ces contrôles. Les guides décrivent des commandes, pas de nouveaux résultats de tests. Les preuves applicatives validées restent dans les rapports de lots. Le futur guide utilisateur, les UML, les captures de livraison et le dossier scientifique sont suivis dans [LOT8_CHECKPOINT](../../LOT8_CHECKPOINT.md).
+Pour une modification documentaire, contrôler les liens/fichiers, les commandes contre les sources, les versions et les secrets; `git diff --check` complète ces contrôles. Les guides décrivent des commandes, pas de nouveaux résultats de tests. Les preuves applicatives validées restent dans les rapports de lots. Le guide utilisateur, les UML, les captures historiques et le dossier scientifique sont recensés dans l’[index documentaire](../README.md).

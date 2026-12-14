@@ -143,7 +143,7 @@
     "deliverable": "Audit initial",
     "path": "docs/APPLICATION_STATUS.md",
     "version": "Rapport10/12/2026, copie documentaire Lot8E",
-    "status": "Source locale retrouvée et préservée à l’identique",
+    "status": "Original local préservé; lien de pilotage retiré de la copie avec traçabilité",
     "limit": "Original non suivi conservé dans le worktree expérimental; pas de FRONTEND_REVIEW retrouvé"
   },
   {
@@ -164,7 +164,7 @@
     "deliverable": "Recette permanente",
     "path": "docs/PERMANENT_DEPLOYMENT_VALIDATION.md",
     "version": "50ad8e1",
-    "status": "Validée par l’utilisatrice",
+    "status": "Recette acceptée",
     "limit": "État au12/12/2026; pas de requalification au Lot8E"
   },
   {

@@ -1,6 +1,6 @@
 # Index des preuves et références Git
 
-Les instantanés sont des copies exactes de fichiers légers. Aucun dataset brut, modèle entraîné, cache ou secret de configuration n’est transféré. Les deux dernières études étaient non committées : leur rattachement à 1efe6a4 est une base technique, et non un commit validant leurs résultats. Les fichiers du worktree expérimental restent intacts.
+Les instantanés ont été collectés à l’identique. Les titres/liens de certains Markdown ont ensuite été révisés sans changer leurs résultats; les empreintes avant/après figurent dans le [registre éditorial](editorial_provenance.json). Le manifeste initial et les originaux du commit `fefd429` sont conservés. Aucun dataset brut, modèle entraîné, cache ou secret de configuration n’est transféré. Les deux dernières études étaient non committées : leur rattachement à 1efe6a4 est une base technique, et non un commit validant leurs résultats. Les fichiers du worktree expérimental restent intacts.
 
 ## S1
 

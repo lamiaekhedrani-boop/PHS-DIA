@@ -41,7 +41,7 @@ La branche finale n’étant pas poussée, aucune réussite de CI GitHub sur son
 
 ## Limites connues maintenues
 
-- Aucun modèle actif permanent; l’utilisatrice reste seule à effectuer le cycle manuel si souhaité.
+- Aucun modèle actif permanent; ADMIN_SYS reste responsable du le cycle manuel si souhaité.
 - Sept propositions de conception ouvertes et démonstration personnelle non exécutée.
 - ENF à 100 000 événements non entièrement qualifiées; mesure de règles seule non assimilée au batch ML complet.
 - Réconciliation IAM/PostgreSQL et couverture de journalisation encore partielles.

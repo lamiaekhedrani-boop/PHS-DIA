@@ -1,4 +1,4 @@
-# Résumé transmissible pour revue avec ChatGPT
+# Synthèse scientifique pour revue technique
 
 Projet PHS-DIA, branche `experiment/ml-scientific-validation`, base `2c5f9e6`. Le ML applicatif est intact. Rien n’a été déployé. Tous les jeux sont synthétiques, et le réentraînement est une simulation locale.
 

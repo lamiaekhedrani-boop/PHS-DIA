@@ -1,6 +1,6 @@
 # Documentation PHS-DIA
 
-[Accueil du dépôt](../README.md) · [Checkpoint de livraison](../LOT8_CHECKPOINT.md)
+[Accueil du dépôt](../README.md) · [Checklist de livraison](RELEASE_CHECKLIST.md)
 
 ## Lire l’état actuel
 
@@ -32,21 +32,25 @@ La production documentaire des éditions v2.0 a été acceptée au commit `fd703
 - [Sept propositions à valider](DECISIONS_A_VALIDER.md), toutes en attente de décision explicite.
 - [Supports/provenance et reproduction](demonstration/README.md), [rapport de validation](USER_DOCUMENTATION_VALIDATION.md).
 
-Les captures sont historiques et identifiées; l’état permanent validé reste sans modèle actif jusqu’à une éventuelle manipulation explicite ultérieure par l’utilisatrice. Le scénario n’est pas une nouvelle recette réussie.
+Les captures sont historiques et identifiées; l’état permanent validé reste sans modèle actif jusqu’à une éventuelle manipulation explicite ultérieure par la responsable du projet. Le scénario n’est pas une nouvelle recette réussie.
 
 ## Livraison finale — Lot8E
 
 - [Bilan global](FINAL_PROJECT_REPORT.md), [checklist de livraison](RELEASE_CHECKLIST.md), [release notes](RELEASE_NOTES.md) et [proposition de Pull Request](PULL_REQUEST_FINAL.md).
 - [Inventaire final](release/INVENTORY.md), [synthèse des 53 EF et autres exigences](release/CONFORMITY.md), [preuves d’audit et reproduction](release/README.md).
-- [Audit initial retrouvé](APPLICATION_STATUS.md), copie exacte du rapport du 10 décembre 2026, avec [provenance](release/initial_audit_provenance.json); à lire comme état avant corrections, pas comme état final.
+- [Audit initial retrouvé](APPLICATION_STATUS.md), copie historique du rapport du 10 décembre 2026, avec retrait de lien de pilotage tracé dans sa [provenance](release/initial_audit_provenance.json); à lire comme état avant corrections, pas comme état final.
 
-Publication GitHub en attente d’autorisation. Les sept arbitrages et la démonstration personnelle restent ouverts; aucun entraînement ni intervention sur la pile n’est effectué au Lot8E. Les archives scientifiques restent intactes, y compris leurs 18 liens vers des données/anciens chemins absents. FRONTEND_REVIEW.md reste non retrouvé; aucune preuve n’est fabriquée.
+Publication GitHub en attente d’autorisation. Les sept arbitrages et la démonstration personnelle restent ouverts; aucun entraînement ni intervention sur la pile n’est effectué au Lot8E. Les résultats scientifiques sont conservés. Les 18 références d’archives ont été traitées avec une [traçabilité éditoriale](release/editorial_link_resolutions.json) : neuf liens rétablis et neuf références à des CSV locaux non livrés. `FRONTEND_REVIEW.md` reste non retrouvé; cette absence de preuve est documentée.
+
+## Contrôle éditorial de livraison
+
+Le [rapport de nettoyage](EDITORIAL_CLEANUP_REPORT.md) décrit l’archivage local du pilotage, les reformulations, les corrections de liens et la préservation des preuves. Le [registre des liens](release/editorial_link_resolutions.json) et le [registre des révisions scientifiques](ml_scientific/editorial_provenance.json) distinguent les corrections éditoriales des résultats originaux.
 
 ## Références et preuves
 
-Le [SRS v1.0](specifications/SRS_PHS-DIA_v1.0.pdf) définit les comportements et autorisations; le [SDD v1.0](specifications/SDD_PHS-DIA_v1.0.pdf) décrit l’architecture proposée. Les écarts sont explicités dans l’[inventaire documentaire](DOCUMENTATION_INVENTORY.md), sans modifier les spécifications. [AGENTS.md](../AGENTS.md) définit les règles permanentes de travail.
+Le [SRS v1.0](specifications/SRS_PHS-DIA_v1.0.pdf) définit les comportements et autorisations; le [SDD v1.0](specifications/SDD_PHS-DIA_v1.0.pdf) décrit l’architecture proposée. Les écarts sont explicités dans l’[inventaire documentaire](DOCUMENTATION_INVENTORY.md), sans modifier les spécifications.
 
-Le [suivi](SUIVI.md) et la [traçabilité](TRACABILITE.md) regroupent les validations. Pour une preuve de résultat ou une instruction opératoire actuelle, utiliser le [rapport permanent](PERMANENT_DEPLOYMENT_VALIDATION.md). Le [checkpoint du Lot7B](../LOT7B_CHECKPOINT.md) retrace les incidents et leur résolution; ses anciennes sections ne décrivent pas toutes l’état courant.
+Le [suivi](SUIVI.md) et la [traçabilité](TRACABILITE.md) regroupent les validations. Pour une preuve de résultat ou une instruction opératoire actuelle, utiliser le [rapport permanent](PERMANENT_DEPLOYMENT_VALIDATION.md). L’[historique de mise en service](DEPLOYMENT_HISTORY.md) retrace les incidents et leur résolution; ses anciennes sections ne décrivent pas toutes l’état courant.
 
 | Étape historique | Rapport conservé |
 | --- | --- |

@@ -10,7 +10,7 @@ Application locale de référence : **http://localhost:8080**; connexion Keycloa
 
 ### Comptes et contextes navigateur
 
-Prévoir les comptes **existants et autorisés** suivants, identifiés par l’utilisatrice hors du rapport :
+Prévoir les comptes **existants et autorisés** suivants, identifiés par la responsable du projet hors du rapport :
 
 | Repère de scénario | Compte requis | Usage |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ Utiliser un profil/contexte navigateur séparé par identité, ou se déconnecte
 - Ouvrir les guides [utilisateur](GUIDE_UTILISATEUR.md), [activation ML manuelle](GUIDE_ACTIVATION_ML.md), [synthèse scientifique](ml_scientific/SYNTHESIS.md) et [arbitrages](DECISIONS_A_VALIDER.md).
 - Garder disponibles les captures finales du design et les rapports de recette, sans mot de passe/jeton. Aucune capture ne doit être présentée comme un état permanent courant si elle vient du Lot6B isolé.
 
-Les manipulations d’import/fitting/activation ML ne sont pas nécessaires au scénario principal. Le CSV est prêt si l’utilisatrice décide personnellement de faire cette manipulation séparément : [DEMO-S1-auth10m.csv](demonstration/fixtures/DEMO-S1-auth10m.csv). Aucun modèle de test isolé ne doit être transféré.
+Les manipulations d’import/fitting/activation ML ne sont pas nécessaires au scénario principal. Le CSV est prêt si ADMIN_SYS décide de faire cette manipulation séparément : [DEMO-S1-auth10m.csv](demonstration/fixtures/DEMO-S1-auth10m.csv). Aucun modèle de test isolé ne doit être transféré.
 
 ## 2. Fil conducteur principal
 
@@ -122,7 +122,7 @@ Expliquer la règle réellement montrée : au moins 5 échecs/10min, volume au m
 
 Dans **Modèles de détection**, montrer le contrat CSV, l’import, les métadonnées et le cycle candidat/évaluation/décision. Si la base est encore sans dataset/modèle, présenter cet état comme tel : ne pas afficher des métriques historiques en les faisant passer pour la base courante.
 
-Ouvrir le [guide d’activation ML](GUIDE_ACTIVATION_ML.md) et le fichier prêt, sans lancer **Réentraîner** ni **Approuver** dans le scénario principal. Expliquer que l’approbation avec confirmation active effectivement le candidat; il n’y a pas d’activation automatique après fitting. Une manipulation manuelle réelle peut être effectuée séparément par l’utilisatrice avec le guide; ne pas en promettre une durée ou des scores avant exécution.
+Ouvrir le [guide d’activation ML](GUIDE_ACTIVATION_ML.md) et le fichier prêt, sans lancer **Réentraîner** ni **Approuver** dans le scénario principal. Expliquer que l’approbation avec confirmation active effectivement le candidat; il n’y a pas d’activation automatique après fitting. Une manipulation manuelle réelle peut être effectuée séparément par la responsable du projet avec le guide; ne pas en promettre une durée ou des scores avant exécution.
 
 Conclure sur la [synthèse scientifique](ml_scientific/SYNTHESIS.md) : expériences insuffisantes dans plusieurs cas, précision sensible à la prévalence, limites NAT, labels synthétiques et difficulté du réentraînement supervisé sans annotations fiables. Isolation Forest est conservé pour l’intégration et la possibilité d’un fitting non supervisé; cela ne prouve pas une supériorité universelle sur XGBoost.
 

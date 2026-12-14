@@ -2,7 +2,7 @@
 
 **Date : 13 décembre 2026 · branche `feat/application-finalization` · départ `334f0d7`**
 
-Le Lot8C a été accepté par l’utilisatrice. Le Lot8D produit les guides et prépare la démonstration sans modifier les fonctionnalités ni se connecter à la pile permanente. Aucune opération Docker, authentification, modification de compte/dossier, collecte, migration, entraînement, activation ou inférence ML n’est exécutée dans cette phase.
+Les livrables scientifiques du Lot8C ont été acceptés. Le Lot8D produit les guides et prépare la démonstration sans modifier les fonctionnalités ni se connecter à la pile permanente. Aucune opération Docker, authentification, modification de compte/dossier, collecte, migration, entraînement, activation ou inférence ML n’est exécutée dans cette phase.
 
 ## 1. Livrables produits
 
@@ -14,11 +14,11 @@ Le Lot8C a été accepté par l’utilisatrice. Le Lot8D produit les guides et p
 | [DECISIONS_A_VALIDER.md](DECISIONS_A_VALIDER.md) | Sept propositions P-01..P-07 d’origine, situation actuelle, exigences, justification, conséquences et recommandations; toutes restent en attente |
 | [Supports et reproduction](demonstration/README.md) | CSV léger prêt à sélectionner, provenance, empreintes des captures et contrôles de livraison |
 
-Le guide utilisateur et la démonstration sont documentaires : le scénario n’a pas été joué dans le Lot8D. La fiche de constat de séance reste à remplir avec les résultats réellement observés par l’utilisatrice.
+Le guide utilisateur et la démonstration sont documentaires : le scénario n’a pas été joué dans le Lot8D. La fiche de constat de séance reste à remplir avec les résultats réellement observés par la responsable du projet.
 
 ## 2. Sources et vérifications de fond
 
-AGENTS.md et LOT8_CHECKPOINT.md ont été relus; les SRS/SDD v1.0 ont été consultés par extraction locale, en complément des guides et rapports déjà validés. Les figures historiques ne sont pas réinterprétées comme de nouvelles captures. Les références de conception Lot8B et les exigences restent intactes.
+Les SRS/SDD v1.0 ont été consultés par extraction locale, en complément des guides et rapports déjà validés. Les figures historiques ne sont pas réinterprétées comme de nouvelles captures. Les références de conception Lot8B et les exigences restent intactes.
 
 La rédaction a suivi le routage réel `ConnectedWorkspace`, les composants connectés de sécurité, les pages métier, les services API et les contrôles backend. Les pages historiques/mock `AuditPage`, `AlertsPage` ou `DemoWorkspace` ne servent pas à décrire le parcours permanent. Les points suivants sont explicités pour éviter des opérations inexistantes ou trompeuses :
 
@@ -71,9 +71,9 @@ Les tests backend/frontend, lint, TypeScript, build, Chromium applicatif et les 
 
 ## 7. Reproduction et livraison
 
-Voir [supports et commandes](demonstration/README.md). Les commandes ont une finalité documentaire; les manipulations du scénario et du guide ML sont futures, manuelles et distinctes. LOT8_CHECKPOINT.md et l’index documentaire sont actualisés. Les sources historiques, expérimentations, datasets originaux, comptes et volumes restent préservés.
+Voir [supports et commandes](demonstration/README.md). Les commandes ont une finalité documentaire; les manipulations du scénario et du guide ML sont futures, manuelles et distinctes. L’index documentaire est actualisé. Les sources historiques, expérimentations, datasets originaux, comptes et volumes restent préservés.
 
-Commit local des seuls livrables documentaires/supports légers sur `feat/application-finalization`, après examen de l’index. Aucun push, merge, modification/démarrage/arrêt du permanent ou début du Lot8E. Validation utilisatrice attendue avant la phase suivante.
+Commit local des seuls livrables documentaires/supports légers sur `feat/application-finalization`, après examen de l’index. Aucun push, merge ni modification/démarrage/arrêt du permanent lors de cette phase documentaire.
 
 ## 8. Bilan final des contrôles exécutés
 

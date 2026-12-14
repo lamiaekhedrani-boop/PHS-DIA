@@ -2,7 +2,7 @@
 
 ## Périmètre et provenance
 
-Branche `feat/application-finalization`, référence documentaire de départ `fd70300`, Lot8B accepté en production documentaire par l’utilisatrice. Les sept propositions de conception restent en attente de validation explicite. Aucune fonctionnalité, pile, donnée ou modèle n’est modifié dans le Lot8C. Aucun entraînement, notebook, scan applicatif, téléchargement de dataset ou test de charge n’est exécuté.
+Branche `feat/application-finalization`, référence documentaire de départ `fd70300`, Production documentaire Lot8B acceptée. Les sept propositions de conception restent en attente de validation explicite. Aucune fonctionnalité, pile, donnée ou modèle n’est modifié dans le Lot8C. Aucun entraînement, notebook, scan applicatif, téléchargement de dataset ou test de charge n’est exécuté.
 
 Les sept branches demandées ont été consultées avec Git sans checkout. Références : application initiale2c5f9e6, S1 5f9e1b7, S2 9b61c56, S3 29c627c, S4 1efe6a4. Les branches corrected/behavioral pointent toujours1efe6a4; leurs études se trouvent dans des fichiers **non committés** du worktree expérimental. Les résultats ne sont donc pas attribués à un commit inexistant. Un instantané documentaire de chaque fichier léger possède sa provenance et son SHA-256.
 
@@ -46,22 +46,22 @@ Le premier lancement de Chromium a échoué à cause de la sandbox système (Ope
 - Les données et modèles synthétiques ignorés encore présents restent dans le worktree voisin, sans transfert. L’inventaire en vérifie seulement l’existence et la taille, pas un recalcul exhaustif des features ou une nouvelle inférence.
 - Les matrices permettent de recalculer les taux au seuil; elles ne permettent pas de reconstruire AP, ROC-AUC ou les courbes sans les scores. Ces valeurs restent des résultats enregistrés avec provenance.
 - Les notebooks et anciens tests ne sont pas réexécutés : cela contredirait la contrainte de ne lancer aucune expérience. Leurs compteurs/sorties sont des preuves historiques, pas une nouvelle réussite attestée.
-- Les liens des rapports archivés sont conservés à l’identique; certains visent des données supprimées, artefacts ignorés ou anciens chemins. Le contrôle éditorial porte sur les nouveaux documents, pas sur une réécriture de ces archives.
+- Les liens des rapports archivés étaient conservés à l’identique lors de cette validation. Les corrections éditoriales ultérieures sont décrites dans le [registre de provenance](ml_scientific/editorial_provenance.json), distinct du manifeste initial. Aucun résultat numérique ni code expérimental n’a été modifié.
 - Les références externes ont été consultées pour les fondements et métadonnées officielles. Aucun téléchargement de données, envoi de code privé ou service de rendu distant n’a été utilisé. La disponibilité future de ces liens ne peut être garantie.
 - Les figures ne fournissent pas de comparaison globale valide entre études : protocoles, populations et prévalences diffèrent. Aucun seuil n’a été choisi à partir d’un nouveau test.
 
-## Décisions restant à l’utilisatrice
+## Décisions fonctionnelles en attente
 
-Validation documentaire du Lot8C, puis autorisation du Lot8D. Aucune activation ML ni modification de feature/règle n’est proposée comme action automatique. Les sept propositions du Lot8B restent en attente. Les limites de labels, représentativité, performances faibles et déploiement strictement local demeurent explicites.
+Aucune activation ML ni modification de feature/règle n’est proposée comme action automatique. Les sept propositions du Lot8B restent en attente. Les limites de labels, représentativité, performances faibles et déploiement strictement local demeurent explicites.
 
 ## Reproduction
 
 Voir les [commandes documentaires](ml_scientific/README.md). Elles agrègent les résultats, reconstruisent les figures/PDF localement et contrôlent les fichiers sans exécuter les modules de recherche. Les dépendances du rendu sont séparées des dépendances ML applicatives. Les opérations de recette, Docker, migration et entraînement sont exclues de cette procédure.
 
-## Point de finalisation après alerte de crédits
+## Finalisation documentaire
 
 Les contrôles numériques réussis ne sont pas répétés. Le contrôle de sources figées S4 a également confirmé les six SHA-256 de code attendus. Les trois pages PDF inspectées montrent des graphiques et tableaux lisibles; deux formules de cardinalité du dictionnaire ont nécessité une correction typographique, sans changement de résultat. Le PDF est régénéré depuis ces sources. Les contrôles restants sont limités au rendu, aux fichiers retenus et à Git.
 
-Les six études, annexes et sources sont livrées. Les limites décrites ci-dessus restent : reproduction complète RBA impossible avec les données locales supprimées, AP/AUC conservées sans nouvelle inférence et S5/S6 issues de fichiers initialement non committés. Aucun Lot8D n’a été commencé.
+Les six études, annexes et sources sont livrées. Les limites décrites ci-dessus restent : reproduction complète RBA impossible avec les données locales supprimées, AP/AUC conservées sans nouvelle inférence et S5/S6 issues de fichiers initialement non committés.
 
-Contrôle Git final : les SVG/CSV dérivés ont été normalisés en fins de ligne LF, sans changement des nombres. Les éventuels espaces/fins de ligne des archives scientifiques restent intacts pour conserver les SHA-256; ils sont exclus du contrôle éditorial de whitespace. Aucun contrôle numérique déjà réussi n’a été répété après l’alerte de crédits. PDF final : 51 pages A4, 501 125 octets au rendu contrôlé; les deux formules corrigées sont présentes dans le texte extrait.
+Contrôle Git final : les SVG/CSV dérivés ont été normalisés en fins de ligne LF, sans changement des nombres. Les éventuels espaces/fins de ligne des archives scientifiques restent intacts pour conserver les SHA-256; ils sont exclus du contrôle éditorial de whitespace. Les contrôles numériques déjà réussis n’ont pas été répétés lors de la finalisation documentaire. PDF final : 51 pages A4, 501 125 octets au rendu contrôlé; les deux formules corrigées sont présentes dans le texte extrait.

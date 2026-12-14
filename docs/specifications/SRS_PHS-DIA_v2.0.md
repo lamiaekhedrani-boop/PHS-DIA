@@ -8,7 +8,7 @@ Porteuse du projet : Lamiae KHEDRANI. Actualisation documentaire : Lot8B, 12 dé
 | Version | Origine | Portée |
 | --- | --- | --- |
 | 1.0 | Document initial conservé | 53 EF, interfaces, ENF et cadrage initial |
-| 2.0 | Lot8B | Conservation des identifiants/énoncés initiaux, état observé et critères, écarts/décisions explicites; approbation de cette édition en attente |
+| 2.0 | Lot8B | Conservation des identifiants/énoncés initiaux, état observé et critères, écarts/décisions explicites; production documentaire acceptée au commit fd70300; propositions en attente |
 
 ## 1. Introduction
 
@@ -36,7 +36,7 @@ Description générale, exigences spécifiques identifiées, critères et preuve
 
 ### 2.1 Perspective du produit
 
-Frontend React et backend monolithique modulaire, IAM externe Keycloak, PostgreSQL et proxy Nginx. La révision locale `phs-dia-dev-7b2` est en HTTP loopback, Keycloak 26.8.2 et Alembic 0009. Les politiques d’authentification sont natives IAM; les données cliniques ne sont accessibles qu’aux médecins affectés. Aucun modèle actif permanent au checkpoint validé; la capacité ML existe mais les règles seules fonctionnent actuellement.
+Frontend React et backend monolithique modulaire, IAM externe Keycloak, PostgreSQL et proxy Nginx. La révision locale `phs-dia-dev-7b2` est en HTTP loopback, Keycloak 26.8.2 et Alembic 0009. Les politiques d’authentification sont natives IAM; les données cliniques ne sont accessibles qu’aux médecins affectés. Aucun modèle actif permanent à la référence validée; la capacité ML existe mais les règles seules fonctionnent actuellement.
 
 ### 2.2 Fonctions principales du produit
 

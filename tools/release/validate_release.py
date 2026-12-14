@@ -10,7 +10,7 @@ def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT)
 base='7f507de'
 changed=set(git('diff','--name-only',base).decode().splitlines())
 changed.update(filter(None,git('ls-files','--others','--exclude-standard','-z').decode().split('\0')))
-allowed=lambda n:n in ['.gitignore','README.md','LOT8_CHECKPOINT.md','docs/README.md','docs/APPLICATION_STATUS.md','docs/FINAL_PROJECT_REPORT.md','docs/RELEASE_CHECKLIST.md','docs/RELEASE_NOTES.md','docs/PULL_REQUEST_FINAL.md'] or n.startswith(('docs/release/','tools/release/'))
+allowed=lambda n:n in ['.gitignore','README.md','docs/EDITORIAL_CLEANUP_REPORT.md','docs/README.md','docs/APPLICATION_STATUS.md','docs/FINAL_PROJECT_REPORT.md','docs/RELEASE_CHECKLIST.md','docs/RELEASE_NOTES.md','docs/PULL_REQUEST_FINAL.md'] or n.startswith(('docs/release/','tools/release/'))
 require(all(allowed(n) for n in changed),'Changement hors périmètre documentaire/hygiène')
 require(not git('diff','--name-only','50ad8e1','--','frontend','backend','infra','compose.yaml').decode().strip(),'Sources applicatives modifiées depuis recette')
 counts['changed_paths_in_scope']=len(changed)

@@ -10,7 +10,7 @@
 - `pdf_checks.json` : images réellement chargées, tables et absence de requête HTTP pendant le rendu du guide.
 - `validation_checks.json` : résultats des contrôles documentaires, projection CSV, propositions et confidentialité.
 
-Aucun entraînement ou activation n’est réalisé au Lot8D. L’utilisatrice peut effectuer personnellement le cycle avec le guide dédié; une simple lecture de ces documents ne modifie pas la pile. Le scénario principal présente le cycle ML sans cliquer sur les actions mutantes.
+Aucun entraînement ou activation n’est réalisé au Lot8D. ADMIN_SYS peut effectuer le cycle avec le guide dédié; une simple lecture de ces documents ne modifie pas la pile. Le scénario principal présente le cycle ML sans cliquer sur les actions mutantes.
 
 ## Reproduction documentaire locale
 

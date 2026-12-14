@@ -1,6 +1,6 @@
 # PHS-DIA — Harmonisation des interfaces et du thème Keycloak
 
-Revue visuelle en attente. Référence `e9532d0` sur `feat/application-finalization`. La revue du Lot 6 a servi de point de départ, notamment le faux état d’indisponibilité du dashboard hospitalier et la densité de la page ML. Le rapport non commité du Lot 6 avait disparu avec le worktree temporaire. Les constats de session, les captures versionnées des lots 3 et 4 et les sources ont servi à reconstituer le point de comparaison. Les exigences et frontières des modules proviennent du [SRS](specifications/SRS_PHS-DIA_v1.0.pdf) et du [SDD](specifications/SDD_PHS-DIA_v1.0.pdf).
+Revue visuelle en attente. Référence `e9532d0` sur `feat/application-finalization`. La revue du Lot 6 a servi de point de départ, notamment le faux état d’indisponibilité du dashboard hospitalier et la densité de la page ML. Le rapport non commité du Lot 6 avait disparu avec le worktree temporaire. Les constats de recette conservés, les captures versionnées des lots 3 et 4 et les sources ont servi à reconstituer le point de comparaison. Les exigences et frontières des modules proviennent du [SRS](specifications/SRS_PHS-DIA_v1.0.pdf) et du [SDD](specifications/SDD_PHS-DIA_v1.0.pdf).
 
 ## Design System et navigation
 

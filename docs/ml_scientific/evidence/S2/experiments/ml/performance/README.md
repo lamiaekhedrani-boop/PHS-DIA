@@ -18,6 +18,6 @@ Sans argument, le script réécrit les résultats sous `performance/results`. Le
 - [Résultats CSV, manifestes et contrats de caractéristiques](results/)
 - [Génération et extraction causale](../src/ueba.py)
 - [Calibration, évaluation et décision simulée](../src/optimize.py)
-- [Tests de la phase 2](../tests/test_performance.py)
+- [Tests de la phase 2](../../../../../supplements/test_performance.py)
 
 Tout le travail s'effectue sur des événements synthétiques locaux.

@@ -7,7 +7,7 @@ Cocher une opération de préparation ne signifie ni qu’elle a été exécuté
 ## 1. Terminé dans le dépôt local
 
 - [x] Branche `feat/application-finalization`, départ 7f507de et arbre initial propre vérifiés.
-- [x] AGENTS/checkpoint et documents de référence consultés; aucune fonctionnalité modifiée.
+- [x] Documents de référence consultés; aucune fonctionnalité modifiée.
 - [x] Livraison applicative locale et preuves de recette identifiées; absence de modèle actif permanente explicitement conservée.
 - [x] Code backend/frontend/infra identique à50ad8e1; aucune répétition de recette sans nécessité.
 - [x] SRS/SDD v1 conservés, v2 et 28 UML livrés; six guides techniques, guide utilisateur/PDF et dossier ML scientifique présents.
@@ -25,7 +25,7 @@ Cocher une opération de préparation ne signifie ni qu’elle a été exécuté
 
 Le résultat final des contrôles d’index/whitespace et le hash du commit local sont fournis dans le bilan de livraison. Ils ne constituent pas une autorisation de push.
 
-## 2. Intervention de l’utilisatrice encore nécessaire
+## 2. Intervention de la responsable du projet encore nécessaire
 
 - [ ] Lire le bilan et donner **une autorisation explicite de publication GitHub** de la branche applicative.
 - [ ] Décider du traitement de la PR frontend nº4 (conserver, clôturer ou signaler remplacée); ne pas la fusionner automatiquement.

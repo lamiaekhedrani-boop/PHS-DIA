@@ -10,7 +10,7 @@ DOCS=ROOT/'docs'
 OUTPUT=DOCS/'demonstration'
 files=[DOCS/n for n in ['GUIDE_UTILISATEUR.md','GUIDE_DEMONSTRATION.md','GUIDE_ACTIVATION_ML.md',
                        'DECISIONS_A_VALIDER.md','USER_DOCUMENTATION_VALIDATION.md','README.md']]
-files += [ROOT/'LOT8_CHECKPOINT.md',OUTPUT/'README.md']
+files += [ROOT/'docs/EDITORIAL_CLEANUP_REPORT.md',OUTPUT/'README.md']
 errors=[];checks={}
 def require(value,message):
  if not value:errors.append(message)
@@ -104,7 +104,7 @@ checks['python_ast']='valide'
 changed=set()
 for args in [['git','diff','--name-only','334f0d7'],['git','ls-files','--others','--exclude-standard']]:
  changed.update(subprocess.check_output(args,cwd=ROOT,text=True).splitlines())
-allowed=lambda p:p in ['LOT8_CHECKPOINT.md','docs/README.md','docs/GUIDE_UTILISATEUR.md','docs/GUIDE_UTILISATEUR.pdf',
+allowed=lambda p:p in ['docs/EDITORIAL_CLEANUP_REPORT.md','docs/README.md','docs/GUIDE_UTILISATEUR.md','docs/GUIDE_UTILISATEUR.pdf',
  'docs/GUIDE_DEMONSTRATION.md','docs/GUIDE_ACTIVATION_ML.md','docs/DECISIONS_A_VALIDER.md','docs/USER_DOCUMENTATION_VALIDATION.md'] or p.startswith(('docs/demonstration/','tools/user_docs/'))
 require(all(allowed(p) for p in changed),'Fichier hors périmètre documentaire modifié')
 checks['changed_files_in_scope']=len(changed)

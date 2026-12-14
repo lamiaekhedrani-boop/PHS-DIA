@@ -8,7 +8,7 @@ Porteuse du projet : Lamiae KHEDRANI. Lot8B, 12 décembre 2026. Référence appl
 | Version | Nature | Référence |
 | --- | --- | --- |
 | 1.0 | Conception initiale, dont plusieurs éléments proposés | PDF d’origine conservé intact |
-| 2.0 | Conception effective, schéma vérifié, UML éditables, écarts et limites | Sources actuelles et preuves des Lots1 à 7; acceptation documentaire en attente |
+| 2.0 | Conception effective, schéma vérifié, UML éditables, écarts et limites | Sources actuelles et preuves des Lots1 à 7; production documentaire acceptée au commit fd70300; propositions en attente |
 
 ## 1. Introduction
 
@@ -138,7 +138,7 @@ failures et attempts sont les décomptes du sujet sur `[t−10min,t]`, courant i
 
 ### 5.4 Inférence et reconstruction
 
-`ml.service` lit l’actif, vérifie contrat/empreinte/Scikit-learn/recette/paramètres/seuil et reconstruit l’estimateur avec cache. Le legacy-v1 sans rapport reste une compatibilité historique moins probante : il utilise les labels pour sélectionner les normales de fitting, contrairement à la recette courante unsupervised-v2. Score `-decision_function`, seuil 0, anomalie si score>0. Les métadonnées sont conservées avec l’événement; une alerte règle seule peut donc accompagner un score négatif. Sans actif : None et règles seules. Aucun modèle actif permanent au checkpoint livré.
+`ml.service` lit l’actif, vérifie contrat/empreinte/Scikit-learn/recette/paramètres/seuil et reconstruit l’estimateur avec cache. Le legacy-v1 sans rapport reste une compatibilité historique moins probante : il utilise les labels pour sélectionner les normales de fitting, contrairement à la recette courante unsupervised-v2. Score `-decision_function`, seuil 0, anomalie si score>0. Les métadonnées sont conservées avec l’événement; une alerte règle seule peut donc accompagner un score négatif. Sans actif : None et règles seules. Aucun modèle actif permanent à la référence livrée.
 
 ### 5.5 Collecte, règles et alertes
 

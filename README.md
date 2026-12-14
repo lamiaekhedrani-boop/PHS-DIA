@@ -37,9 +37,8 @@ Voir [l’architecture réelle](docs/guides/ARCHITECTURE.md) et [les permissions
 | [backend](backend/) | Monolithe modulaire, migrations et tests |
 | [infra](infra/) | Initialisation PostgreSQL, realm et thème Keycloak, overlays de déploiement/recette |
 | [docs](docs/README.md) | Guides actuels, spécifications, rapports historiques, captures et notebooks |
-| [AGENTS.md](AGENTS.md) | Règles de travail, sécurité et Git |
-| [LOT7B_CHECKPOINT.md](LOT7B_CHECKPOINT.md) | Historique opératoire de la mise en service |
-| [LOT8_CHECKPOINT.md](LOT8_CHECKPOINT.md) | Avancement documentaire et livraison restante |
+
+Voir aussi l’[historique de mise en service](docs/DEPLOYMENT_HISTORY.md), la [checklist de livraison](docs/RELEASE_CHECKLIST.md) et le [contrôle éditorial](docs/EDITORIAL_CLEANUP_REPORT.md).
 
 ## Prérequis et démarrage rapide
 
