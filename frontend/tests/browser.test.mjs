@@ -232,6 +232,51 @@ test('Chromium vérifie les thèmes, le focus et les parcours métier', {
     assert.doesNotMatch(scripts.join(' '), /Rôle de démo|Synthétique 01|Tableau de bord médical|demo-4-1|Interface initialisée|Aperçu du chargement/)
   })
 
+  await browserCase('Chromium conserve l’en-tête et le menu profil dans la fenêtre avec une police Linux large', 'entete', async () => {
+    await page.goto(devUrl)
+    await page.getByRole('heading', { name: 'Supervision de la sécurité', exact: true }).waitFor()
+    // Les métriques de DejaVu Sans reproduisent le dépassement observé sous Ubuntu CI.
+    await page.addStyleTag({ content: ':root { --font: "DejaVu Sans", system-ui, sans-serif; }' })
+    for (const width of [320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 })
+      for (const scheme of ['light', 'dark']) {
+        await media(scheme)
+        for (const role of ['ADMIN_SYS', 'ADMIN_HOSP', 'ASSISTANT', 'MEDECIN']) {
+          await evaluate('location.hash = "/settings"')
+          await page.getByRole('heading', { name: 'Paramètres', exact: true }).waitFor()
+          await page.locator('select[name="demo-role"]').selectOption(role)
+          await waitFor(() => evaluate('location.hash === "#/dashboard"'), 'le dashboard après le changement de rôle')
+          const label = `${role} / ${width}px / ${scheme} / DejaVu Sans`
+          await assertNoHorizontalOverflow(label)
+          const bounds = await page.getByRole('banner').evaluate(header => {
+            const groups = [...header.children].map(element => element.getBoundingClientRect())
+            const box = header.getBoundingClientRect()
+            const style = header.ownerDocument.defaultView.getComputedStyle(header)
+            return {
+              left: groups[0].left,
+              right: groups[1].right,
+              contentLeft: box.left + parseFloat(style.paddingLeft),
+              contentRight: box.right - parseFloat(style.paddingRight),
+              separation: groups[1].left - groups[0].right,
+            }
+          })
+          assert.ok(bounds.left >= bounds.contentLeft - 0.02 && bounds.right <= bounds.contentRight + 0.02
+            && bounds.separation >= 0, label + ' ' + JSON.stringify(bounds))
+          const profile = page.locator('header details')
+          const summary = profile.locator('summary')
+          await summary.focus()
+          await summary.press('Enter')
+          assert.equal(await profile.evaluate(element => element.open), true)
+          await profile.getByRole('link', { name: 'Mon profil', exact: true }).waitFor()
+          await assertNoHorizontalOverflow(label + ' / menu ouvert')
+          await summary.press('Escape')
+          assert.equal(await profile.evaluate(element => element.open), false)
+          assert.equal(await summary.evaluate(element => element === element.ownerDocument.activeElement), true)
+        }
+      }
+    }
+  })
+
   await browserCase('Chromium parcourt les quatre espaces métier et vérifie leurs restrictions', 'metier', async () => {
     const navigate = hash => evaluate(`location.hash = ${JSON.stringify(hash)}`)
     const title = text => waitFor(() => evaluate(`document.querySelector('h1')?.textContent === ${JSON.stringify(text)}`), text)

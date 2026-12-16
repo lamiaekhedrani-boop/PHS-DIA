@@ -30,6 +30,9 @@ button.brand, .iconButton, .profile summary { cursor: pointer; }
 .drawer nav a[aria-current="page"] { color: var(--action); background: var(--selected); font-weight: 700; }
 @keyframes slide { from { translate: -100% 0; } }
 @media (max-width: 39rem) { .profileName, .demo span { display: none; } }
+@media (max-width: 24rem) {
+  .topbar, .identity, .brand, .profile summary { gap: var(--space-1); }
+}
 
 .main:focus { outline: none; }
 .profileAccount { display: none; }
