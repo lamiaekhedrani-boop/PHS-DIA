@@ -1,0 +1,5 @@
+.bars { list-style: none; padding: 0; display: grid; gap: .6rem; }
+.bars li { display: grid; grid-template-columns: minmax(5rem, 1fr) 1.5fr 2ch; align-items: center; gap: .7rem; font-size: var(--text-small); }
+.track { background: var(--surface-subtle); border-radius: var(--radius-pill); }
+.track span { background: var(--action); display: block; height: .7rem; border-radius: inherit; }
+.track .failures { background: var(--focus); }

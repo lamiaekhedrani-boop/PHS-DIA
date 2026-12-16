@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "snapshots": 222,
+    "cv_summary_cells": 304,
+    "panels": 41,
+    "metric_records": 1532,
+    "local_links": 592,
+    "secret_checked_files": 236,
+    "local_secret_values": 5,
+    "preserved_untracked_files": 35
+  },
+  "errors": [],
+  "missing_links": [],
+  "limitations": [
+    "Pas de recalcul AP/AUC sans scores",
+    "Pas de réexécution des notebooks/entraînements",
+    "Pas de nouvelle recette applicative ou Docker",
+    "Archives historiques conservées à l’identique; liens historiques exclus du contrôle éditorial"
+  ]
+}

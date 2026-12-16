@@ -1,0 +1,10 @@
+@startuml
+!include _style.iuml
+title États d’une alerte — dérivés de handled_at
+state "À traiter\nhandled_at IS NULL\nAPI: pending" as Pending
+state "Traitée\nhandled_at renseigné\nAPI: handled" as Handled
+[*] --> Pending : Nouvelle anomalie / INSERT unique
+Pending --> Handled : ADMIN_SYS / acquittement atomique\nhandled_at et handled_by + audit
+Handled --> Handled : Nouvel acquittement / 204 sans nouvel audit
+note right of Handled : Aucun état Attaque confirmée ou Faux positif.\nPas de retour pending ni suppression exposés.
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+!include _style.iuml
+title Détection causale par règles et/ou modèle
+participant "audit.collector" as C
+participant "detection.service" as E
+database "PostgreSQL app" as D
+participant "ml.service" as M
+C -> E : evaluate(db,event)
+alt Hors LOGIN/LOGIN_ERROR ou sujet absent
+ E --> C : Conserver l’événement, pas de détection individuelle
+else Événement exploitable
+ E -> D : Features causales, courant inclus dans 10 min
+ E -> E : Règles échecs / volume / horaires / IP
+ loop Règles déclenchées
+  E -> D : INSERT alerts ON CONFLICT(event_id,rule) DO NOTHING
+ end
+ E -> M : infer(db,features)
+ M -> D : Chercher le modèle actif
+ alt Aucun actif
+  M --> E : None, aucun score fictif
+ else Actif incompatible
+  M --> E : ValueError, avertissement; règles conservées
+ else Compatible
+  M -> M : Reconstruire/cache; -decision_function
+  M --> E : version, score
+  E -> D : UPDATE auth_events score/version/seuil=0
+  opt score strictement supérieur à 0
+   E -> D : Alerte ML (Moyenne), même événement
+  end
+ end
+end
+note over E : Aucun blocage ni désactivation de compte.
+@enduml

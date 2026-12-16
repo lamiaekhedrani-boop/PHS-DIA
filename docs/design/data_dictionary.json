@@ -1,0 +1,686 @@
+[
+  {
+    "table": "alerts",
+    "kind": "SQLAlchemy Core Table",
+    "source": "backend/app/modules/alerts/models.py",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "event_id",
+        "type": "text",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": "auth_events.id",
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "rule",
+        "type": "text",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "severity",
+        "type": "text",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "handled_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "handled_by",
+        "type": "uuid",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_key": "users.id",
+        "unique": false,
+        "default": ""
+      }
+    ]
+  },
+  {
+    "table": "assignments",
+    "kind": "Classe Assignment",
+    "source": "backend/app/modules/assignments/models.py",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_key": null,
+        "unique": false,
+        "default": "default: uuid4"
+      },
+      {
+        "name": "patient_id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": "patients.id",
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "doctor_id",
+        "type": "uuid",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_key": "users.id",
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "service_id",
+        "type": "varchar(40)",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "started_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": "server_default: func.now()"
+      },
+      {
+        "name": "ended_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      }
+    ]
+  },
+  {
+    "table": "auth_events",
+    "kind": "SQLAlchemy Core Table",
+    "source": "backend/app/modules/audit/models.py",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "occurred_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "subject",
+        "type": "text",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "kind",
+        "type": "text",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "ip",
+        "type": "text",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "error",
+        "type": "text",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "model_score",
+        "type": "double precision",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "model_version",
+        "type": "integer",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "model_threshold",
+        "type": "double precision",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      }
+    ]
+  },
+  {
+    "table": "medical_entries",
+    "kind": "Classe Entry",
+    "source": "backend/app/modules/records/models.py",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_key": null,
+        "unique": false,
+        "default": "default: uuid4"
+      },
+      {
+        "name": "patient_id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": "patients.id",
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "author_id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": "users.id",
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "kind",
+        "type": "varchar(20)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "content",
+        "type": "text",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": "server_default: func.now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      }
+    ]
+  },
+  {
+    "table": "ml_datasets",
+    "kind": "SQLAlchemy Core Table",
+    "source": "backend/app/modules/ml/models.py",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "size",
+        "type": "integer",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "actor",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": "users.id",
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "imported_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": "server_default: func.now()"
+      },
+      {
+        "name": "samples",
+        "type": "jsonb",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      }
+    ]
+  },
+  {
+    "table": "ml_models",
+    "kind": "SQLAlchemy Core Table",
+    "source": "backend/app/modules/ml/models.py",
+    "columns": [
+      {
+        "name": "version",
+        "type": "integer",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "dataset_id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": "ml_datasets.id",
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": "server_default: func.now()"
+      },
+      {
+        "name": "train",
+        "type": "double precision",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "test",
+        "type": "double precision",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "evaluation",
+        "type": "jsonb",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      }
+    ]
+  },
+  {
+    "table": "patients",
+    "kind": "Classe Patient",
+    "source": "backend/app/modules/patients/models.py",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_key": null,
+        "unique": false,
+        "default": "default: uuid4"
+      },
+      {
+        "name": "first_name",
+        "type": "varchar(120)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "last_name",
+        "type": "varchar(120)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "birth_date",
+        "type": "date",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "sex",
+        "type": "varchar(20)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "information",
+        "type": "text",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "created_by",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": "users.id",
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": "server_default: func.now()"
+      }
+    ]
+  },
+  {
+    "table": "user_audit",
+    "kind": "Classe UserAudit",
+    "source": "backend/app/modules/users/models.py",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_key": null,
+        "unique": false,
+        "default": "default: uuid4"
+      },
+      {
+        "name": "actor_id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "resource_id",
+        "type": "uuid",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "action",
+        "type": "varchar(40)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "result",
+        "type": "varchar(16)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "ip",
+        "type": "varchar(45)",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "occurred_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": "server_default: func.now()"
+      },
+      {
+        "name": "chain_position",
+        "type": "bigint",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": "server_default: FetchedValue()"
+      },
+      {
+        "name": "previous_digest",
+        "type": "text",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": "server_default: FetchedValue()"
+      },
+      {
+        "name": "digest",
+        "type": "text",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": "server_default: FetchedValue()"
+      }
+    ]
+  },
+  {
+    "table": "users",
+    "kind": "Classe User",
+    "source": "backend/app/modules/users/models.py",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_key": null,
+        "unique": false,
+        "default": "default: uuid4"
+      },
+      {
+        "name": "keycloak_id",
+        "type": "uuid",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": true,
+        "default": ""
+      },
+      {
+        "name": "username",
+        "type": "varchar(120)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": true,
+        "default": ""
+      },
+      {
+        "name": "email",
+        "type": "varchar(120)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": true,
+        "default": ""
+      },
+      {
+        "name": "first_name",
+        "type": "varchar(120)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "last_name",
+        "type": "varchar(120)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "role",
+        "type": "varchar(16)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": ""
+      },
+      {
+        "name": "synchronized",
+        "type": "boolean",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": "default: True"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "unique": false,
+        "default": "server_default: func.now()"
+      }
+    ]
+  }
+]

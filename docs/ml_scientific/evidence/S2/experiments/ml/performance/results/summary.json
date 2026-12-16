@@ -1,0 +1,40 @@
+{
+  "panels": {
+    "validation": {
+      "sha256": "f4e7cae9b922df5ad520d62ebd05af905eca3a47293ebfe7957d499f7e95b906",
+      "rows": 3619,
+      "subjects": 55,
+      "sessions": 887,
+      "anomaly": 387
+    },
+    "final_a": {
+      "sha256": "8db0cef98886482a9c1cd22a4ab7b3a11d3a2e90ffd48f3aa1bc2fea9ce5a405",
+      "rows": 3225,
+      "subjects": 55,
+      "sessions": 901,
+      "anomaly": 472
+    },
+    "final_b": {
+      "sha256": "ba034911b46b0278ce8f8de8e17b5bccfd53840754ffe6c6b694584b5310a3de",
+      "rows": 3323,
+      "subjects": 55,
+      "sessions": 856,
+      "anomaly": 241
+    },
+    "final_c": {
+      "sha256": "4a69ed3eb642eb7152667e644fd41af8b00c9d4a6adcd1af75621a1f87cde60b",
+      "rows": 3428,
+      "subjects": 55,
+      "sessions": 890,
+      "anomaly": 690
+    }
+  },
+  "duration_seconds": 130.19993011500083,
+  "retrain": {
+    "decision": "rejeté",
+    "fit_seconds": 0.3462312439996822,
+    "active_rafale_hits": 58,
+    "candidate_rafale_hits": 71,
+    "common_panel": "final_a"
+  }
+}

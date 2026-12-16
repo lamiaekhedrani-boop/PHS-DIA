@@ -1,0 +1,256 @@
+{
+  "branches": {
+    "feat/complete-business-security-ml": "2c5f9e66fb64e719b3bda66be82c9b3472adec6e",
+    "experiment/ml-scientific-validation": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "experiment/ml-performance-optimization": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "experiment/ml-public-dataset": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "experiment/ml-supervised-boosting": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "experiment/ml-corrected-dataset": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "experiment/ml-behavioral-ip": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec"
+  },
+  "availability": [
+    {
+      "study": "S1",
+      "path": "experiments/ml/data",
+      "exists": true,
+      "files": 6,
+      "bytes": 2813450
+    },
+    {
+      "study": "S1",
+      "path": "experiments/ml/artifacts",
+      "exists": true,
+      "files": 7,
+      "bytes": 291351
+    },
+    {
+      "study": "S2",
+      "path": "experiments/ml/performance/data",
+      "exists": false,
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "study": "S2",
+      "path": "experiments/ml/performance/artifacts",
+      "exists": false,
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "study": "S3",
+      "path": "experiments/ml/public_dataset/data",
+      "exists": true,
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "study": "S3",
+      "path": "experiments/ml/public_dataset/artifacts",
+      "exists": true,
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "study": "S4",
+      "path": "experiments/ml/supervised_boosting/data",
+      "exists": true,
+      "files": 8,
+      "bytes": 4343078
+    },
+    {
+      "study": "S4",
+      "path": "experiments/ml/supervised_boosting/artifacts",
+      "exists": true,
+      "files": 12,
+      "bytes": 3029587
+    },
+    {
+      "study": "S5",
+      "path": "experiments/ml/corrected_dataset/data",
+      "exists": true,
+      "files": 32,
+      "bytes": 29582396
+    },
+    {
+      "study": "S5",
+      "path": "experiments/ml/corrected_dataset/artifacts",
+      "exists": false,
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "study": "S6",
+      "path": "experiments/ml/behavioral_features/data",
+      "exists": true,
+      "files": 16,
+      "bytes": 16618552
+    },
+    {
+      "study": "S6",
+      "path": "experiments/ml/behavioral_features/artifacts",
+      "exists": false,
+      "files": 0,
+      "bytes": 0
+    }
+  ],
+  "notebooks": [
+    {
+      "path": "evidence/S4/experiments/ml/supervised_boosting/notebooks/01_dataset_and_features.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S4/experiments/ml/supervised_boosting/notebooks/03_cross_validation_and_comparison.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S4/experiments/ml/supervised_boosting/notebooks/04_final_test_and_retraining.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S4/experiments/ml/supervised_boosting/notebooks/02_feature_selection.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S1/experiments/ml/notebooks/04_feature_engineering.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S1/experiments/ml/notebooks/05_isolation_forest.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S1/experiments/ml/notebooks/01_baseline.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S1/experiments/ml/notebooks/07_reentrainement.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S1/experiments/ml/notebooks/02_generation_evenements.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S1/experiments/ml/notebooks/06_evaluation_comparative.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S1/experiments/ml/notebooks/03_analyse_exploratoire.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S2/experiments/ml/performance/notebooks/05_hybride.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S2/experiments/ml/performance/notebooks/06_final.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S2/experiments/ml/performance/notebooks/01_seuils.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S2/experiments/ml/performance/notebooks/03_ablation.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S2/experiments/ml/performance/notebooks/04_comparaison.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S2/experiments/ml/performance/notebooks/02_ueba.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S3/experiments/ml/public_dataset/notebooks/04_decision_tree_feature_selection.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S3/experiments/ml/public_dataset/notebooks/03_exploratory_analysis.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S3/experiments/ml/public_dataset/notebooks/01_data_understanding.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S3/experiments/ml/public_dataset/notebooks/09_retraining.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S3/experiments/ml/public_dataset/notebooks/06_training_validation.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S3/experiments/ml/public_dataset/notebooks/08_final_test.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S3/experiments/ml/public_dataset/notebooks/07_model_selection.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S3/experiments/ml/public_dataset/notebooks/02_feature_engineering.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    },
+    {
+      "path": "evidence/S3/experiments/ml/public_dataset/notebooks/05_class_balance_study.ipynb",
+      "code_cells": 2,
+      "executed_cells": 2,
+      "stored_errors": []
+    }
+  ],
+  "note": "Métadonnées seules; notebooks non exécutés au Lot8C; aucun modèle copié."
+}

@@ -1,0 +1,37 @@
+@startuml
+!include _style.iuml
+title Création et modification d’un compte
+actor "ADMIN_SYS" as U
+participant "React / Nginx" as R
+participant "FastAPI\nroute + dépendances" as API
+participant "Service métier" as S
+database "PostgreSQL app" as DB
+participant "Keycloak Admin REST" as K
+U -> R : Saisir profil / rôle
+R -> API : POST /api/users ou PUT /api/users/{user_id}
+API -> API : JWT + session + ADMIN_SYS
+API -> S : create / update
+S -> DB : Unicité profil; verrou d’écriture
+alt Création
+ S -> K : Créer désactivé; configurer rôle et mot de passe temporaire
+ S -> DB : Ajouter users + trace
+ S -> K : Activer après configuration
+else Modification
+ alt Profil seul, compte synchronisé, même rôle
+  S -> K : PUT profil
+ else Rôle / reprise de synchronisation
+  S -> K : Désactiver; logout; configurer rôle; restaurer état
+ end
+ S -> DB : Mettre à jour profil + trace
+end
+alt Succès
+ S -> DB : COMMIT
+ API --> R : 201 + mot de passe temporaire (création), sinon 200
+else Erreur IAM ou SQL
+ S -> DB : ROLLBACK / marquer non synchronisé si possible
+ opt Création IAM compensable
+  S -> K : DELETE compte nouvellement créé
+ end
+ API --> R : 409 conflit ou 503; reprise opérateur si compensation échoue
+end
+@enduml

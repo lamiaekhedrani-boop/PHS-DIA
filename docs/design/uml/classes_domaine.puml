@@ -1,0 +1,57 @@
+@startuml
+!include _style.iuml
+title Classes SQLAlchemy métier — sans héritage métier inventé
+hide methods
+class User {
+ id : UUID
+ keycloak_id : UUID {unique}
+ username : String(120) {unique}
+ email : String(120) {unique}
+ role : String(16)
+ active : bool
+ synchronized : bool
+}
+class Patient {
+ id : UUID
+ first_name : String(120)
+ last_name : String(120)
+ birth_date : date
+ sex : String(20)
+ information : text
+ created_by : UUID
+}
+class Assignment {
+ id : UUID
+ patient_id : UUID
+ doctor_id : UUID [0..1]
+ service_id : String(40) [0..1]
+ started_at : datetime
+ ended_at : datetime [0..1]
+}
+class Entry {
+ id : UUID
+ patient_id : UUID
+ author_id : UUID
+ kind : String(20)
+ content : text
+ created_at : datetime
+ updated_at : datetime [0..1]
+}
+class UserAudit {
+ id : UUID
+ actor_id : UUID
+ resource_id : UUID [0..1]
+ action : String(40)
+ result : String(16)
+ chain_position : bigint {unique}
+ previous_digest : text
+ digest : text
+}
+User "1" -- "0..*" Patient : créé par
+Patient "1" -- "0..*" Assignment
+User "0..1" -- "0..*" Assignment : médecin cible
+Patient "1" -- "0..*" Entry
+User "1" -- "0..*" Entry : auteur
+note bottom of Assignment : doctor_id XOR service_id non nul.\nService = référence du code, pas de classe/table Service.\nL’index partiel interdit les doublons actifs.
+note bottom of UserAudit : actor_id et resource_id : références logiques, sans FK.\nLes tables SQLAlchemy Core de sécurité/ML figurent dans l’ERD.
+@enduml

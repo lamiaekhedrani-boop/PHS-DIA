@@ -1,0 +1,8 @@
+{
+  "seconds": 50.40426048600011,
+  "cpu_seconds": 54.049815475,
+  "peak_rss_mib": 313.36328125,
+  "model_fits": 15,
+  "tree_diagnostic_fits": 1,
+  "xgboost": "3.4.1"
+}

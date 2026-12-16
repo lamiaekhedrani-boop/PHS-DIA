@@ -1,0 +1,35 @@
+@startuml
+!include _style.iuml
+title Collecte et déduplication des événements
+participant "Boucle asyncio\nbackend/app/main.py" as P
+participant "audit.collector" as C
+participant "Keycloak Admin REST" as K
+database "PostgreSQL app" as D
+participant "detection.service" as E
+loop Chaque cycle terminé puis attente 60 s
+ P -> C : run_collection()
+ C -> D : pg_try_advisory_xact_lock(7311408)
+ alt Verrou détenu ailleurs
+  C --> P : Pas de collecte, pas de succès publié
+ else Verrou acquis
+  C -> D : Dernière date; recouvrement un jour
+  C -> K : Nouveau token scope kc-admin-api
+  loop Pages de 100
+   C -> K : GET /admin/realms/phs-dia/events
+   K --> C : Événements
+  end
+  alt IAM indisponible / droits insuffisants
+   C --> P : Erreur, statut indisponible; pas de faux succès
+  else Lecture réussie
+   loop Tri date/ID et normalisation liste blanche
+    C -> D : INSERT auth_events ON CONFLICT DO NOTHING
+    opt Ligne réellement nouvelle
+     C -> E : evaluate(db,event)
+    end
+   end
+   C -> D : COMMIT
+   C -> C : Mémoriser dernière réussite
+  end
+ end
+end
+@enduml

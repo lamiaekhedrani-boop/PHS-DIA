@@ -1,0 +1,41 @@
+{
+  "notebooks": {
+    "01_data_understanding.ipynb": {
+      "seconds": 3.711261202000969,
+      "status": "exécuté"
+    },
+    "02_feature_engineering.ipynb": {
+      "seconds": 3.0492259900001955,
+      "status": "exécuté"
+    },
+    "03_exploratory_analysis.ipynb": {
+      "seconds": 2.8190260430001217,
+      "status": "exécuté"
+    },
+    "04_decision_tree_feature_selection.ipynb": {
+      "seconds": 2.741490768001313,
+      "status": "exécuté"
+    },
+    "05_class_balance_study.ipynb": {
+      "seconds": 2.827284717999646,
+      "status": "exécuté"
+    },
+    "06_training_validation.ipynb": {
+      "seconds": 2.8515626219996193,
+      "status": "exécuté"
+    },
+    "07_model_selection.ipynb": {
+      "seconds": 3.147150283000883,
+      "status": "exécuté"
+    },
+    "08_final_test.ipynb": {
+      "seconds": 2.840176400999553,
+      "status": "exécuté"
+    },
+    "09_retraining.ipynb": {
+      "seconds": 3.076419592000093,
+      "status": "exécuté"
+    }
+  },
+  "total_seconds": 27.182639437000034
+}

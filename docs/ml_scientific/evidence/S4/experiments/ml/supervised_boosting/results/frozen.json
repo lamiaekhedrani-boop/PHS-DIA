@@ -1,0 +1,98 @@
+{
+  "name": "M4_GB_top10",
+  "family": "gb",
+  "features": [
+    "failure_rate_10min",
+    "failures_1h",
+    "ip_frequency",
+    "time_since_last_attempt",
+    "failures_10min",
+    "failures_24h",
+    "attempts_10min",
+    "historical_failure_rate",
+    "attempts_1h",
+    "unusual_ip"
+  ],
+  "threshold": 0.7302003542200565,
+  "fit_rows": 6600,
+  "fitting_s": 1.6901916579990939,
+  "params": {
+    "ccp_alpha": 0.0,
+    "criterion": "friedman_mse",
+    "init": null,
+    "learning_rate": 0.1,
+    "loss": "log_loss",
+    "max_depth": 3,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 10,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "n_estimators": 100,
+    "n_iter_no_change": null,
+    "random_state": 42,
+    "subsample": 1.0,
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "D2": {
+    "accuracy": 0.6484848484848484,
+    "precision": 0.8690476190476191,
+    "recall": 0.33692307692307694,
+    "f1": 0.48558758314855877,
+    "f2": 0.38394109396914444,
+    "balanced_accuracy": 0.6438346727898967,
+    "fpr": 0.049253731343283584,
+    "fnr": 0.6630769230769231,
+    "ap": 0.779486513558619,
+    "roc_auc": 0.7575017221584386,
+    "tn": 637,
+    "fp": 33,
+    "fn": 431,
+    "tp": 219,
+    "sample_rows": 1320
+  },
+  "D3": {
+    "accuracy": 0.6454545454545455,
+    "precision": 0.8760330578512396,
+    "recall": 0.3261538461538461,
+    "f1": 0.47533632286995514,
+    "f2": 0.3729767769176636,
+    "balanced_accuracy": 0.6406888633754306,
+    "fpr": 0.04477611940298507,
+    "fnr": 0.6738461538461539,
+    "ap": 0.7699819003147386,
+    "roc_auc": 0.7491389207807119,
+    "tn": 640,
+    "fp": 30,
+    "fn": 438,
+    "tp": 212,
+    "sample_rows": 1320
+  },
+  "artifact_sha256": "80af41f59b0fcced6f89770f751772e77bf780bc502cab8e4439c1e3559f7d62",
+  "identity": {
+    "d1_d3": {
+      "D1": "68292190d9354f4b0701510c216156229e74516821fa716f7a1c1c04abad8474",
+      "D2": "719d2cf98439d2307a40a9d7b671187252eba250f7e73ae883f0f22b311fd295",
+      "D3": "da1b952465851280ab0ac3597380261c5e7fe836f62ac15f300a7386603e6874"
+    },
+    "code": {
+      "supervised_boosting/src/study.py": "37c0e5004a9f53a5bd6beea11c8643206e84e7e59eb893e9c087fac88de04895",
+      "supervised_boosting/src/common.py": "53b604813a619c0c20af40a0828c0a42a42c0244b9493c3e46ed76062f52ac4c",
+      "supervised_boosting/src/dataset.py": "0d741b485daafc145cf742f90bee043e0614885a73d696f6bf831d35f1eaa756",
+      "src/ueba.py": "7afdadaaeb45455ebbb341da94814b81b64d3e03bdb3fa84cc980d04b70446d8",
+      "public_dataset/src/events.py": "06f6930d4d6aeacd5510f5be3076898fe104a31a3ee906c592d9cc6c70d99832",
+      "public_dataset/src/study.py": "153aac30ba4a0dbc203efa5f6ec7b7bdc6a6e99d6572179c216f02707cf55f4a"
+    },
+    "sklearn": "1.8.0"
+  },
+  "contract": "auth-causal-30j-v1+ip-global-v1",
+  "fit_budget": 79,
+  "D4": {
+    "D4a": "574f0bbeaa0cf639e07304e8a5974d2f5e0464d7f11e011dfb886e422c7e227f",
+    "D4b": "46023bc4ff4b9646ec21afac8701390e1a877239740e38ebfe74a411dbaaa731"
+  }
+}

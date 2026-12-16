@@ -1,0 +1,2000 @@
+[
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/README.md",
+    "snapshot": "evidence/S1/experiments/ml/README.md",
+    "bytes": 2570,
+    "sha256": "f61d707cf3b7df5c0fc0036ddaabe7eb1224aebbd6d05cedfa2fcba12cb963ea"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/configs/study.json",
+    "snapshot": "evidence/S1/experiments/ml/configs/study.json",
+    "bytes": 2343,
+    "sha256": "549525c9df0d98301d6de3d815dc8def6af96f6e4810d37145ee3e7d4f68cd47"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/notebooks/01_baseline.ipynb",
+    "snapshot": "evidence/S1/experiments/ml/notebooks/01_baseline.ipynb",
+    "bytes": 4343,
+    "sha256": "4fb59ef07dcce087585ab651fec0686ddfb1f953abebe209c13f5096a2f62c28"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/notebooks/02_generation_evenements.ipynb",
+    "snapshot": "evidence/S1/experiments/ml/notebooks/02_generation_evenements.ipynb",
+    "bytes": 4422,
+    "sha256": "328246c1390930d5437ba40c810d03aefb58cb244898da058137f92891e3c254"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/notebooks/03_analyse_exploratoire.ipynb",
+    "snapshot": "evidence/S1/experiments/ml/notebooks/03_analyse_exploratoire.ipynb",
+    "bytes": 7479,
+    "sha256": "e88721afd87bc7f3bfcb988f17b9698ec03292fd550889f75eece5011e94d16f"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/notebooks/04_feature_engineering.ipynb",
+    "snapshot": "evidence/S1/experiments/ml/notebooks/04_feature_engineering.ipynb",
+    "bytes": 3787,
+    "sha256": "e3406ea55be871514a1b466b55c89966b02d1f6f3bf5c69e7b25371a03f5337f"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/notebooks/05_isolation_forest.ipynb",
+    "snapshot": "evidence/S1/experiments/ml/notebooks/05_isolation_forest.ipynb",
+    "bytes": 5054,
+    "sha256": "26f2f7c663a25c2cf31050b50add39363995f0343dd610efea7d679e777e4b00"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/notebooks/06_evaluation_comparative.ipynb",
+    "snapshot": "evidence/S1/experiments/ml/notebooks/06_evaluation_comparative.ipynb",
+    "bytes": 8025,
+    "sha256": "6c93deced3b313d03eb572369ee99b0f963f641a6fe0a1f6b689a8fc79110875"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/notebooks/07_reentrainement.ipynb",
+    "snapshot": "evidence/S1/experiments/ml/notebooks/07_reentrainement.ipynb",
+    "bytes": 4586,
+    "sha256": "12cde121ad7d95c67f6b31deae67505761c2b64a606760b08d6ae029518f7e20"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/reports/HANDOFF_CHATGPT.md",
+    "snapshot": "evidence/S1/experiments/ml/reports/HANDOFF_CHATGPT.md",
+    "bytes": 2380,
+    "sha256": "0be77b5ae6d1dd109e7244e76cbfcf4491f88471d383113fa76fa19f22e59c32"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/reports/SCIENTIFIC_VALIDATION.md",
+    "snapshot": "evidence/S1/experiments/ml/reports/SCIENTIFIC_VALIDATION.md",
+    "bytes": 23039,
+    "sha256": "062fd7de0f28daf9a0d013b3a4d4745a3c87decd5f19e9a934ff2c4829cea7fe"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/reports/figures/01-baseline.png",
+    "snapshot": "evidence/S1/experiments/ml/reports/figures/01-baseline.png",
+    "bytes": 16188,
+    "sha256": "bc750e65be6cabff7e10764b5f43f201c2a7df8a7b6bdfdc98ddeabc7e384d24"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/reports/figures/02-scenarios.png",
+    "snapshot": "evidence/S1/experiments/ml/reports/figures/02-scenarios.png",
+    "bytes": 24408,
+    "sha256": "c4b999a171cb9d011434ee733e05007b50cb2846375d87349418f4bf643a2503"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/reports/figures/03-eda.png",
+    "snapshot": "evidence/S1/experiments/ml/reports/figures/03-eda.png",
+    "bytes": 78391,
+    "sha256": "0923554b5b9d03a15683bb065ce34837ed8b52dd7b142e9a9291644ea35d2de1"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/reports/figures/04-horloge.png",
+    "snapshot": "evidence/S1/experiments/ml/reports/figures/04-horloge.png",
+    "bytes": 29565,
+    "sha256": "75220fccdd6010ddaaf79b099ccf45d1e0d5f8e1a17e05ca8a1c189622cfc459"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/reports/figures/05-compromis.png",
+    "snapshot": "evidence/S1/experiments/ml/reports/figures/05-compromis.png",
+    "bytes": 25224,
+    "sha256": "e0df293369b289cd695a4d921b8c19a17f02c5888a41bd1ea701fbd9db9e2be8"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/reports/figures/06-comparaison.png",
+    "snapshot": "evidence/S1/experiments/ml/reports/figures/06-comparaison.png",
+    "bytes": 18560,
+    "sha256": "38ad35cadf46edc74ddaeacd6bcc6a2f1e5cb0f366c548aaf2f6109abf276a9f"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/reports/figures/07-reentrainement.png",
+    "snapshot": "evidence/S1/experiments/ml/reports/figures/07-reentrainement.png",
+    "bytes": 17368,
+    "sha256": "5c2f03d50d7212c7de3a6f729c9dc36ed70c0cc9ee720a569687d7b2fa6cc77c"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/reports/results/baseline.json",
+    "snapshot": "evidence/S1/experiments/ml/reports/results/baseline.json",
+    "bytes": 3264,
+    "sha256": "2cf558afbe13d0dfa2a8fa9448341d28d15bb920d1be0284d5b76d2db9c590e4"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/reports/results/comparison.csv",
+    "snapshot": "evidence/S1/experiments/ml/reports/results/comparison.csv",
+    "bytes": 4881,
+    "sha256": "da9562b39d545f5dfe95e56fd6f13ae410b902359ab1e4405698f75861151727"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/reports/results/errors.csv",
+    "snapshot": "evidence/S1/experiments/ml/reports/results/errors.csv",
+    "bytes": 1214,
+    "sha256": "40c12b412afbbb90e6b951f7b8ec85d86bb12e8e9cceb97f8dac2423757f9904"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/reports/results/hyperparameters.csv",
+    "snapshot": "evidence/S1/experiments/ml/reports/results/hyperparameters.csv",
+    "bytes": 7404,
+    "sha256": "9d34798379cbcb5334b64f8d03b5a5181c43a6ae8b0e1bb6de0a7e971194a38a"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/reports/results/prevalence.csv",
+    "snapshot": "evidence/S1/experiments/ml/reports/results/prevalence.csv",
+    "bytes": 860,
+    "sha256": "cc5e50353dee123598ebfa7724faa14adb589c58efdaae5869148ac4517cdfb9"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/reports/results/summary.json",
+    "snapshot": "evidence/S1/experiments/ml/reports/results/summary.json",
+    "bytes": 5746,
+    "sha256": "eae68fa925a8e203148a21180236cb86af910272f1f4f644928727615c86e05a"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/requirements.lock.txt",
+    "snapshot": "evidence/S1/experiments/ml/requirements.lock.txt",
+    "bytes": 937,
+    "sha256": "3ef8ed7f526ee8952d23ce757a380bcec5eb036ef23c318545f4139e8e41378b"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/requirements.txt",
+    "snapshot": "evidence/S1/experiments/ml/requirements.txt",
+    "bytes": 88,
+    "sha256": "9d823a914d302feca58edb20f6f0f0bc29cbb9a7bf08c2e87f8f5b69414a3115"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/src/events.py",
+    "snapshot": "evidence/S1/experiments/ml/src/events.py",
+    "bytes": 5748,
+    "sha256": "5be585c535dfaf65abc62d6ee7710b3e4f03928b16f2ed880dc2a6ee81eba172"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/src/run_notebooks.py",
+    "snapshot": "evidence/S1/experiments/ml/src/run_notebooks.py",
+    "bytes": 780,
+    "sha256": "8912e43cbdd2b560c21e761f28ecbe0734fcf18b993d7c4efbde88f37d39601e"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/src/study.py",
+    "snapshot": "evidence/S1/experiments/ml/src/study.py",
+    "bytes": 10320,
+    "sha256": "7531999a71b04bb5962af6a088ca6119e64b877a90ef006e8a5d855ecff7072e"
+  },
+  {
+    "study": "S1",
+    "origin": "git",
+    "commit": "5f9e1b710d8dd6fb318be784966f9c903f313fd9",
+    "source": "experiments/ml/tests/test_study.py",
+    "snapshot": "evidence/S1/experiments/ml/tests/test_study.py",
+    "bytes": 3994,
+    "sha256": "19adbe083ed9f9c7d308f6344207f41257f148d7ebeed83f99879373a07748c4"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/configs/study.json",
+    "snapshot": "evidence/S2/experiments/ml/configs/study.json",
+    "bytes": 2343,
+    "sha256": "549525c9df0d98301d6de3d815dc8def6af96f6e4810d37145ee3e7d4f68cd47"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/PERFORMANCE_OPTIMIZATION.md",
+    "snapshot": "evidence/S2/experiments/ml/performance/PERFORMANCE_OPTIMIZATION.md",
+    "bytes": 19074,
+    "sha256": "bac7f3f3dd6ac7bb4df5a4dd23589d4863f64e111cd64763162f23dce3516e5e"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/README.md",
+    "snapshot": "evidence/S2/experiments/ml/performance/README.md",
+    "bytes": 1484,
+    "sha256": "c76f24b7396620c00e77b9fc64c8a4d9279a6bbbbe49f9bda22d8e0501d99ec5"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/config.json",
+    "snapshot": "evidence/S2/experiments/ml/performance/config.json",
+    "bytes": 642,
+    "sha256": "b2627d6ab25ac88be04c325c46f187f93ee1fea0e17fec2f8750b71b6dd6da6c"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/figures/ablation.png",
+    "snapshot": "evidence/S2/experiments/ml/performance/figures/ablation.png",
+    "bytes": 26571,
+    "sha256": "d2d9b648b7930f2fc91c1bd8b77d410e5b8929ab3377b6d17eb7d047cc35b1b0"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/figures/correlations_ueba.png",
+    "snapshot": "evidence/S2/experiments/ml/performance/figures/correlations_ueba.png",
+    "bytes": 73985,
+    "sha256": "bc339a6c8122a81e4ecf3f7a679b30394687c2296c04f43a964bb0871437740b"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/figures/courbes_final_a.png",
+    "snapshot": "evidence/S2/experiments/ml/performance/figures/courbes_final_a.png",
+    "bytes": 78677,
+    "sha256": "bedbc9974b9c54bc7b6726abe215c3dcc5126526826535409e7603a103c31981"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/figures/courbes_historiques.png",
+    "snapshot": "evidence/S2/experiments/ml/performance/figures/courbes_historiques.png",
+    "bytes": 57853,
+    "sha256": "ca6729ec45407e3633994e71f837e3bbfb713d7e44aa60a8128f290ac8f97e9b"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/figures/scores_historiques.png",
+    "snapshot": "evidence/S2/experiments/ml/performance/figures/scores_historiques.png",
+    "bytes": 24677,
+    "sha256": "04a4e52b167837b5f15af4340b6755d910abf1a31b3b89d646056e3f5a875c7f"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/figures/sensibilite_prevalence.png",
+    "snapshot": "evidence/S2/experiments/ml/performance/figures/sensibilite_prevalence.png",
+    "bytes": 30334,
+    "sha256": "d9fe294c43a584c8bb1622efe120ef0a09f825352cf723c55f1c6f25cc538c06"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/figures/volume_alertes.png",
+    "snapshot": "evidence/S2/experiments/ml/performance/figures/volume_alertes.png",
+    "bytes": 25521,
+    "sha256": "6d2edc8952f02d6e45b24d74beb775c7280de6c5386c2306f8e4b2d891a34bbd"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/notebooks/01_seuils.ipynb",
+    "snapshot": "evidence/S2/experiments/ml/performance/notebooks/01_seuils.ipynb",
+    "bytes": 7086,
+    "sha256": "b321dac4b8482a5f148d1b949a7637db2aee047d0dae92c647713796e6376d38"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/notebooks/02_ueba.ipynb",
+    "snapshot": "evidence/S2/experiments/ml/performance/notebooks/02_ueba.ipynb",
+    "bytes": 3494,
+    "sha256": "bedc1145d327c7326b5387e9e9fc45890ebb3fa51e9d7b5a90f409c4d2e80f4a"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/notebooks/03_ablation.ipynb",
+    "snapshot": "evidence/S2/experiments/ml/performance/notebooks/03_ablation.ipynb",
+    "bytes": 8364,
+    "sha256": "fb1fbfa2d565379636c27788253de0331318a0b5434070bd3d1a1bc6e69ea3bd"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/notebooks/04_comparaison.ipynb",
+    "snapshot": "evidence/S2/experiments/ml/performance/notebooks/04_comparaison.ipynb",
+    "bytes": 7995,
+    "sha256": "48437746958a2a6e861607cc05b24100512ceefaa14d9defefbcd6567a79097a"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/notebooks/05_hybride.ipynb",
+    "snapshot": "evidence/S2/experiments/ml/performance/notebooks/05_hybride.ipynb",
+    "bytes": 5944,
+    "sha256": "ea60072252111905831f5d1b1738e258f1e9c0c01693e15631183e53129c39bd"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/notebooks/06_final.ipynb",
+    "snapshot": "evidence/S2/experiments/ml/performance/notebooks/06_final.ipynb",
+    "bytes": 7973,
+    "sha256": "abf8aaba6caa1ffc10d0215707d85f13917e73d38991dc8ce8299cf612ee8816"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/results/ablation.csv",
+    "snapshot": "evidence/S2/experiments/ml/performance/results/ablation.csv",
+    "bytes": 4971,
+    "sha256": "91ab1e19230971c10cc5c624ea71dd49b3093d6d2a4f2fadb540032fdf1f665a"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/results/curves.csv",
+    "snapshot": "evidence/S2/experiments/ml/performance/results/curves.csv",
+    "bytes": 696471,
+    "sha256": "b000b06a97792209ec2d45c6724e605927d1cb3eeb260cdd89323faa3974f0d2"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/results/errors.csv",
+    "snapshot": "evidence/S2/experiments/ml/performance/results/errors.csv",
+    "bytes": 53400,
+    "sha256": "a4e14ccc1d9ac6c8747c50aaf5ed6076f9661ca43634c40602623456b8497255"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/results/frozen.json",
+    "snapshot": "evidence/S2/experiments/ml/performance/results/frozen.json",
+    "bytes": 5809,
+    "sha256": "8f658208ccb6dec31fc98fcde4dfd36938c494c25cec1073e18f19c63106c35c"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/results/historical_errors.csv",
+    "snapshot": "evidence/S2/experiments/ml/performance/results/historical_errors.csv",
+    "bytes": 6223,
+    "sha256": "6de543908fe5e2c160f4876b49837f6134ed1397a53dd0d26ef62422c489411c"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/results/historical_scores.csv",
+    "snapshot": "evidence/S2/experiments/ml/performance/results/historical_scores.csv",
+    "bytes": 410748,
+    "sha256": "baba60dcfcd6b001f4d43433413906ec4902f30c18e346ba94e3240e7e8ce0a7"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/results/incidents.csv",
+    "snapshot": "evidence/S2/experiments/ml/performance/results/incidents.csv",
+    "bytes": 6263,
+    "sha256": "10501de1151f982a2a6fc982f5e0f766af9c3f16e30e547a12c7074c98d29e07"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/results/metrics.csv",
+    "snapshot": "evidence/S2/experiments/ml/performance/results/metrics.csv",
+    "bytes": 9378,
+    "sha256": "4df4126783c5f6aabda3ac2a4302a5faf2d8ee9de49f4bddf4d7c4acb104c474"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/results/operating_points.csv",
+    "snapshot": "evidence/S2/experiments/ml/performance/results/operating_points.csv",
+    "bytes": 18343,
+    "sha256": "db463ed6f95353fec50fc06a1fa883937702dc927a40bd760f471a0f3d486d0c"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/results/prevalence.csv",
+    "snapshot": "evidence/S2/experiments/ml/performance/results/prevalence.csv",
+    "bytes": 1087,
+    "sha256": "a8a9a9f5177f0142ada42fc7426da2e634f535c79b661a52ea6dccdb040c6c0d"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/results/summary.json",
+    "snapshot": "evidence/S2/experiments/ml/performance/results/summary.json",
+    "bytes": 1021,
+    "sha256": "28fb495be2ed41a29e0c45a80b15e152e3e205581ea795c30c046e3abe450768"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/performance/run_notebooks.py",
+    "snapshot": "evidence/S2/experiments/ml/performance/run_notebooks.py",
+    "bytes": 589,
+    "sha256": "5fe6c19f01ccbb64a2da9a51affcff333d512f9e5b8b3b6a93c8df6bf146c59c"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/requirements.txt",
+    "snapshot": "evidence/S2/experiments/ml/requirements.txt",
+    "bytes": 88,
+    "sha256": "9d823a914d302feca58edb20f6f0f0bc29cbb9a7bf08c2e87f8f5b69414a3115"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/src/events.py",
+    "snapshot": "evidence/S2/experiments/ml/src/events.py",
+    "bytes": 5748,
+    "sha256": "5be585c535dfaf65abc62d6ee7710b3e4f03928b16f2ed880dc2a6ee81eba172"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/src/optimize.py",
+    "snapshot": "evidence/S2/experiments/ml/src/optimize.py",
+    "bytes": 15378,
+    "sha256": "338cee6080cd3ac5bebdfa16fd264cab16d408d259bea9a3eb4f76974d0490dc"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/src/run_notebooks.py",
+    "snapshot": "evidence/S2/experiments/ml/src/run_notebooks.py",
+    "bytes": 780,
+    "sha256": "8912e43cbdd2b560c21e761f28ecbe0734fcf18b993d7c4efbde88f37d39601e"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/src/study.py",
+    "snapshot": "evidence/S2/experiments/ml/src/study.py",
+    "bytes": 10320,
+    "sha256": "7531999a71b04bb5962af6a088ca6119e64b877a90ef006e8a5d855ecff7072e"
+  },
+  {
+    "study": "S2",
+    "origin": "git",
+    "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+    "source": "experiments/ml/src/ueba.py",
+    "snapshot": "evidence/S2/experiments/ml/src/ueba.py",
+    "bytes": 6815,
+    "sha256": "7afdadaaeb45455ebbb341da94814b81b64d3e03bdb3fa84cc980d04b70446d8"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/README.md",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/README.md",
+    "bytes": 3514,
+    "sha256": "4c716acc9a03ab2c30264671ae1e7cbff4b402610b2869ca00e820de62530ac4"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/configs/study.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/configs/study.json",
+    "bytes": 274,
+    "sha256": "924183c7294e30c595fa9eed95b47a0b5ddbdeecbd3571f83b1232168fae2df3"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/notebooks/01_data_understanding.ipynb",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/notebooks/01_data_understanding.ipynb",
+    "bytes": 36801,
+    "sha256": "6da7e732d1891a19a93360a6e8603c3d2acbbf365395982bac90a5b9f8cbe086"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/notebooks/02_feature_engineering.ipynb",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/notebooks/02_feature_engineering.ipynb",
+    "bytes": 24465,
+    "sha256": "41e18efdc07d91e263bcb09173eb3d639032c65d6497b70323cd924a3e6f67c4"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/notebooks/03_exploratory_analysis.ipynb",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/notebooks/03_exploratory_analysis.ipynb",
+    "bytes": 281396,
+    "sha256": "4eb277fbc6f68c22ce0b53dac361b59baf10f2667c997b25ac8dee2fbe06c6bb"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/notebooks/04_decision_tree_feature_selection.ipynb",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/notebooks/04_decision_tree_feature_selection.ipynb",
+    "bytes": 277558,
+    "sha256": "667705ae03acc8081d4aa98c419cbad7159a608e9ca2f9674b2890865d3f200d"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/notebooks/05_class_balance_study.ipynb",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/notebooks/05_class_balance_study.ipynb",
+    "bytes": 25840,
+    "sha256": "11427a8f943d5f58b127cc0ab79b821e541f48d4cd2b64672d33a711eb78c7d1"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/notebooks/06_training_validation.ipynb",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/notebooks/06_training_validation.ipynb",
+    "bytes": 15319,
+    "sha256": "1ad518f0d1d1a3f2d144ff6e702a80967c45fa22ab2d6c6310472c29bc0281d7"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/notebooks/07_model_selection.ipynb",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/notebooks/07_model_selection.ipynb",
+    "bytes": 74081,
+    "sha256": "baefd463768a11e878d0427c3a3def92a1a92013edea16ee8f4d306605824cb7"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/notebooks/08_final_test.ipynb",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/notebooks/08_final_test.ipynb",
+    "bytes": 27842,
+    "sha256": "674268f244e2cf0167b216fe6adf0567fef04119df41f555bac5ce4e7f1fe447"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/notebooks/09_retraining.ipynb",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/notebooks/09_retraining.ipynb",
+    "bytes": 37155,
+    "sha256": "21840df508558c818d4a95e4063a254139bb849258becf3c20b9ad3e43e24f73"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/CHATGPT_REVIEW.md",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/CHATGPT_REVIEW.md",
+    "bytes": 13226,
+    "sha256": "bb76d94c1fc2e51e12c3cb2a81a4078abb7f9f694162fa8bbd3233ee6c780398"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/FEATURE_SELECTION.md",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/FEATURE_SELECTION.md",
+    "bytes": 10418,
+    "sha256": "3b5726c114a652e2829da2a527ec5c552651f1e2ec55f06b82b5b85eceae211c"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/KEYCLOAK_COMPATIBILITY.md",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/KEYCLOAK_COMPATIBILITY.md",
+    "bytes": 4274,
+    "sha256": "38f3046bfe303695139ed08413453566d001304e445fb71b9792d742381a5c9e"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/PUBLIC_DATASET_STUDY.md",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/PUBLIC_DATASET_STUDY.md",
+    "bytes": 11405,
+    "sha256": "1f78ffe2d369812d27010bbc407000c0973ea24b29298a990a247c80d22cc626"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/RESOURCE_USAGE.md",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/RESOURCE_USAGE.md",
+    "bytes": 3958,
+    "sha256": "371e10c51e96d262cb014218371033fb5d058f01f6bb8f7f725657a8b473a95a"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/RETRAINING_STRATEGY.md",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/RETRAINING_STRATEGY.md",
+    "bytes": 4903,
+    "sha256": "f86559b592e692e015bf026f79e676da60f5b812b158d04f80b6ec8adecfc024"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/download.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/download.json",
+    "bytes": 175,
+    "sha256": "3b8b9ca80af99706dc9e72248b752afd1aa720f22cf6ab565b3a9b1d36f174da"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/arbre.png",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/arbre.png",
+    "bytes": 196672,
+    "sha256": "ed52f6229f91cc12675243da38b38ada6ff820075f65e6c886ec0852da0ff9b8"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/benchmark.csv",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/benchmark.csv",
+    "bytes": 8254,
+    "sha256": "86788d35401a49a386db448cb0edcf925a5a09a7f4335270880396e74c156d96"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/boxplots.png",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/boxplots.png",
+    "bytes": 45676,
+    "sha256": "3e733814bd6ec2cd38598493b2562e7e49a7c631443200175c9958fcaa955cc0"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/candidates.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/candidates.json",
+    "bytes": 240612,
+    "sha256": "c22692727b7e8ff08e3e17b0fc14727e114b475baaaa7f572b2ac64d77fc5f28"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/class_medians.csv",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/class_medians.csv",
+    "bytes": 631,
+    "sha256": "37b07c9de2c0d26e095d3278f86b957523e95ebe3d3765d93fcdbf874cf79ed8"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/cohorts.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/cohorts.json",
+    "bytes": 11098,
+    "sha256": "1566bb287a90cdfa69de894ea93dc8cc3b8bf0aec69925ae58db614497bdf1bd"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/correlations.csv",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/correlations.csv",
+    "bytes": 10069,
+    "sha256": "40fda51a2a69d2d71f7440795dedccfffc225451a073fc7ae39d59e65b9e9a91"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/correlations.png",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/correlations.png",
+    "bytes": 105449,
+    "sha256": "0c0a33728138ebfed6de63e92b42d84f99c9c2e78f85b6cac7bd5eed9fb362ef"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/d3_groups.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/d3_groups.json",
+    "bytes": 8613,
+    "sha256": "525225541fe79bc7d40be4b159bb715b7f3943127bd6eced5d4319b1139490b1"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/data.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/data.json",
+    "bytes": 7753,
+    "sha256": "2bc2774eef56c77dc1a2ca1a87e75fc2db78df475ed268b67b45735be0bc9b39"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/descriptive.csv",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/descriptive.csv",
+    "bytes": 2162,
+    "sha256": "871e682563ab4ec1fb4d309f70d331fe2b6af421f821c9d42c8ea5493a2d04a3"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/eda.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/eda.json",
+    "bytes": 781,
+    "sha256": "9bb8ad171346435f76c87f9b466229cd7a3822fc11e2811741f9c2850e82ece5"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/feature_ranking.csv",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/feature_ranking.csv",
+    "bytes": 5432,
+    "sha256": "468f935f21f19ae45023a472bb9a60290c6bdcae01382ff9a69976f89c1b92f2"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/final.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/final.json",
+    "bytes": 1672,
+    "sha256": "7778feed566412707e186c0009a0e5e34c8c39a4a1c16c95e7c9af3469b4fc5a"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/frozen.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/frozen.json",
+    "bytes": 8391,
+    "sha256": "4107d851892208a9fbe770871f29fafbe6661205e4bca3e477499a7bebce08a1"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/histogrammes.png",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/histogrammes.png",
+    "bytes": 45624,
+    "sha256": "3f201db65cba00da978c31d2edb0f55ca35258b43095a14a98795629bd88eca0"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/resources_compare.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/resources_compare.json",
+    "bytes": 107,
+    "sha256": "63e82005ada417df557dbdb9415451131e3d4a46a4e342e2a38b366b2730516f"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/resources_final.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/resources_final.json",
+    "bytes": 102,
+    "sha256": "44534d1a53b2957a9d1c6762e4e7913b8e29532089a5b4363795347a7b49f385"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/resources_retrain.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/resources_retrain.json",
+    "bytes": 100,
+    "sha256": "0c63f1619926bdac1fbaf2edc02acfdafeca056ce1a1b2295ccad5d855bfe522"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/retraining.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/retraining.json",
+    "bytes": 22880,
+    "sha256": "8794c99d8664549c93937184851e6d4e6480494965d5d455b63360c0e6dcbd3d"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/supervised.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/supervised.json",
+    "bytes": 49738,
+    "sha256": "44d7ce0959dadfcd024441b04dea34abb0719e949bc8a32f57fa3e2a5b2aa4dd"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/full/supervised_control.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/full/supervised_control.json",
+    "bytes": 10001,
+    "sha256": "d7cd73c5795f7b5e2bd59de71313214ab85dd58d40d17fcc8878f3f754c2f9a9"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/notebooks.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/notebooks.json",
+    "bytes": 1037,
+    "sha256": "3e7fdc04c459a03b1638f18611e2eab80fae1441486eef1982b9042665592257"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/pilot/data.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/pilot/data.json",
+    "bytes": 5718,
+    "sha256": "fc33832e1b8c526881c3433e615d261680ef49dec4dd3828ae73b767335558ab"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/pilot/smoke_fitting.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/pilot/smoke_fitting.json",
+    "bytes": 15399,
+    "sha256": "1ac1dea9992efa11071fb880e98120a0a94f40e886a70a2be251303a1ac20ed6"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/reports/results/resources.json",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/reports/results/resources.json",
+    "bytes": 1003,
+    "sha256": "a2339f098d17fb57421f9c0b78a806a641ff2d8b5fe9a4ccf0f453b829155f0c"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/requirements.txt",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/requirements.txt",
+    "bytes": 146,
+    "sha256": "94f1c75b946e2660f89ecb9e2557a99fc56401b546d018b9881728ef5452750e"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/src/__main__.py",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/src/__main__.py",
+    "bytes": 480,
+    "sha256": "cd9a6aca24f9dadbef32fc4d33d1435dfef0f707505dd9ff098bb9e4a29e38ac"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/src/cohorts.py",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/src/cohorts.py",
+    "bytes": 2860,
+    "sha256": "441998f8189be6d13a88c5c4141f25ca59f35a9bcd3bd8ea3e4b5411b2553401"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/src/events.py",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/src/events.py",
+    "bytes": 5977,
+    "sha256": "06f6930d4d6aeacd5510f5be3076898fe104a31a3ee906c592d9cc6c70d99832"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/src/notebook_support.py",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/src/notebook_support.py",
+    "bytes": 710,
+    "sha256": "4d9fe50048c0a2361f2a45315871d764b4cd6820cdcfa2d7c2c0dcdedcaec5f2"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/src/notebooks.py",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/src/notebooks.py",
+    "bytes": 10222,
+    "sha256": "da70a7d499fe978a8d48ab8d1d6826d1bc8129561fc80ac0bcb441053c28ab87"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/src/pilot.py",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/src/pilot.py",
+    "bytes": 1311,
+    "sha256": "7cd7be40e80172750f8786e185d15562cc720dbeca41720134a1507fa972bb2b"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/src/prepare.py",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/src/prepare.py",
+    "bytes": 13290,
+    "sha256": "4a2c8384e56393476b23fac3da7c05d7d204526cac9105a350966a0d113a2466"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/src/report.py",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/src/report.py",
+    "bytes": 18453,
+    "sha256": "32a515959da6b6f2e342bf2a0cc33c8944cbafb5308e13ccb7548b2492efd3ec"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/src/runtime.py",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/src/runtime.py",
+    "bytes": 1512,
+    "sha256": "cace71f94fe01cd3f9b2cfadda4f3128593490ff8b8dc3b116ce67a759b7bd25"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/src/study.py",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/src/study.py",
+    "bytes": 28102,
+    "sha256": "153aac30ba4a0dbc203efa5f6ec7b7bdc6a6e99d6572179c216f02707cf55f4a"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/src/supervised_control.py",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/src/supervised_control.py",
+    "bytes": 1592,
+    "sha256": "e69ac0c2322ac34ab32dcdf057056c2daa245f6b45f4a750eff1947bd590f2a5"
+  },
+  {
+    "study": "S3",
+    "origin": "git",
+    "commit": "29c627cb0f7d23c9d87193ad4061d77f0a846f64",
+    "source": "experiments/ml/public_dataset/tests/test_study.py",
+    "snapshot": "evidence/S3/experiments/ml/public_dataset/tests/test_study.py",
+    "bytes": 6078,
+    "sha256": "8820929e4e79a3311b48c28a1b5e4292dce42b39db7f3ab8a6cfd702dfb0fcfa"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/README.md",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/README.md",
+    "bytes": 1379,
+    "sha256": "f9e89dbb66715e3c46c4aa1240bdb73b24f3cade81ce9a0b680ceae9e933af12"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/notebooks/01_dataset_and_features.ipynb",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/notebooks/01_dataset_and_features.ipynb",
+    "bytes": 66009,
+    "sha256": "3e35d9076a0421598dc7540970b3e588418feae5d644fb77c950e07f438bdf19"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/notebooks/02_feature_selection.ipynb",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/notebooks/02_feature_selection.ipynb",
+    "bytes": 366341,
+    "sha256": "fca3cd2f8334dddd94767a3495df55aedb4b42a83f2ef70d0f0fb67b02d1e801"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/notebooks/03_cross_validation_and_comparison.ipynb",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/notebooks/03_cross_validation_and_comparison.ipynb",
+    "bytes": 71436,
+    "sha256": "40616fc2d7d867b97306e7313755cdc14f4611f3eae70a6eeecb3e3e0b00790f"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/notebooks/04_final_test_and_retraining.ipynb",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/notebooks/04_final_test_and_retraining.ipynb",
+    "bytes": 76402,
+    "sha256": "e1d6c22173c4974561b789b9ac3a48640aaae34100ae7953e4fe6b5a2eda6294"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/reports/SUPERVISED_ML_STUDY.md",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/reports/SUPERVISED_ML_STUDY.md",
+    "bytes": 16987,
+    "sha256": "e77c202d4e9c0f3c05b292400908f794481d031c8ca965057077aa52865f4193"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/arbre.png",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/arbre.png",
+    "bytes": 156684,
+    "sha256": "a416deb7735f95bbd7f31fb4e17adb71129fa0a5fab080c8b7f7b91cf57c30ea"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/candidates.json",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/candidates.json",
+    "bytes": 22628,
+    "sha256": "82cb2aff4901cb1a4a815d2d0862d7aeafe908fa975f881ff799f518ba956eb8"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/comparison_resources.json",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/comparison_resources.json",
+    "bytes": 114,
+    "sha256": "5b46eb95b2e3caee9689c87b370d430bfcd2cbbb99e6d21fd9134cc03044c6db"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/correlations.csv",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/correlations.csv",
+    "bytes": 11395,
+    "sha256": "39255b85434ee3a6e206798e3954b0d3ff76d4b52d5b3f20a6a34a66ba744999"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/correlations.png",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/correlations.png",
+    "bytes": 107176,
+    "sha256": "c63e136c979018bc470aa21f004c684d9561d70278e377aea20d3f4e3999a2f0"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/cv_folds.csv",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/cv_folds.csv",
+    "bytes": 26522,
+    "sha256": "9136457bb553da5fd3824c4086b8d9beb13908a509c805a7e3d924fb74e121e5"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/cv_summary.csv",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/cv_summary.csv",
+    "bytes": 12587,
+    "sha256": "70c68d78306c47fab6853460b30367f6c81c02f0cb4feddb0173ca7727156b82"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/datasets.json",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/datasets.json",
+    "bytes": 15823,
+    "sha256": "bfea5686a5f76e992668ef6c5873e582558e9ae17b89ef84b08cd888325381bf"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/descriptive_d1.csv",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/descriptive_d1.csv",
+    "bytes": 2283,
+    "sha256": "537e97580a87cc8926afdc32e334c3d966dc5fc04158e27c9cea5e7d78382dd8"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/feature_importance_d1.csv",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/feature_importance_d1.csv",
+    "bytes": 2293,
+    "sha256": "52a06415cf261a8f4edc6b88f332e8d2f09ec19ae65935f0e11dd0dc9a9da44f"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/feature_importance_folds.csv",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/feature_importance_folds.csv",
+    "bytes": 11190,
+    "sha256": "47f87edb6a242e5e4c301ca534a1be7996d82bfea48c36ce835a983ad5c1da5b"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/final.json",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/final.json",
+    "bytes": 3633,
+    "sha256": "8459df3edc3a3c5a70068727edb1103dc3f2921c198cb6b0714118f6fd6f0501"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/fold_1.json",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/fold_1.json",
+    "bytes": 25030,
+    "sha256": "1c31a5cc2218ce983990d86f8ff128706f19328b89a1b4b090a76d3682698117"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/fold_2.json",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/fold_2.json",
+    "bytes": 24982,
+    "sha256": "3e171876ca02983c86b5e87d6e8c853ef74da24541d07090ad850059839435d1"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/fold_3.json",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/fold_3.json",
+    "bytes": 25014,
+    "sha256": "e0cefc085371894405ecd304b0ced5d7d3835a8e89a4f8645bcfcc651d639e6f"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/fold_4.json",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/fold_4.json",
+    "bytes": 25022,
+    "sha256": "09697f46dbda8e14891b1922e79e8d635be0c10f20b4073b0cd91ad8f44cc629"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/fold_5.json",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/fold_5.json",
+    "bytes": 25013,
+    "sha256": "dd945e45f091860afb9aeb1d15e70bbd12c2dd3bc6bb9571df0a50bac67b475f"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/folds.csv",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/folds.csv",
+    "bytes": 463,
+    "sha256": "d3a850df15878251e69aca308c812d8dcb987b4f9cdd51bc5a3a1fa09a793ee2"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/frozen.json",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/frozen.json",
+    "bytes": 3089,
+    "sha256": "118478d817b32928d9416ab084bf570ffb6465decbe2a59420289410c78059a0"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/notebooks.json",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/notebooks.json",
+    "bytes": 303,
+    "sha256": "c82ce49cc1ca271cf456c1f860b1ba097816f701ece2781208c0aed971fb074a"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/ranking.csv",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/ranking.csv",
+    "bytes": 1040,
+    "sha256": "ca408c2d09e6f7855762c5ab88bfd1b6831e30908f42c5293a77cb9bbb99d362"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/rba_cleanup.json",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/rba_cleanup.json",
+    "bytes": 15188,
+    "sha256": "ebaacb22d05f8af448b94c92225e0efc12d3998f79602c7778478af4a707cb70"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/retraining.json",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/retraining.json",
+    "bytes": 8350,
+    "sha256": "50c753da98bbdf0b8d48a710471cc582b78d64ddf1ef5804380b656be94652a5"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/results/roc_pr.png",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/results/roc_pr.png",
+    "bytes": 41440,
+    "sha256": "2331edf7f88ab9796d5a909150bfbe69056a1422a9cdc6ff458519a884b3f3da"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/src/__init__.py",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/src/__init__.py",
+    "bytes": 79,
+    "sha256": "5406046694f9f17bae31940fdaa78fb205e146736c78a80cf8269c41bcf1d673"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/src/__main__.py",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/src/__main__.py",
+    "bytes": 537,
+    "sha256": "2639108db3f5256240674c183dfb41a77342c3f495cd67d6115bc301c2519924"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/src/common.py",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/src/common.py",
+    "bytes": 1483,
+    "sha256": "53b604813a619c0c20af40a0828c0a42a42c0244b9493c3e46ed76062f52ac4c"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/src/dataset.py",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/src/dataset.py",
+    "bytes": 6971,
+    "sha256": "0d741b485daafc145cf742f90bee043e0614885a73d696f6bf831d35f1eaa756"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/src/notebooks.py",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/src/notebooks.py",
+    "bytes": 6198,
+    "sha256": "3cebf2f5e6eeafc9072c3c1dca7f33aca918053188288fea34ff5a0afb7f4074"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/src/report.py",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/src/report.py",
+    "bytes": 18713,
+    "sha256": "35040c4eb34be073eacc064b8aaf4bb2f91a7991794ecc9908e8a130757bc753"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/src/study.py",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/src/study.py",
+    "bytes": 15461,
+    "sha256": "37c0e5004a9f53a5bd6beea11c8643206e84e7e59eb893e9c087fac88de04895"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/supervised_boosting/tests/test_study.py",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/tests/test_study.py",
+    "bytes": 3781,
+    "sha256": "1034d0d36a8619ec4beb9dca357beab254b30acf6eb256f55ae129a92d132814"
+  },
+  {
+    "study": "S5",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/corrected_dataset/config.json",
+    "snapshot": "evidence/S5/experiments/ml/corrected_dataset/config.json",
+    "bytes": 707,
+    "sha256": "521b8fdfe52f8208408bddd158ed5542f3b3136a03dd24c8afe94e657255c1ab"
+  },
+  {
+    "study": "S5",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/corrected_dataset/reports/CORRECTED_DATASET_STUDY.md",
+    "snapshot": "evidence/S5/experiments/ml/corrected_dataset/reports/CORRECTED_DATASET_STUDY.md",
+    "bytes": 21488,
+    "sha256": "077cb0f9631f4b1ba7253d0001856b5d81ddc1bb88829200c8d50a8579851786"
+  },
+  {
+    "study": "S5",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/corrected_dataset/results/collisions.csv",
+    "snapshot": "evidence/S5/experiments/ml/corrected_dataset/results/collisions.csv",
+    "bytes": 277,
+    "sha256": "5ed582a940f139024767c0aa7ebd093b097e4f1be07e7b1b3a49621564130fdf"
+  },
+  {
+    "study": "S5",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/corrected_dataset/results/comparison.json",
+    "snapshot": "evidence/S5/experiments/ml/corrected_dataset/results/comparison.json",
+    "bytes": 203290,
+    "sha256": "4dc1783e227971b685007ea6c9e7bd9c589903aa26407178e210163f151dbbbe"
+  },
+  {
+    "study": "S5",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/corrected_dataset/results/datasets.json",
+    "snapshot": "evidence/S5/experiments/ml/corrected_dataset/results/datasets.json",
+    "bytes": 11080,
+    "sha256": "b5588c9d5f5b8f90532581fc5f78c10e1a33acbb31c5ff319b1abd12ba0d5adc"
+  },
+  {
+    "study": "S5",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/corrected_dataset/results/distributions.csv",
+    "snapshot": "evidence/S5/experiments/ml/corrected_dataset/results/distributions.csv",
+    "bytes": 17515,
+    "sha256": "46c1255c1024ba7b03053dc536dbed8cd6e66af19e3f896511a45bc727e960b6"
+  },
+  {
+    "study": "S5",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/corrected_dataset/results/redundancies.csv",
+    "snapshot": "evidence/S5/experiments/ml/corrected_dataset/results/redundancies.csv",
+    "bytes": 1070,
+    "sha256": "78bc41d924f0f92d70cd57dc5ec9fe7e7d506d6380561b3d3be560797a29d777"
+  },
+  {
+    "study": "S5",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/corrected_dataset/results/resources.json",
+    "snapshot": "evidence/S5/experiments/ml/corrected_dataset/results/resources.json",
+    "bytes": 141,
+    "sha256": "2b592e4c5d8ecd3523d776f34d0054e51e1105edaaf81446f180a5985223aa1f"
+  },
+  {
+    "study": "S5",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/corrected_dataset/src/__init__.py",
+    "snapshot": "evidence/S5/experiments/ml/corrected_dataset/src/__init__.py",
+    "bytes": 63,
+    "sha256": "88913cecd61baf1e690e572a916293393cc728ecdcc625a3b5886fafb8dbb311"
+  },
+  {
+    "study": "S5",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/corrected_dataset/src/common.py",
+    "snapshot": "evidence/S5/experiments/ml/corrected_dataset/src/common.py",
+    "bytes": 1436,
+    "sha256": "6c61ebb7f6aca8a5c1ba3767afff34caba77628a0fdb60c2f5d3de079317a1b2"
+  },
+  {
+    "study": "S5",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/corrected_dataset/src/generator.py",
+    "snapshot": "evidence/S5/experiments/ml/corrected_dataset/src/generator.py",
+    "bytes": 10589,
+    "sha256": "b28069e37fbc51c0789457489d33f22c3becd7de211c5d5ec0bf40b77c43b166"
+  },
+  {
+    "study": "S5",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/corrected_dataset/src/report.py",
+    "snapshot": "evidence/S5/experiments/ml/corrected_dataset/src/report.py",
+    "bytes": 20412,
+    "sha256": "7a5f0fb666af56b80c40017b5a10173d823cacaca301f831123697da664f0e22"
+  },
+  {
+    "study": "S5",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/corrected_dataset/src/study.py",
+    "snapshot": "evidence/S5/experiments/ml/corrected_dataset/src/study.py",
+    "bytes": 8178,
+    "sha256": "37abcf1f594553fd9e7afcffa8d58da67cc8d25cee5f4bb8aed59d2f40cca9f8"
+  },
+  {
+    "study": "S5",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/corrected_dataset/tests/test_corrected.py",
+    "snapshot": "evidence/S5/experiments/ml/corrected_dataset/tests/test_corrected.py",
+    "bytes": 5522,
+    "sha256": "1607f9b264f2fe94c4b7d497917ea51c01c39a6107ea3ad257c606ce23b9ba8e"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/reports/BEHAVIORAL_FEATURE_STUDY.md",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/reports/BEHAVIORAL_FEATURE_STUDY.md",
+    "bytes": 19146,
+    "sha256": "78c2a078b8d0d9054f3cedc3323bb19041fd619fc3344cd693eb56f02692ec69"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/requirements.txt",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/requirements.txt",
+    "bytes": 85,
+    "sha256": "c884cdeff86504825ec67e08adc3950ae1f2c554ad2bcd8bd6986284d4855ed0"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/results/comparison.json",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/results/comparison.json",
+    "bytes": 167557,
+    "sha256": "3cbcb6c63bbfde32742c2bd2fd0dae7814461353d087b13ab1f8062aeec4b17b"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/results/correlations_d1.csv",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/results/correlations_d1.csv",
+    "bytes": 35233,
+    "sha256": "c130fb27a9144b74c8009ea3020430e69d7aa3575ce2d7f61817df21f4394228"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/results/datasets.json",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/results/datasets.json",
+    "bytes": 11314,
+    "sha256": "dee140e9a828ef57a98c6073354afba96385495578b547cf4854b9dca4b75d95"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/results/distributions_d1.csv",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/results/distributions_d1.csv",
+    "bytes": 8350,
+    "sha256": "3e98e85203961aec00597bb527f660b25ee62f0c340deb1e33302ebc8d4a1c6b"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/results/frozen.json",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/results/frozen.json",
+    "bytes": 731,
+    "sha256": "94708e9ba331b145004cc2e9056007cf25d82ccd8e311e41fe76798c455e14da"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/results/precision_recall.png",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/results/precision_recall.png",
+    "bytes": 58585,
+    "sha256": "1a43ae5b758ee12f93e948a6c2574d71f97d58992d748e76b81aaebbad0ba643"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/results/ranking.csv",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/results/ranking.csv",
+    "bytes": 1720,
+    "sha256": "f30efc98606651b3cb56a544d16c7d964096ff3e9a56fdaa80fe07f0cf5aa4a5"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/results/resources.json",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/results/resources.json",
+    "bytes": 169,
+    "sha256": "554f4fd882aa1e688cb501a5e6c04b5b388866bfd8d2586f611fb238ae75dcdb"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/results/retraining.json",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/results/retraining.json",
+    "bytes": 39552,
+    "sha256": "fb86206dce065a876bb05fadfe01f7c6b81d8232843a9262c2bca20847442fef"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/src/__init__.py",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/src/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/src/features.py",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/src/features.py",
+    "bytes": 6063,
+    "sha256": "700fa9335f62425bdefd7bfee3cd73486b5f9f6c70738fcef1af0384f8081c14"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/src/prepare.py",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/src/prepare.py",
+    "bytes": 2277,
+    "sha256": "4ebe58325ed169684b69a63bb68621944f08422ea1160bf22328464aefd1fbe6"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/src/report.py",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/src/report.py",
+    "bytes": 16520,
+    "sha256": "99e0d1acf447b28b9de1e37e4b38af0aec7808170966e7a2a12887baded16ceb"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/src/study.py",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/src/study.py",
+    "bytes": 7858,
+    "sha256": "9e6d1316d200760d3a67a3a2a5acf0836ab6058ce4db1fe3ea5984fd3dc22741"
+  },
+  {
+    "study": "S6",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/behavioral_features/tests/test_features.py",
+    "snapshot": "evidence/S6/experiments/ml/behavioral_features/tests/test_features.py",
+    "bytes": 3746,
+    "sha256": "9c243a383fa7660075cf3da894bad50d5b26f3062420d8b1a2c5b5bdefdc83f3"
+  },
+  {
+    "study": "S4",
+    "origin": "untracked_worktree",
+    "commit": "1efe6a4 (base seulement)",
+    "source": "experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+    "snapshot": "evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+    "bytes": 40132,
+    "sha256": "ca131997df69d3b5ee3ec6b9be05d015c38844d71428312ab286a7278961e836"
+  },
+  {
+    "study": "APP_INITIAL",
+    "origin": "git",
+    "commit": "2c5f9e66fb64e719b3bda66be82c9b3472adec6e",
+    "source": "backend/app/modules/audit/collector.py",
+    "snapshot": "evidence/APP_INITIAL/backend/app/modules/audit/collector.py",
+    "bytes": 2332,
+    "sha256": "866d616d638a689562e7f2854d1b105e53d5f6c7810acf23699948b85d5d1542"
+  },
+  {
+    "study": "APP_INITIAL",
+    "origin": "git",
+    "commit": "2c5f9e66fb64e719b3bda66be82c9b3472adec6e",
+    "source": "backend/app/modules/detection/service.py",
+    "snapshot": "evidence/APP_INITIAL/backend/app/modules/detection/service.py",
+    "bytes": 2534,
+    "sha256": "b361e32f8ddc597515ce10acfac69e08b1465e85b0d9437c3e1ee69954412274"
+  },
+  {
+    "study": "APP_INITIAL",
+    "origin": "git",
+    "commit": "2c5f9e66fb64e719b3bda66be82c9b3472adec6e",
+    "source": "backend/app/modules/ml/models.py",
+    "snapshot": "evidence/APP_INITIAL/backend/app/modules/ml/models.py",
+    "bytes": 1247,
+    "sha256": "b4ccd1c892d5b66a220edde3276584373150dc1d3940abe447bc19492bdef5b9"
+  },
+  {
+    "study": "APP_INITIAL",
+    "origin": "git",
+    "commit": "2c5f9e66fb64e719b3bda66be82c9b3472adec6e",
+    "source": "backend/app/modules/ml/pipeline.py",
+    "snapshot": "evidence/APP_INITIAL/backend/app/modules/ml/pipeline.py",
+    "bytes": 5081,
+    "sha256": "87914ccbccb072fa7f5a3d79727da7ad0e9b2e264a9b6eee7100034eac6b7b49"
+  },
+  {
+    "study": "APP_INITIAL",
+    "origin": "git",
+    "commit": "2c5f9e66fb64e719b3bda66be82c9b3472adec6e",
+    "source": "backend/app/modules/ml/router.py",
+    "snapshot": "evidence/APP_INITIAL/backend/app/modules/ml/router.py",
+    "bytes": 1800,
+    "sha256": "9c0aa30e4a01ad54a285807429763ae9b42107e62aca35c0f07b620a22b90fbc"
+  },
+  {
+    "study": "APP_INITIAL",
+    "origin": "git",
+    "commit": "2c5f9e66fb64e719b3bda66be82c9b3472adec6e",
+    "source": "backend/app/modules/ml/service.py",
+    "snapshot": "evidence/APP_INITIAL/backend/app/modules/ml/service.py",
+    "bytes": 5845,
+    "sha256": "021cfb1dfa915691a155b207ba44bd9a59810ee34f9d2305df12c8781d3019ec"
+  },
+  {
+    "study": "APP_INITIAL",
+    "origin": "git",
+    "commit": "2c5f9e66fb64e719b3bda66be82c9b3472adec6e",
+    "source": "backend/app/modules/ml/synthetic.py",
+    "snapshot": "evidence/APP_INITIAL/backend/app/modules/ml/synthetic.py",
+    "bytes": 2963,
+    "sha256": "9d4f52e1aa9e465abef9e63f63112f2e0d144f2f876646a077bbe7a34b1d4bd8"
+  },
+  {
+    "study": "APP_DELIVERED",
+    "origin": "git",
+    "commit": "fd703006853c73e43689cf4f80390ba904212fe8",
+    "source": "backend/app/modules/audit/collector.py",
+    "snapshot": "evidence/APP_DELIVERED/backend/app/modules/audit/collector.py",
+    "bytes": 2677,
+    "sha256": "ba7683f3bf4be8a00c15c7f625f1d55c6c9364b49710a7eae393ccf74a1c3eb2"
+  },
+  {
+    "study": "APP_DELIVERED",
+    "origin": "git",
+    "commit": "fd703006853c73e43689cf4f80390ba904212fe8",
+    "source": "backend/app/modules/detection/service.py",
+    "snapshot": "evidence/APP_DELIVERED/backend/app/modules/detection/service.py",
+    "bytes": 2676,
+    "sha256": "3cda8c711e89600e1287c98bf5c4bace5a8eeaefa4a107859c749ec2281fe2d8"
+  },
+  {
+    "study": "APP_DELIVERED",
+    "origin": "git",
+    "commit": "fd703006853c73e43689cf4f80390ba904212fe8",
+    "source": "backend/app/modules/ml/models.py",
+    "snapshot": "evidence/APP_DELIVERED/backend/app/modules/ml/models.py",
+    "bytes": 1247,
+    "sha256": "b4ccd1c892d5b66a220edde3276584373150dc1d3940abe447bc19492bdef5b9"
+  },
+  {
+    "study": "APP_DELIVERED",
+    "origin": "git",
+    "commit": "fd703006853c73e43689cf4f80390ba904212fe8",
+    "source": "backend/app/modules/ml/pipeline.py",
+    "snapshot": "evidence/APP_DELIVERED/backend/app/modules/ml/pipeline.py",
+    "bytes": 5081,
+    "sha256": "87914ccbccb072fa7f5a3d79727da7ad0e9b2e264a9b6eee7100034eac6b7b49"
+  },
+  {
+    "study": "APP_DELIVERED",
+    "origin": "git",
+    "commit": "fd703006853c73e43689cf4f80390ba904212fe8",
+    "source": "backend/app/modules/ml/router.py",
+    "snapshot": "evidence/APP_DELIVERED/backend/app/modules/ml/router.py",
+    "bytes": 1919,
+    "sha256": "bfa68f446441b9470e58535b305db559c603a95e70e93b3ff5eb3396d948df33"
+  },
+  {
+    "study": "APP_DELIVERED",
+    "origin": "git",
+    "commit": "fd703006853c73e43689cf4f80390ba904212fe8",
+    "source": "backend/app/modules/ml/service.py",
+    "snapshot": "evidence/APP_DELIVERED/backend/app/modules/ml/service.py",
+    "bytes": 5845,
+    "sha256": "021cfb1dfa915691a155b207ba44bd9a59810ee34f9d2305df12c8781d3019ec"
+  },
+  {
+    "study": "APP_DELIVERED",
+    "origin": "git",
+    "commit": "fd703006853c73e43689cf4f80390ba904212fe8",
+    "source": "backend/app/modules/ml/synthetic.py",
+    "snapshot": "evidence/APP_DELIVERED/backend/app/modules/ml/synthetic.py",
+    "bytes": 2963,
+    "sha256": "9d4f52e1aa9e465abef9e63f63112f2e0d144f2f876646a077bbe7a34b1d4bd8"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/src/events.py",
+    "snapshot": "evidence/S4/experiments/ml/src/events.py",
+    "bytes": 5748,
+    "sha256": "5be585c535dfaf65abc62d6ee7710b3e4f03928b16f2ed880dc2a6ee81eba172"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/src/optimize.py",
+    "snapshot": "evidence/S4/experiments/ml/src/optimize.py",
+    "bytes": 15378,
+    "sha256": "338cee6080cd3ac5bebdfa16fd264cab16d408d259bea9a3eb4f76974d0490dc"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/src/run_notebooks.py",
+    "snapshot": "evidence/S4/experiments/ml/src/run_notebooks.py",
+    "bytes": 780,
+    "sha256": "8912e43cbdd2b560c21e761f28ecbe0734fcf18b993d7c4efbde88f37d39601e"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/src/study.py",
+    "snapshot": "evidence/S4/experiments/ml/src/study.py",
+    "bytes": 10320,
+    "sha256": "7531999a71b04bb5962af6a088ca6119e64b877a90ef006e8a5d855ecff7072e"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/src/ueba.py",
+    "snapshot": "evidence/S4/experiments/ml/src/ueba.py",
+    "bytes": 6815,
+    "sha256": "7afdadaaeb45455ebbb341da94814b81b64d3e03bdb3fa84cc980d04b70446d8"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/public_dataset/src/__main__.py",
+    "snapshot": "evidence/S4/experiments/ml/public_dataset/src/__main__.py",
+    "bytes": 480,
+    "sha256": "cd9a6aca24f9dadbef32fc4d33d1435dfef0f707505dd9ff098bb9e4a29e38ac"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/public_dataset/src/cohorts.py",
+    "snapshot": "evidence/S4/experiments/ml/public_dataset/src/cohorts.py",
+    "bytes": 2860,
+    "sha256": "441998f8189be6d13a88c5c4141f25ca59f35a9bcd3bd8ea3e4b5411b2553401"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/public_dataset/src/events.py",
+    "snapshot": "evidence/S4/experiments/ml/public_dataset/src/events.py",
+    "bytes": 5977,
+    "sha256": "06f6930d4d6aeacd5510f5be3076898fe104a31a3ee906c592d9cc6c70d99832"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/public_dataset/src/notebook_support.py",
+    "snapshot": "evidence/S4/experiments/ml/public_dataset/src/notebook_support.py",
+    "bytes": 710,
+    "sha256": "4d9fe50048c0a2361f2a45315871d764b4cd6820cdcfa2d7c2c0dcdedcaec5f2"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/public_dataset/src/notebooks.py",
+    "snapshot": "evidence/S4/experiments/ml/public_dataset/src/notebooks.py",
+    "bytes": 10222,
+    "sha256": "da70a7d499fe978a8d48ab8d1d6826d1bc8129561fc80ac0bcb441053c28ab87"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/public_dataset/src/pilot.py",
+    "snapshot": "evidence/S4/experiments/ml/public_dataset/src/pilot.py",
+    "bytes": 1311,
+    "sha256": "7cd7be40e80172750f8786e185d15562cc720dbeca41720134a1507fa972bb2b"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/public_dataset/src/prepare.py",
+    "snapshot": "evidence/S4/experiments/ml/public_dataset/src/prepare.py",
+    "bytes": 13290,
+    "sha256": "4a2c8384e56393476b23fac3da7c05d7d204526cac9105a350966a0d113a2466"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/public_dataset/src/report.py",
+    "snapshot": "evidence/S4/experiments/ml/public_dataset/src/report.py",
+    "bytes": 18453,
+    "sha256": "32a515959da6b6f2e342bf2a0cc33c8944cbafb5308e13ccb7548b2492efd3ec"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/public_dataset/src/runtime.py",
+    "snapshot": "evidence/S4/experiments/ml/public_dataset/src/runtime.py",
+    "bytes": 1512,
+    "sha256": "cace71f94fe01cd3f9b2cfadda4f3128593490ff8b8dc3b116ce67a759b7bd25"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/public_dataset/src/study.py",
+    "snapshot": "evidence/S4/experiments/ml/public_dataset/src/study.py",
+    "bytes": 28102,
+    "sha256": "153aac30ba4a0dbc203efa5f6ec7b7bdc6a6e99d6572179c216f02707cf55f4a"
+  },
+  {
+    "study": "S4",
+    "origin": "git",
+    "commit": "1efe6a42c041e2917aea11d6f24a7c98bc45b7ec",
+    "source": "experiments/ml/public_dataset/src/supervised_control.py",
+    "snapshot": "evidence/S4/experiments/ml/public_dataset/src/supervised_control.py",
+    "bytes": 1592,
+    "sha256": "e69ac0c2322ac34ab32dcdf057056c2daa245f6b45f4a750eff1947bd590f2a5"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "images": [
+    {
+      "src": "figures/s4_cv.svg",
+      "ok": true
+    },
+    {
+      "src": "figures/s5_paired.svg",
+      "ok": true
+    },
+    {
+      "src": "figures/s6_groups.svg",
+      "ok": true
+    },
+    {
+      "src": "figures/confusions.svg",
+      "ok": true
+    },
+    {
+      "src": "evidence/S4/experiments/ml/supervised_boosting/results/arbre.png",
+      "ok": true
+    },
+    {
+      "src": "evidence/S4/experiments/ml/supervised_boosting/results/roc_pr.png",
+      "ok": true
+    }
+  ],
+  "h1": 1,
+  "overflow": false
+}

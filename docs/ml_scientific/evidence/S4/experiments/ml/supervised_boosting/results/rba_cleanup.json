@@ -1,0 +1,496 @@
+{
+  "files": [
+    {
+      "path": "experiments/ml/public_dataset/data/raw/rba/rba-dataset.zip",
+      "bytes": 1093700330,
+      "allocated": 1093705728
+    },
+    {
+      "path": "experiments/ml/public_dataset/data/processed/full/D1.csv",
+      "bytes": 10842202,
+      "allocated": 10850304
+    },
+    {
+      "path": "experiments/ml/public_dataset/data/processed/full/D2.csv",
+      "bytes": 6125629,
+      "allocated": 6131712
+    },
+    {
+      "path": "experiments/ml/public_dataset/data/processed/full/D3.csv",
+      "bytes": 6331440,
+      "allocated": 6336512
+    },
+    {
+      "path": "experiments/ml/public_dataset/data/processed/full/D4.csv",
+      "bytes": 6375723,
+      "allocated": 6381568
+    },
+    {
+      "path": "experiments/ml/public_dataset/data/processed/full/D5a.csv",
+      "bytes": 4926813,
+      "allocated": 4931584
+    },
+    {
+      "path": "experiments/ml/public_dataset/data/processed/full/D5b.csv",
+      "bytes": 4209775,
+      "allocated": 4214784
+    },
+    {
+      "path": "experiments/ml/public_dataset/data/processed/full/D5c.csv",
+      "bytes": 4189873,
+      "allocated": 4194304
+    },
+    {
+      "path": "experiments/ml/public_dataset/data/processed/full/events.sqlite",
+      "bytes": 4438007808,
+      "allocated": 4438007808
+    },
+    {
+      "path": "experiments/ml/public_dataset/data/processed/pilot/D1.csv",
+      "bytes": 3067542,
+      "allocated": 3067904
+    },
+    {
+      "path": "experiments/ml/public_dataset/data/processed/pilot/D2.csv",
+      "bytes": 1161802,
+      "allocated": 1163264
+    },
+    {
+      "path": "experiments/ml/public_dataset/data/processed/pilot/D3.csv",
+      "bytes": 1123799,
+      "allocated": 1126400
+    },
+    {
+      "path": "experiments/ml/public_dataset/data/processed/pilot/D4.csv",
+      "bytes": 1154021,
+      "allocated": 1155072
+    },
+    {
+      "path": "experiments/ml/public_dataset/data/processed/pilot/D5a.csv",
+      "bytes": 578239,
+      "allocated": 581632
+    },
+    {
+      "path": "experiments/ml/public_dataset/data/processed/pilot/D5b.csv",
+      "bytes": 308188,
+      "allocated": 311296
+    },
+    {
+      "path": "experiments/ml/public_dataset/data/processed/pilot/D5c.csv",
+      "bytes": 307417,
+      "allocated": 311296
+    },
+    {
+      "path": "experiments/ml/public_dataset/data/processed/pilot/events.sqlite",
+      "bytes": 6778880,
+      "allocated": 6778880
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/V2_nouveau.joblib",
+      "bytes": 717053,
+      "allocated": 720896
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/V2_mixte.joblib",
+      "bytes": 709133,
+      "allocated": 712704
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/composition_0.1.joblib",
+      "bytes": 760749,
+      "allocated": 761856
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/composition_0.01.joblib",
+      "bytes": 747197,
+      "allocated": 749568
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/features_top5_0.05.joblib",
+      "bytes": 675213,
+      "allocated": 675840
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/features_top3_0.joblib",
+      "bytes": 605773,
+      "allocated": 606208
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/ajustement_features_natif_0_128.joblib",
+      "bytes": 461885,
+      "allocated": 462848
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/features_historique_0.05.joblib",
+      "bytes": 721069,
+      "allocated": 724992
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/features_top12_0.05.joblib",
+      "bytes": 699805,
+      "allocated": 700416
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/ajustement_features_natif_0_for\u00eat100.joblib",
+      "bytes": 1521757,
+      "allocated": 1523712
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/features_appareil_0.joblib",
+      "bytes": 780749,
+      "allocated": 782336
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/ajustement_features_top12_0.05_100x128.joblib",
+      "bytes": 871325,
+      "allocated": 872448
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/ajustement_features_top12_0.05_graine43.joblib",
+      "bytes": 704381,
+      "allocated": 704512
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/features_top5_0.joblib",
+      "bytes": 683485,
+      "allocated": 684032
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/features_historique_0.joblib",
+      "bytes": 732157,
+      "allocated": 733184
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/features_natif_0.joblib",
+      "bytes": 745261,
+      "allocated": 745472
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/features_appareil_0.05.joblib",
+      "bytes": 795357,
+      "allocated": 798720
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/ajustement_features_natif_0_100x128.joblib",
+      "bytes": 936365,
+      "allocated": 937984
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/composition_0.15.joblib",
+      "bytes": 739277,
+      "allocated": 741376
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/composition_0.5.joblib",
+      "bytes": 779933,
+      "allocated": 782336
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/features_natif_0.05.joblib",
+      "bytes": 767085,
+      "allocated": 770048
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/features_top8_0.joblib",
+      "bytes": 705597,
+      "allocated": 708608
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/ajustement_features_top12_0.05_128.joblib",
+      "bytes": 434733,
+      "allocated": 438272
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/features_top8_0.05.joblib",
+      "bytes": 717389,
+      "allocated": 720896
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/composition_None.joblib",
+      "bytes": 750365,
+      "allocated": 753664
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/controle_contamination_005.joblib",
+      "bytes": 745305,
+      "allocated": 745472
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/ajustement_features_top12_0.05_for\u00eat100.joblib",
+      "bytes": 1412541,
+      "allocated": 1413120
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/ajustement_features_natif_0_graine43.joblib",
+      "bytes": 786445,
+      "allocated": 790528
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/features_top12_0.joblib",
+      "bytes": 707021,
+      "allocated": 708608
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/features_top3_0.05.joblib",
+      "bytes": 589053,
+      "allocated": 589824
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/composition_0.1.joblib",
+      "bytes": 582909,
+      "allocated": 585728
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/composition_0.01.joblib",
+      "bytes": 606141,
+      "allocated": 606208
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/features_top5_0.05.joblib",
+      "bytes": 557117,
+      "allocated": 561152
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/features_top3_0.joblib",
+      "bytes": 518301,
+      "allocated": 520192
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/features_historique_0.05.joblib",
+      "bytes": 607021,
+      "allocated": 610304
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/features_top12_0.05.joblib",
+      "bytes": 651405,
+      "allocated": 655360
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/features_appareil_0.joblib",
+      "bytes": 694509,
+      "allocated": 696320
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/features_top5_0.joblib",
+      "bytes": 553949,
+      "allocated": 557056
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/ajustement_composition_None_128.joblib",
+      "bytes": 375037,
+      "allocated": 376832
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/ajustement_composition_None_auto.joblib",
+      "bytes": 570061,
+      "allocated": 573440
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/features_historique_0.joblib",
+      "bytes": 585549,
+      "allocated": 585728
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/features_natif_0.joblib",
+      "bytes": 625581,
+      "allocated": 626688
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/features_appareil_0.05.joblib",
+      "bytes": 663709,
+      "allocated": 667648
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/composition_0.15.joblib",
+      "bytes": 581853,
+      "allocated": 585728
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/ajustement_composition_0.1_graine43.joblib",
+      "bytes": 544541,
+      "allocated": 544768
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/composition_0.5.joblib",
+      "bytes": 600685,
+      "allocated": 602112
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/features_natif_0.05.joblib",
+      "bytes": 626461,
+      "allocated": 626688
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/features_top8_0.joblib",
+      "bytes": 567085,
+      "allocated": 569344
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/ajustement_composition_0.1_for\u00eat100.joblib",
+      "bytes": 1178573,
+      "allocated": 1179648
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/ajustement_composition_0.1_auto.joblib",
+      "bytes": 582909,
+      "allocated": 585728
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/features_top8_0.05.joblib",
+      "bytes": 556525,
+      "allocated": 557056
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/composition_None.joblib",
+      "bytes": 570061,
+      "allocated": 573440
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/ajustement_composition_None_for\u00eat100.joblib",
+      "bytes": 1153405,
+      "allocated": 1155072
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/controle_contamination_005.joblib",
+      "bytes": 582953,
+      "allocated": 585728
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/features_top12_0.joblib",
+      "bytes": 635741,
+      "allocated": 638976
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/ajustement_composition_0.1_128.joblib",
+      "bytes": 369757,
+      "allocated": 372736
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/features_top3_0.05.joblib",
+      "bytes": 513197,
+      "allocated": 516096
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/phs-public-pilot-dev/ajustement_composition_None_graine43.joblib",
+      "bytes": 558973,
+      "allocated": 561152
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/d4_labels.bin",
+      "bytes": 4350180,
+      "allocated": 4354048
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/full/d4_scores.bin",
+      "bytes": 34801440,
+      "allocated": 34803712
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/pilot/d4_labels.bin",
+      "bytes": 7500,
+      "allocated": 8192
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/pilot/d4_scores.bin",
+      "bytes": 60000,
+      "allocated": 61440
+    },
+    {
+      "path": "experiments/ml/public_dataset/artifacts/matplotlib/fontlist-v390.json",
+      "bytes": 139055,
+      "allocated": 139264
+    },
+    {
+      "path": "experiments/ml/public_dataset/src/__pycache__/report.cpython-312.pyc",
+      "bytes": 23331,
+      "allocated": 24576
+    },
+    {
+      "path": "experiments/ml/public_dataset/src/__pycache__/notebooks.cpython-312.pyc",
+      "bytes": 10924,
+      "allocated": 12288
+    },
+    {
+      "path": "experiments/ml/public_dataset/src/__pycache__/notebook_support.cpython-312.pyc",
+      "bytes": 1379,
+      "allocated": 4096
+    },
+    {
+      "path": "experiments/ml/public_dataset/src/__pycache__/runtime.cpython-312.pyc",
+      "bytes": 3423,
+      "allocated": 4096
+    },
+    {
+      "path": "experiments/ml/public_dataset/src/__pycache__/cohorts.cpython-312.pyc",
+      "bytes": 4385,
+      "allocated": 8192
+    },
+    {
+      "path": "experiments/ml/public_dataset/src/__pycache__/report.cpython-314.pyc",
+      "bytes": 25492,
+      "allocated": 28672
+    },
+    {
+      "path": "experiments/ml/public_dataset/src/__pycache__/__main__.cpython-314.pyc",
+      "bytes": 928,
+      "allocated": 4096
+    },
+    {
+      "path": "experiments/ml/public_dataset/src/__pycache__/supervised_control.cpython-312.pyc",
+      "bytes": 2614,
+      "allocated": 4096
+    },
+    {
+      "path": "experiments/ml/public_dataset/src/__pycache__/prepare.cpython-312.pyc",
+      "bytes": 20501,
+      "allocated": 24576
+    },
+    {
+      "path": "experiments/ml/public_dataset/src/__pycache__/runtime.cpython-314.pyc",
+      "bytes": 3587,
+      "allocated": 4096
+    },
+    {
+      "path": "experiments/ml/public_dataset/src/__pycache__/study.cpython-312.pyc",
+      "bytes": 43951,
+      "allocated": 45056
+    },
+    {
+      "path": "experiments/ml/public_dataset/src/__pycache__/__main__.cpython-312.pyc",
+      "bytes": 921,
+      "allocated": 4096
+    },
+    {
+      "path": "experiments/ml/public_dataset/src/__pycache__/events.cpython-312.pyc",
+      "bytes": 10522,
+      "allocated": 12288
+    },
+    {
+      "path": "experiments/ml/public_dataset/src/__pycache__/pilot.cpython-312.pyc",
+      "bytes": 1922,
+      "allocated": 4096
+    },
+    {
+      "path": "experiments/ml/public_dataset/src/__pycache__/events.cpython-314.pyc",
+      "bytes": 11926,
+      "allocated": 12288
+    },
+    {
+      "path": "experiments/ml/public_dataset/src/__pycache__/prepare.cpython-314.pyc",
+      "bytes": 21585,
+      "allocated": 24576
+    },
+    {
+      "path": "experiments/ml/public_dataset/tests/__pycache__/test_study.cpython-312.pyc",
+      "bytes": 13194,
+      "allocated": 16384
+    },
+    {
+      "path": "/tmp/phs-public-tempcheck.sqlite",
+      "bytes": 169054208,
+      "allocated": 169054208
+    }
+  ],
+  "bytes": 5838019915,
+  "allocated": 5838245888
+}

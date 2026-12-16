@@ -1,0 +1,121 @@
+[
+  {
+    "source": "docs/ml_scientific/evidence/S1/experiments/ml/reports/SCIENTIFIC_VALIDATION.md",
+    "target": "../../../docs/ML_EVALUATION_PROTOCOL.md",
+    "category": "scientific_archive",
+    "resolution": "Lien rétabli vers une source disponible.",
+    "new_target": "../../../../../../ML_EVALUATION_PROTOCOL.md"
+  },
+  {
+    "source": "docs/ml_scientific/evidence/S2/experiments/ml/performance/README.md",
+    "target": "../tests/test_performance.py",
+    "category": "scientific_archive",
+    "resolution": "Lien rétabli vers une source disponible.",
+    "new_target": "../../../../../supplements/test_performance.py"
+  },
+  {
+    "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/README.md",
+    "target": "../public_dataset/requirements.txt",
+    "category": "scientific_archive",
+    "resolution": "Lien rétabli vers une source disponible.",
+    "new_target": "../../../../S3/experiments/ml/public_dataset/requirements.txt"
+  },
+  {
+    "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+    "target": "../data/D1.csv",
+    "category": "scientific_archive",
+    "resolution": "Fichier existant dans le worktree expérimental, non livré dans Git; chemin conservé comme texte, sans faux lien portable.",
+    "occurrences": 2
+  },
+  {
+    "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+    "target": "../data/D2.csv",
+    "category": "scientific_archive",
+    "resolution": "Fichier existant dans le worktree expérimental, non livré dans Git; chemin conservé comme texte, sans faux lien portable.",
+    "occurrences": 1
+  },
+  {
+    "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+    "target": "../data/D3.csv",
+    "category": "scientific_archive",
+    "resolution": "Fichier existant dans le worktree expérimental, non livré dans Git; chemin conservé comme texte, sans faux lien portable.",
+    "occurrences": 1
+  },
+  {
+    "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+    "target": "../data/D4a.csv",
+    "category": "scientific_archive",
+    "resolution": "Fichier existant dans le worktree expérimental, non livré dans Git; chemin conservé comme texte, sans faux lien portable.",
+    "occurrences": 1
+  },
+  {
+    "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+    "target": "../data/D4b.csv",
+    "category": "scientific_archive",
+    "resolution": "Fichier existant dans le worktree expérimental, non livré dans Git; chemin conservé comme texte, sans faux lien portable.",
+    "occurrences": 1
+  },
+  {
+    "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+    "target": "../data/D5a.csv",
+    "category": "scientific_archive",
+    "resolution": "Fichier existant dans le worktree expérimental, non livré dans Git; chemin conservé comme texte, sans faux lien portable.",
+    "occurrences": 1
+  },
+  {
+    "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+    "target": "../data/D5b.csv",
+    "category": "scientific_archive",
+    "resolution": "Fichier existant dans le worktree expérimental, non livré dans Git; chemin conservé comme texte, sans faux lien portable.",
+    "occurrences": 1
+  },
+  {
+    "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+    "target": "../data/D5c.csv",
+    "category": "scientific_archive",
+    "resolution": "Fichier existant dans le worktree expérimental, non livré dans Git; chemin conservé comme texte, sans faux lien portable.",
+    "occurrences": 1
+  },
+  {
+    "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+    "target": "../../../../backend/app/modules/audit/collector.py",
+    "category": "scientific_archive",
+    "resolution": "Lien rétabli vers une source disponible.",
+    "new_target": "../../../../../APP_DELIVERED/backend/app/modules/audit/collector.py"
+  },
+  {
+    "source": "docs/ml_scientific/evidence/S5/experiments/ml/corrected_dataset/reports/CORRECTED_DATASET_STUDY.md",
+    "target": "../../supervised_boosting/reports/DATASET_ANALYSIS.md",
+    "category": "scientific_archive",
+    "resolution": "Lien rétabli vers une source disponible.",
+    "new_target": "../../../../../S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md"
+  },
+  {
+    "source": "docs/ml_scientific/evidence/S5/experiments/ml/corrected_dataset/reports/CORRECTED_DATASET_STUDY.md",
+    "target": "../../supervised_boosting/reports/SUPERVISED_ML_STUDY.md",
+    "category": "scientific_archive",
+    "resolution": "Lien rétabli vers une source disponible.",
+    "new_target": "../../../../../S4/experiments/ml/supervised_boosting/reports/SUPERVISED_ML_STUDY.md"
+  },
+  {
+    "source": "docs/ml_scientific/evidence/S6/experiments/ml/behavioral_features/reports/BEHAVIORAL_FEATURE_STUDY.md",
+    "target": "../../supervised_boosting/reports/DATASET_ANALYSIS.md",
+    "category": "scientific_archive",
+    "resolution": "Lien rétabli vers une source disponible.",
+    "new_target": "../../../../../S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md"
+  },
+  {
+    "source": "docs/ml_scientific/evidence/S6/experiments/ml/behavioral_features/reports/BEHAVIORAL_FEATURE_STUDY.md",
+    "target": "../../corrected_dataset/reports/CORRECTED_DATASET_STUDY.md",
+    "category": "scientific_archive",
+    "resolution": "Lien rétabli vers une source disponible.",
+    "new_target": "../../../../../S5/experiments/ml/corrected_dataset/reports/CORRECTED_DATASET_STUDY.md"
+  },
+  {
+    "source": "docs/ml_scientific/evidence/S6/experiments/ml/behavioral_features/reports/BEHAVIORAL_FEATURE_STUDY.md",
+    "target": "../../../../backend/app/modules/audit/collector.py",
+    "category": "scientific_archive",
+    "resolution": "Lien rétabli vers une source disponible.",
+    "new_target": "../../../../../APP_DELIVERED/backend/app/modules/audit/collector.py"
+  }
+]

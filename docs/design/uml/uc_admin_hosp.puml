@@ -1,0 +1,25 @@
+@startuml
+!include _style.iuml
+title Cas d’utilisation — ADMIN_HOSP
+left to right direction
+actor ADMIN_HOSP as A
+actor "Keycloak (IAM externe)" as K
+rectangle "PHS-DIA" {
+ usecase "S’authentifier" as Auth
+ usecase "Dashboard du rôle" as D
+ usecase "Créer / modifier un patient\nEF-13 à EF-17" as C0
+ usecase "Consulter les affectations et leur historique\nEF-18, EF-23" as C1
+ usecase "Ajouter / remplacer / retirer une affectation\nEF-19 à EF-22" as C2
+ usecase "Vérifier le TOTP" as MFA
+}
+A -- Auth
+K -- Auth
+A -- D
+A -- C0
+A -- C1
+A -- C2
+MFA ..> Auth : <<extend>>
+K -- MFA
+note bottom of MFA : Condition : rôle administrateur.\nObligatoire pour cette vue.
+note bottom of Auth : Session préalable aux autres opérations;\npas de nouveau login systématique à chaque action.
+@enduml

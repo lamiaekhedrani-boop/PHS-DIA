@@ -1,0 +1,80 @@
+@startuml
+!include _style.iuml
+title Modèle physique applicatif — FK et cardinalités
+hide methods
+entity users {
+ * id : uuid <<PK>>
+ --
+ keycloak_id : uuid <<UQ>>
+ username : varchar(120) <<UQ>>
+ email : varchar(120) <<UQ>>
+ role : varchar(16)
+ active / synchronized : boolean
+}
+entity patients {
+ * id : uuid <<PK>>
+ created_by : uuid <<FK>>
+ first_name / last_name : varchar(120)
+ birth_date : date
+ information : text
+}
+entity assignments {
+ * id : uuid <<PK>>
+ patient_id : uuid <<FK>>
+ doctor_id : uuid? <<FK>>
+ service_id : varchar(40)?
+ started_at / ended_at : timestamptz
+}
+entity medical_entries {
+ * id : uuid <<PK>>
+ patient_id / author_id : uuid <<FK>>
+ kind : varchar(20)
+ content : text
+}
+entity user_audit {
+ * id : uuid <<PK>>
+ actor_id / resource_id : uuid
+ chain_position : bigint <<UQ>>
+ previous_digest / digest : text
+}
+entity auth_events {
+ * id : text <<PK>>
+ subject : text?
+ occurred_at : timestamptz
+ kind / ip / error : text
+ model_score / model_threshold : float8?
+ model_version : int?
+}
+entity alerts {
+ * id : uuid <<PK>>
+ event_id : text <<FK>>
+ rule / severity : text
+ handled_at : timestamptz?
+ handled_by : uuid? <<FK>>
+}
+entity ml_datasets {
+ * id : uuid <<PK>>
+ actor : uuid <<FK>>
+ name / size / imported_at
+ samples : jsonb
+}
+entity ml_models {
+ * version : int identity <<PK>>
+ dataset_id : uuid <<FK>>
+ train / test : float8
+ status : text
+ evaluation : jsonb?
+}
+users "1" -- "0..*" patients : created_by
+patients "1" -- "0..*" assignments
+users "0..1" -- "0..*" assignments : doctor_id
+patients "1" -- "0..*" medical_entries
+users "1" -- "0..*" medical_entries : author_id
+users "0..1" -- "0..*" alerts : handled_by
+users "1" -- "0..*" ml_datasets : actor
+ml_datasets "1" -- "0..*" ml_models
+auth_events "1" -- "0..*" alerts : event_id
+note bottom of user_audit : Pas de FK actor/resource.\nChaînage SHA-256, triggers ajout seul.
+note bottom of ml_models : Un seul Actif (index unique partiel).\nmodel_version d’auth_events n’est pas une FK.
+note bottom of assignments : XOR cible; unicité active par patient/cible.\nAucune table Service.\nalembic_version = métadonnée de migration, hors domaine.
+@enduml

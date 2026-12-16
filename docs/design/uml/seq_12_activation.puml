@@ -1,0 +1,33 @@
+@startuml
+!include _style.iuml
+title Évaluation, décision et activation explicite
+actor "ADMIN_SYS" as U
+participant "React / Nginx" as R
+participant "FastAPI\nroute + dépendances" as API
+participant "Service métier" as S
+database "PostgreSQL app" as DB
+R -> API : GET /api/ml/models
+API -> DB : Rapports calculés au fitting, références et états
+API --> R : Métriques/comparaison disponibles
+U -> R : Décider explicitement
+R -> API : PUT /api/ml/models/{version}/decision {approve}
+API -> API : ADMIN_SYS
+API -> S : decide
+S -> DB : Verrou 7311409; version Entraîné
+alt Version absente ou état incompatible
+ API --> R : 409
+else Rejet
+ S -> DB : Statut Rejeté + audit; COMMIT
+ API --> R : 204
+else Approbation
+ S -> DB : Vérifier référence active inchangée
+ S -> S : Valider recette, empreinte et Scikit-learn
+ alt Référence ancienne / artefact incompatible
+  API --> R : 409, conserver l’actif
+ else Compatible
+  S -> DB : Ancien Actif → Archivé; candidat → Actif\nAudit et COMMIT dans la même transaction
+  API --> R : 204
+ end
+end
+note over DB : Index uq_ml_active : au plus un Actif.\nPas d’état Approuvé distinct ni d’activation automatique.
+@enduml

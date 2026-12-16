@@ -24,3 +24,9 @@
   color: var(--action);
   font-size: 1.125rem;
 }
+
+.navigation a[aria-current="page"] {
+  color: var(--action);
+  background: var(--selected);
+  font-weight: 700;
+}

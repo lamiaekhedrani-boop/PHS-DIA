@@ -1,0 +1,25 @@
+@startuml
+!include _style.iuml
+title Activité — traitement d’un événement nouveau
+start
+:Événement persisté et dédupliqué;
+if (LOGIN/LOGIN_ERROR et sujet ?) then (oui)
+ :Calculer quatre features causales;
+ :Appliquer les quatre règles;
+ :Créer les alertes déterministes déclenchées;
+ if (Modèle actif compatible ?) then (oui)
+  :Reconstruire/cache et calculer -decision_function;
+  :Stocker score, version et seuil zéro;
+  if (score > 0 ?) then (oui)
+   :Créer une alerte ML;
+  endif
+ else (absent/incompatible)
+  :Aucun score fictif; règles conservées;
+ endif
+else (non)
+ :Pas de détection individuelle;
+endif
+:Commit par le collecteur;
+:Aucune désactivation automatique;
+stop
+@enduml

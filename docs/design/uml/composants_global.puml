@@ -1,0 +1,27 @@
+@startuml
+!include _style.iuml
+title Composants — monolithe et IAM externe
+left to right direction
+actor "Personnel" as U
+component "SPA React\nTypeScript / CSS Modules" as R
+component "Nginx\npoint d’entrée" as N
+package "Monolithe FastAPI" {
+ component "core + modules métier" as B
+ component "audit / detection / alerts" as A
+ component "ml (bibliothèque interne)" as M
+}
+component "Keycloak 26.8.2\nIAM externe à l’application" as K
+database "PostgreSQL\nphs_app | phs_iam" as D
+U --> N : HTTP loopback
+N --> R : Fichiers statiques
+N --> K : OIDC autorisé /iam
+N --> B : /api
+R --> N : JSON + Bearer
+B --> K : JWKS / introspection / Admin REST
+B --> D : SQLAlchemy / psycopg
+A --> K : Événements
+A --> D
+A --> M : Appel Python
+M --> D
+K --> D : Base IAM séparée
+@enduml

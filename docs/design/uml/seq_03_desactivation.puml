@@ -1,0 +1,26 @@
+@startuml
+!include _style.iuml
+title Désactivation et révocation
+actor "ADMIN_SYS" as U
+participant "React / Nginx" as R
+participant "FastAPI\nroute + dépendances" as API
+participant "Service métier" as S
+database "PostgreSQL app" as DB
+participant Keycloak as K
+U -> R : Désactiver le compte
+R -> API : PUT /api/users/{user_id}/status {active:false}
+API -> API : ADMIN_SYS exigé
+API -> S : update
+S -> K : enabled=false puis logout
+alt IAM disponible
+ S -> DB : active=false + audit; COMMIT
+ API --> R : 200
+ R -> API : Nouvelle requête avec ancien JWT
+ API -> K : Introspection
+ API -> DB : Vérifier compte/état
+ API --> R : 401
+else Échec partiel IAM
+ S -> DB : synchronized=false si écriture possible
+ API --> R : 503, réconciliation à traiter
+end
+@enduml

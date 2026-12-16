@@ -1,0 +1,5 @@
+.drop { border: 1px dashed var(--control-border); border-radius: .75rem; padding: 1rem; background: var(--surface-subtle); display: grid; gap: .65rem; overflow-wrap: anywhere; }
+.drop[data-active="true"] { border-color: var(--action); background: var(--selected); }
+.drop strong { display: flex; align-items: center; gap: .55rem; }
+.drop p { margin: 0; color: var(--muted); }
+.drop input { max-width: 100%; }

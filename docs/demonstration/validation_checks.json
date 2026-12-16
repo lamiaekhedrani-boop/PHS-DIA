@@ -1,0 +1,29 @@
+{
+  "reference": "334f0d7",
+  "checks": {
+    "local_links": 159,
+    "proposals": 7,
+    "csv": {
+      "rows": 3240,
+      "classes": {
+        "0": 2825,
+        "1": 415
+      },
+      "bytes": 34907,
+      "projection_identical": true
+    },
+    "ui_labels": 28,
+    "preserved_captures": 14,
+    "pdf_text_available": true,
+    "local_secret_values_compared": 5,
+    "python_ast": "valide",
+    "changed_files_in_scope": 18
+  },
+  "errors": [],
+  "not_executed": [
+    "Connexion ou opération sur la pile permanente",
+    "Entraînement/activation/inférence ML",
+    "Parcours applicatifs du scénario",
+    "Tests/lint/build applicatifs (aucun code modifié)"
+  ]
+}

@@ -1,0 +1,31 @@
+@startuml
+!include _style.iuml
+title Affectation / remplacement transactionnel
+actor "ADMIN_HOSP / ASSISTANT" as U
+participant "React / Nginx" as R
+participant "FastAPI\nroute + dépendances" as API
+participant "Service métier" as S
+database "PostgreSQL app" as DB
+R -> API : POST /api/patients/{patient_id}/assignments
+API -> S : change après authentification
+S -> DB : Patient existant + propriétaire si ASSISTANT
+alt Hors périmètre
+ S -> DB : Audit refus
+ API --> R : 403
+else Cible disponible et autorisée
+ S -> DB : Valider médecin actif ou service de référence
+ opt previousId de même type
+  S -> DB : Clore lien précédent dans la transaction
+ end
+ S -> DB : INSERT affectation, index unique partiel
+ alt Doublon actif
+  S -> DB : ROLLBACK
+  API --> R : 409
+ else Succès
+  S -> DB : Audit + COMMIT
+  API --> R : 201
+ end
+else Cible/type invalide
+ API --> R : 422 (ou 404 pour ressource introuvable)
+end
+@enduml

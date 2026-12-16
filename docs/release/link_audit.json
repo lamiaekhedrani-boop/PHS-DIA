@@ -1,0 +1,103 @@
+{
+  "local_links": 1553,
+  "external_links_not_requested": 63,
+  "by_category": {
+    "current_documentation": 1281,
+    "historical_report": 125,
+    "scientific_archive": 147
+  },
+  "missing": [
+    {
+      "source": "docs/ml_scientific/evidence/S1/experiments/ml/reports/SCIENTIFIC_VALIDATION.md",
+      "target": "../../../docs/ML_EVALUATION_PROTOCOL.md",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S2/experiments/ml/performance/README.md",
+      "target": "../tests/test_performance.py",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/README.md",
+      "target": "../public_dataset/requirements.txt",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+      "target": "../data/D1.csv",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+      "target": "../data/D2.csv",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+      "target": "../data/D3.csv",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+      "target": "../data/D4a.csv",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+      "target": "../data/D4b.csv",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+      "target": "../data/D5a.csv",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+      "target": "../data/D5b.csv",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+      "target": "../data/D5c.csv",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+      "target": "../../../../backend/app/modules/audit/collector.py",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+      "target": "../data/D1.csv",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S5/experiments/ml/corrected_dataset/reports/CORRECTED_DATASET_STUDY.md",
+      "target": "../../supervised_boosting/reports/DATASET_ANALYSIS.md",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S5/experiments/ml/corrected_dataset/reports/CORRECTED_DATASET_STUDY.md",
+      "target": "../../supervised_boosting/reports/SUPERVISED_ML_STUDY.md",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S6/experiments/ml/behavioral_features/reports/BEHAVIORAL_FEATURE_STUDY.md",
+      "target": "../../supervised_boosting/reports/DATASET_ANALYSIS.md",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S6/experiments/ml/behavioral_features/reports/BEHAVIORAL_FEATURE_STUDY.md",
+      "target": "../../corrected_dataset/reports/CORRECTED_DATASET_STUDY.md",
+      "category": "scientific_archive"
+    },
+    {
+      "source": "docs/ml_scientific/evidence/S6/experiments/ml/behavioral_features/reports/BEHAVIORAL_FEATURE_STUDY.md",
+      "target": "../../../../backend/app/modules/audit/collector.py",
+      "category": "scientific_archive"
+    }
+  ],
+  "bad_anchors": [],
+  "note": "Les archives restent exactes, y compris leurs liens vers données supprimées/ignorées ou anciens chemins. Aucun lien externe balayé."
+}

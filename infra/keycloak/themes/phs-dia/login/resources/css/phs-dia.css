@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light dark;
+  --phs-surface: light-dark(#fff, #182337);
+  --phs-text: light-dark(#15233a, #f1f5ff);
+  --phs-background: light-dark(#f8faff, #111827);
+  --phs-border: light-dark(#d8e1ef, #36455c);
+  --phs-action: light-dark(#1e40af, #a9c1ff);
+  --phs-on-action: light-dark(#fff, #101e42);
+  --phs-focus: light-dark(#6d28d9, #d4baff);
+}
+body, .pf-v5-c-login { background: var(--phs-background); color: var(--phs-text); font-family: system-ui, sans-serif; }
+.pf-v5-c-login__container { width: min(68rem, calc(100% - 2rem)); margin-inline: auto; }
+#kc-header { padding: 1.5rem 0; color: var(--phs-text); text-align: start; }
+#kc-header-wrapper { display: flex; align-items: center; gap: .65rem; font: 750 1.3rem/1.2 system-ui; letter-spacing: -.02em; text-transform: none; padding: 0; }
+#kc-header-wrapper::before {
+  content: "+" / "";
+  display: inline-grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: .65rem;
+  color: white;
+  background: #1e40af;
+  font-size: 1.5rem;
+}
+.pf-v5-c-login__main { min-width: 0; border: 1px solid var(--phs-border); border-radius: 1rem; background: var(--phs-surface); color: var(--phs-text); box-shadow: 0 1rem 3rem #14263f16; }
+.pf-v5-c-login__main-header { color: inherit; }
+.pf-v5-c-login__main-body { overflow-wrap: anywhere; }
+#kc-page-title { font-weight: 730; letter-spacing: -.025em; }
+.pf-v5-c-button.pf-m-primary { --pf-v5-c-button--m-primary--Color: var(--phs-on-action); --pf-v5-c-button--m-primary--BackgroundColor: var(--phs-action); }
+.pf-v5-c-button, .pf-v5-c-form-control { border-radius: .5rem; }
+:focus-visible { outline: .18rem solid var(--phs-focus); outline-offset: .18rem; }
+@media (min-width: 62rem) {
+  .pf-v5-c-login__container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
+    grid-template-rows: auto auto;
+    grid-template-areas: "brand header" "brand main";
+    align-items: start;
+    align-content: center;
+    gap: 0 2.75rem;
+    padding-block: 2rem;
+  }
+  .pf-v5-c-login__container::before {
+    content: "Plateforme hospitalière\a Accès professionnel aux espaces de travail." / "";
+    grid-area: brand;
+    align-self: stretch;
+    display: grid;
+    align-content: center;
+    white-space: pre-line;
+    line-height: 1.9;
+    min-height: 29rem;
+    padding: 3rem;
+    border-radius: 1rem;
+    border-inline-start: .4rem solid #2dd4bf;
+    background: #16294b;
+    color: #f1f5ff;
+    font-size: 1.35rem;
+    font-weight: 630;
+  }
+  #kc-header { grid-area: header; }
+  .pf-v5-c-login__main { grid-area: main; }
+}
+
+/* PatternFly fixe le texte du logo en blanc avec !important. */
+#kc-header-wrapper { color: var(--phs-text) !important; text-transform: uppercase; }
+.pf-v5-c-login__main { border-block-start: 1px solid var(--phs-border); }
+@media (min-width: 62rem) {
+  #kc-header { align-self: end; padding-block: 0 1rem; }
+}

@@ -1,0 +1,25 @@
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #334155
+skinparam packageBackgroundColor #F8FAFF
+skinparam packageBorderColor #1E40AF
+skinparam classBackgroundColor #EFF6FF
+skinparam classBorderColor #1E40AF
+skinparam componentBackgroundColor #EFF6FF
+skinparam componentBorderColor #1E40AF
+skinparam usecaseBackgroundColor #F0FDFA
+skinparam usecaseBorderColor #0D9488
+skinparam sequenceParticipantBackgroundColor #EFF6FF
+skinparam sequenceParticipantBorderColor #1E40AF
+skinparam sequenceLifeLineBorderColor #64748B
+skinparam stateBackgroundColor #EFF6FF
+skinparam stateBorderColor #1E40AF
+skinparam activityBackgroundColor #F0FDFA
+skinparam activityBorderColor #0D9488
+skinparam noteBackgroundColor #FFF7ED
+skinparam noteBorderColor #C2410C
+hide footbox

@@ -1,0 +1,59 @@
+{
+  "headings": 1,
+  "images": [
+    {
+      "source": "captures/lot6b/keycloak-light.png",
+      "loaded": true
+    },
+    {
+      "source": "captures/lot6b/ADMIN_HOSP-light.png",
+      "loaded": true
+    },
+    {
+      "source": "captures/lot6b/ASSISTANT-light.png",
+      "loaded": true
+    },
+    {
+      "source": "captures/lot6b/MEDECIN-light.png",
+      "loaded": true
+    }
+  ],
+  "figures": 4,
+  "overflow": false,
+  "tables": [
+    {
+      "columns": 3,
+      "bodyColumns": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "columns": 3,
+      "bodyColumns": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "columns": 3,
+      "bodyColumns": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    }
+  ],
+  "blockedHttpRequests": 0
+}

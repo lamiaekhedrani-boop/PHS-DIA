@@ -1,0 +1,498 @@
+{
+  "panels": {
+    "D1": {
+      "seed": 15421,
+      "settings": [
+        15421,
+        170,
+        "2022-01-01",
+        0.05,
+        [
+          5,
+          3,
+          2
+        ]
+      ],
+      "source": "70cb372f0c7cac6ab42f340d89b296a02323d4bee03e22b6be4d9ea8a690326f",
+      "raw_rows": 51270,
+      "rows": 29598,
+      "positives": 1667,
+      "users": 170,
+      "sites": 22,
+      "start": 1643587644000,
+      "end": 1646705066000,
+      "scenarios": {
+        "activite_repartie": {
+          "rows": 184,
+          "incidents": 45
+        },
+        "collectif_suspect": {
+          "rows": 545,
+          "incidents": 37
+        },
+        "combine": {
+          "rows": 122,
+          "incidents": 35
+        },
+        "connexion_indiscernable": {
+          "rows": 141,
+          "incidents": 36
+        },
+        "faible_volume": {
+          "rows": 110,
+          "incidents": 57
+        },
+        "nat_legitime": {
+          "rows": 1131,
+          "incidents": 106
+        },
+        "ordinaire": {
+          "rows": 21622,
+          "incidents": 5857
+        },
+        "rafale": {
+          "rows": 565,
+          "incidents": 69
+        },
+        "rare_legitime": {
+          "rows": 5178,
+          "incidents": 891
+        }
+      },
+      "raw_sha256": "25cc3efd556c5b3f49e3ec075bb6f5f6e8781525ddcdb86fa90a2196ce909ac4",
+      "sha256": "c58671e991b1d4b2b0c7d3e84acdb5cbff54fb0a8fc61009745ee77e4968524c"
+    },
+    "D2": {
+      "seed": 15715,
+      "settings": [
+        15715,
+        80,
+        "2022-04-01",
+        0.05,
+        [
+          5,
+          3,
+          2
+        ]
+      ],
+      "source": "792a7445b7331e894b21bd553a650f4d3e5c233d96776b93e09e814a42bacbfb",
+      "raw_rows": 23206,
+      "rows": 13451,
+      "positives": 816,
+      "users": 80,
+      "sites": 10,
+      "start": 1651363595000,
+      "end": 1654712330000,
+      "scenarios": {
+        "activite_repartie": {
+          "rows": 106,
+          "incidents": 25
+        },
+        "collectif_suspect": {
+          "rows": 317,
+          "incidents": 22
+        },
+        "combine": {
+          "rows": 49,
+          "incidents": 12
+        },
+        "connexion_indiscernable": {
+          "rows": 41,
+          "incidents": 18
+        },
+        "faible_volume": {
+          "rows": 57,
+          "incidents": 31
+        },
+        "nat_legitime": {
+          "rows": 541,
+          "incidents": 52
+        },
+        "ordinaire": {
+          "rows": 9810,
+          "incidents": 2695
+        },
+        "rafale": {
+          "rows": 246,
+          "incidents": 27
+        },
+        "rare_legitime": {
+          "rows": 2284,
+          "incidents": 398
+        }
+      },
+      "raw_sha256": "0f982af7e8dd09a96b996037faa56865b1fd3f9029c061867c312974567ef3c0",
+      "sha256": "541d86913a0bcbc7d05980f8d349e42c4fc514fc9b8b00a20de0710fa3c0f8f5"
+    },
+    "D3": {
+      "seed": 15182,
+      "settings": [
+        15182,
+        80,
+        "2022-07-01",
+        0.05,
+        [
+          4,
+          4,
+          2
+        ]
+      ],
+      "source": "e1b753fec7e222148aba78a6a72961044aa7fffd31d6938f1721ce58dd2ffdc4",
+      "raw_rows": 22416,
+      "rows": 13003,
+      "positives": 707,
+      "users": 80,
+      "sites": 10,
+      "start": 1659226292000,
+      "end": 1662482162000,
+      "scenarios": {
+        "activite_repartie": {
+          "rows": 97,
+          "incidents": 27
+        },
+        "collectif_suspect": {
+          "rows": 238,
+          "incidents": 15
+        },
+        "combine": {
+          "rows": 76,
+          "incidents": 18
+        },
+        "connexion_indiscernable": {
+          "rows": 51,
+          "incidents": 19
+        },
+        "faible_volume": {
+          "rows": 56,
+          "incidents": 26
+        },
+        "nat_legitime": {
+          "rows": 546,
+          "incidents": 52
+        },
+        "ordinaire": {
+          "rows": 9696,
+          "incidents": 2694
+        },
+        "rafale": {
+          "rows": 189,
+          "incidents": 25
+        },
+        "rare_legitime": {
+          "rows": 2054,
+          "incidents": 370
+        }
+      },
+      "raw_sha256": "dffa27d91f346924335f5aed5dbab25066914a689681728e964e88fb1b077255",
+      "sha256": "fea62f7f02f360a0bcbd3867475a72cacb0c313c0d76250a4bb7a6578d7f2137"
+    },
+    "D4a": {
+      "seed": 28297,
+      "settings": [
+        28297,
+        100,
+        "2022-10-01",
+        0.01,
+        [
+          4,
+          3,
+          3
+        ]
+      ],
+      "source": "nouvelle graine",
+      "raw_rows": 28758,
+      "rows": 16530,
+      "positives": 194,
+      "users": 100,
+      "sites": 13,
+      "start": 1667174894000,
+      "end": 1670283405000,
+      "scenarios": {
+        "activite_repartie": {
+          "rows": 45,
+          "incidents": 11
+        },
+        "combine": {
+          "rows": 19,
+          "incidents": 5
+        },
+        "connexion_indiscernable": {
+          "rows": 33,
+          "incidents": 7
+        },
+        "faible_volume": {
+          "rows": 21,
+          "incidents": 10
+        },
+        "nat_legitime": {
+          "rows": 675,
+          "incidents": 65
+        },
+        "ordinaire": {
+          "rows": 12375,
+          "incidents": 3420
+        },
+        "rafale": {
+          "rows": 76,
+          "incidents": 11
+        },
+        "rare_legitime": {
+          "rows": 3286,
+          "incidents": 581
+        }
+      },
+      "raw_sha256": "ed896eefe32589f9a6a9e7d54ee3910c484d83b9475be1865be59d1d7007a09b",
+      "sha256": "f0ad09a24f4e8cd425a44a48222597d7dd44f75fa8f3b3523a573a113a159f9a"
+    },
+    "D4b": {
+      "seed": 28818,
+      "settings": [
+        28818,
+        100,
+        "2023-01-01",
+        0.05,
+        [
+          4,
+          3,
+          3
+        ]
+      ],
+      "source": "nouvelle graine",
+      "raw_rows": 29902,
+      "rows": 17428,
+      "positives": 1038,
+      "users": 100,
+      "sites": 13,
+      "start": 1675123758000,
+      "end": 1678323847000,
+      "scenarios": {
+        "activite_repartie": {
+          "rows": 192,
+          "incidents": 42
+        },
+        "collectif_suspect": {
+          "rows": 335,
+          "incidents": 25
+        },
+        "combine": {
+          "rows": 65,
+          "incidents": 25
+        },
+        "connexion_indiscernable": {
+          "rows": 87,
+          "incidents": 18
+        },
+        "faible_volume": {
+          "rows": 78,
+          "incidents": 40
+        },
+        "nat_legitime": {
+          "rows": 705,
+          "incidents": 62
+        },
+        "ordinaire": {
+          "rows": 12445,
+          "incidents": 3296
+        },
+        "rafale": {
+          "rows": 281,
+          "incidents": 35
+        },
+        "rare_legitime": {
+          "rows": 3240,
+          "incidents": 553
+        }
+      },
+      "raw_sha256": "f7569c154f40557812b526aa8933a2d3cd20e58060cfbbea84c960aca0416214",
+      "sha256": "1652c484af08c91ab367663a8eac42f4e624de58b0ed2dbde64dfcd355991f98"
+    },
+    "D5a": {
+      "seed": 15623,
+      "settings": [
+        15623,
+        130,
+        "2023-04-01",
+        0.05,
+        [
+          2,
+          4,
+          4
+        ]
+      ],
+      "source": "845a5a32e7b67fff691cd367f605a468c51dbc6a72926f2f360892c6dce06198",
+      "raw_rows": 38276,
+      "rows": 22054,
+      "positives": 1291,
+      "users": 130,
+      "sites": 17,
+      "start": 1682899559000,
+      "end": 1686227259000,
+      "scenarios": {
+        "activite_repartie": {
+          "rows": 136,
+          "incidents": 38
+        },
+        "collectif_suspect": {
+          "rows": 322,
+          "incidents": 27
+        },
+        "combine": {
+          "rows": 140,
+          "incidents": 30
+        },
+        "connexion_indiscernable": {
+          "rows": 129,
+          "incidents": 35
+        },
+        "faible_volume": {
+          "rows": 114,
+          "incidents": 58
+        },
+        "nat_legitime": {
+          "rows": 843,
+          "incidents": 83
+        },
+        "ordinaire": {
+          "rows": 16132,
+          "incidents": 4528
+        },
+        "rafale": {
+          "rows": 450,
+          "incidents": 49
+        },
+        "rare_legitime": {
+          "rows": 3788,
+          "incidents": 687
+        }
+      },
+      "raw_sha256": "433d2600ae72bcff872beda3a83713285513071700404974efa4db6b3be5f433",
+      "sha256": "81765357f6d0afb1e7b60c65b5244db365412748c6cc353a3baa943146bdea19"
+    },
+    "D5b": {
+      "seed": 15995,
+      "settings": [
+        15995,
+        70,
+        "2023-07-01",
+        0.05,
+        [
+          2,
+          4,
+          4
+        ]
+      ],
+      "source": "c241705ae358be901b2fe532911e7734d0bbd5fe50e9d107ae544cfe18b6875b",
+      "raw_rows": 20757,
+      "rows": 11895,
+      "positives": 685,
+      "users": 70,
+      "sites": 9,
+      "start": 1690761746000,
+      "end": 1693883140000,
+      "scenarios": {
+        "activite_repartie": {
+          "rows": 83,
+          "incidents": 21
+        },
+        "collectif_suspect": {
+          "rows": 256,
+          "incidents": 18
+        },
+        "combine": {
+          "rows": 46,
+          "incidents": 16
+        },
+        "connexion_indiscernable": {
+          "rows": 45,
+          "incidents": 14
+        },
+        "faible_volume": {
+          "rows": 48,
+          "incidents": 24
+        },
+        "nat_legitime": {
+          "rows": 508,
+          "incidents": 44
+        },
+        "ordinaire": {
+          "rows": 8556,
+          "incidents": 2341
+        },
+        "rafale": {
+          "rows": 207,
+          "incidents": 26
+        },
+        "rare_legitime": {
+          "rows": 2146,
+          "incidents": 377
+        }
+      },
+      "raw_sha256": "6a2421ad506cfafd847f1dd595131f045347611de885a093e923a8b0255678fc",
+      "sha256": "df070084e25440f6c466ea24787f06af83da12b6bc2417f735d9e3a110f8f24f"
+    },
+    "D5c": {
+      "seed": 15564,
+      "settings": [
+        15564,
+        100,
+        "2023-10-01",
+        0.01,
+        [
+          2,
+          4,
+          4
+        ]
+      ],
+      "source": "3cdaad4cdbf89fd8dff287c8dac06ffe6ba745a487a2bc8cce03dfa97138d558",
+      "raw_rows": 29048,
+      "rows": 16309,
+      "positives": 247,
+      "users": 100,
+      "sites": 13,
+      "start": 1698711408000,
+      "end": 1701821799000,
+      "scenarios": {
+        "activite_repartie": {
+          "rows": 12,
+          "incidents": 5
+        },
+        "collectif_suspect": {
+          "rows": 16,
+          "incidents": 1
+        },
+        "combine": {
+          "rows": 13,
+          "incidents": 5
+        },
+        "connexion_indiscernable": {
+          "rows": 25,
+          "incidents": 7
+        },
+        "faible_volume": {
+          "rows": 32,
+          "incidents": 18
+        },
+        "nat_legitime": {
+          "rows": 640,
+          "incidents": 61
+        },
+        "ordinaire": {
+          "rows": 12343,
+          "incidents": 3415
+        },
+        "rafale": {
+          "rows": 149,
+          "incidents": 18
+        },
+        "rare_legitime": {
+          "rows": 3079,
+          "incidents": 562
+        }
+      },
+      "raw_sha256": "d83f2f5fcd4e2c2b39704779dd2c29a82c4694719979df1df6e624d1dbcbbc63",
+      "sha256": "82f430b07a75dc5d093832e03b22321695718d08f0b6cb2c6b81a7df347324a7"
+    }
+  },
+  "seconds": 50.13512717200001,
+  "peak_rss_mib": 202.37109375
+}

@@ -1,0 +1,2 @@
+# Convertisseur documentaire local seulement; aucun paquet ML nécessaire.
+Markdown==3.11.4

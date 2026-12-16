@@ -1,0 +1,203 @@
+{
+  "EI": [
+    [
+      "EI-01",
+      "Le système doit fournir une page de connexion redirigeant vers Keycloak.",
+      "M"
+    ],
+    [
+      "EI-02",
+      "Le système doit fournir un tableau de bord Admin système avec indicateurs de sécurité et liste d'alertes.",
+      "M"
+    ],
+    [
+      "EI-03",
+      "Le système doit fournir un écran de gestion des comptes et rôles pour l'Admin système.",
+      "M"
+    ],
+    [
+      "EI-04",
+      "Le système doit fournir un écran de consultation des logs d'authentification et de traçabilité.",
+      "M"
+    ],
+    [
+      "EI-05",
+      "Le système doit fournir un écran de gestion des patients pour l'Admin hospitalier et l'Assistant.",
+      "M"
+    ],
+    [
+      "EI-06",
+      "Le système doit fournir un écran de gestion des affectations.",
+      "M"
+    ],
+    [
+      "EI-07",
+      "Le système doit fournir un écran de consultation du dossier médical pour le Médecin.",
+      "M"
+    ],
+    [
+      "EI-08",
+      "Le système doit fournir un écran d'import de dataset et de suivi du réentraînement pour l'Admin système.",
+      "M"
+    ],
+    [
+      "EI-09",
+      "L'interface doit être en français.",
+      "M"
+    ],
+    [
+      "EI-10",
+      "Le système doit s'interfacer avec Keycloak via OIDC (authentification) et Admin API (gestion comptes, événements).",
+      "M"
+    ],
+    [
+      "EI-11",
+      "Le système doit exposer une API REST documentée (OpenAPI/Swagger).",
+      "M"
+    ],
+    [
+      "EI-12",
+      "Le système doit persister les données dans PostgreSQL.",
+      "M"
+    ],
+    [
+      "EI-13",
+      "Le système doit intégrer un module ML en Python (Scikit-learn) pour l'entraînement et l'inférence.",
+      "M"
+    ],
+    [
+      "EI-14",
+      "Toutes les communications client-serveur doivent utiliser HTTPS.",
+      "M"
+    ],
+    [
+      "EI-15",
+      "Les échanges API doivent utiliser le format JSON.",
+      "M"
+    ],
+    [
+      "EI-16",
+      "Les jetons doivent être transmis via l'en-tête Authorization: Bearer.",
+      "M"
+    ]
+  ],
+  "ENF": [
+    [
+      "ENF-01",
+      "Le système doit afficher les tableaux de bord en moins de 2 secondes pour un volume de 100 000 logs.",
+      "S"
+    ],
+    [
+      "ENF-02",
+      "L'API doit répondre en moins de 500 ms pour les requêtes CRUD simples.",
+      "S"
+    ],
+    [
+      "ENF-03",
+      "L'analyse batch des logs doit s'exécuter en moins de 5 minutes pour 100 000 événements.",
+      "S"
+    ],
+    [
+      "ENF-04",
+      "Les mots de passe doivent être gérés et hashés par Keycloak (aucun stockage en clair côté application).",
+      "M"
+    ],
+    [
+      "ENF-05",
+      "Les JWT doivent être validés (signature, expiration, audience) à chaque requête.",
+      "M"
+    ],
+    [
+      "ENF-06",
+      "Les secrets (clés, identifiants BDD) doivent être externalisés (variables d'environnement ou gestionnaire de secrets).",
+      "M"
+    ],
+    [
+      "ENF-07",
+      "Le système doit être protégé contre les vulnérabilités OWASP Top 10 (injection, XSS, CSRF, contrôle d'accès cassé).",
+      "M"
+    ],
+    [
+      "ENF-08",
+      "Les logs de traçabilité métier doivent être protégés contre la modification non autorisée.",
+      "S"
+    ],
+    [
+      "ENF-09",
+      "Le système doit appliquer le principe du moindre privilège pour chaque rôle.",
+      "M"
+    ],
+    [
+      "ENF-10",
+      "Le dataset d'entraînement du modèle doit être synthétique (aucune donnée patient réelle).",
+      "M"
+    ],
+    [
+      "ENF-11",
+      "Le système doit exposer un endpoint /health retournant l'état des composants.",
+      "S"
+    ],
+    [
+      "ENF-12",
+      "Le système doit redémarrer proprement via Docker Compose sans perte de données.",
+      "M"
+    ],
+    [
+      "ENF-13",
+      "L'interface doit être utilisable sans formation préalable pour un utilisateur familier d'un navigateur.",
+      "S"
+    ],
+    [
+      "ENF-14",
+      "Les messages d'erreur doivent être explicites et en français.",
+      "M"
+    ],
+    [
+      "ENF-15",
+      "Le code doit être organisé en modules à faible couplage (frontend, backend, ML).",
+      "M"
+    ],
+    [
+      "ENF-16",
+      "Le projet doit être déployable via docker compose up.",
+      "M"
+    ],
+    [
+      "ENF-17",
+      "Le code doit être versionné sur Git avec une stratégie de branches documentée.",
+      "M"
+    ],
+    [
+      "ENF-18",
+      "L'architecture doit permettre l'ajout d'un module sans modification majeure des modules existants.",
+      "S"
+    ]
+  ],
+  "EA": [
+    [
+      "EA-01",
+      "Le système doit documenter sa politique de conservation des logs (opérationnels, sécurité, audit).",
+      "M"
+    ],
+    [
+      "EA-02",
+      "Le système ne doit pas implémenter de suppression automatique des logs sans validation explicite.",
+      "M"
+    ],
+    [
+      "EA-03",
+      "Le système doit documenter les mesures RGPD/HDS appliquées (pseudonymisation, minimisation, absence de données réelles).",
+      "M"
+    ],
+    [
+      "EA-04",
+      "Le système doit être livré avec un README, un guide de déploiement et une documentation de sécurité.",
+      "M"
+    ],
+    [
+      "EA-05",
+      "L'interface et la documentation doivent être en français.",
+      "M"
+    ]
+  ]
+}

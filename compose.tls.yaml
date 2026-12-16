@@ -1,0 +1,18 @@
+services:
+  keycloak:
+    command: ["start", "--http-enabled=true", "--import-realm"]
+    environment:
+      KC_HOSTNAME: ${PHS_TLS_ORIGIN:?Renseignez l’origine HTTPS}/iam
+      PHS_PUBLIC_ORIGIN: ${PHS_TLS_ORIGIN:?Renseignez l’origine HTTPS}
+
+  backend:
+    environment:
+      KEYCLOAK_ISSUER: ${PHS_TLS_ORIGIN:?Renseignez l’origine HTTPS}/iam/realms/phs-dia
+
+  frontend:
+    ports: !override
+      - "127.0.0.1:${PHS_TLS_PORT:-8443}:443"
+    volumes:
+      - ./frontend/deploy/listen-tls.conf:/etc/nginx/phs-tls/listen.conf:ro
+      - ${PHS_TLS_CERT_FILE:?Renseignez le certificat TLS}:/run/tls/cert.pem:ro
+      - ${PHS_TLS_KEY_FILE:?Renseignez la clé TLS}:/run/tls/key.pem:ro

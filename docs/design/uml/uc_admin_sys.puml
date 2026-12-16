@@ -1,0 +1,27 @@
+@startuml
+!include _style.iuml
+title Cas d’utilisation — ADMIN_SYS
+left to right direction
+actor ADMIN_SYS as A
+actor "Keycloak (IAM externe)" as K
+rectangle "PHS-DIA" {
+ usecase "S’authentifier" as Auth
+ usecase "Dashboard du rôle" as D
+ usecase "Gérer les comptes et rôles\nEF-07 à EF-12" as C0
+ usecase "Consulter audit et intégrité\nEF-34 à EF-37" as C1
+ usecase "Consulter / acquitter les alertes\nEF-42 à EF-44" as C2
+ usecase "Importer / entraîner / décider un modèle\nEF-49 à EF-53" as C3
+ usecase "Vérifier le TOTP" as MFA
+}
+A -- Auth
+K -- Auth
+A -- D
+A -- C0
+A -- C1
+A -- C2
+A -- C3
+MFA ..> Auth : <<extend>>
+K -- MFA
+note bottom of MFA : Condition : rôle administrateur.\nObligatoire pour cette vue.
+note bottom of Auth : Session préalable aux autres opérations;\npas de nouveau login systématique à chaque action.
+@enduml

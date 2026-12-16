@@ -1,0 +1,76 @@
+{
+  "model": "features_top8_0",
+  "threshold": 0.6069066128250574,
+  "metrics": {
+    "accuracy": 0.871754961863647,
+    "precision": 0.1132129132962505,
+    "recall": 0.03882022089674098,
+    "f1": 0.057815690321098824,
+    "f2": 0.04469393648693178,
+    "balanced_accuracy": 0.5022615525408435,
+    "fpr": 0.03429711581505404,
+    "fnr": 0.961179779103259,
+    "ap": 0.09775224887583336,
+    "roc_auc": 0.4843557280199767,
+    "tn": 3775174,
+    "fp": 134076,
+    "fn": 423813,
+    "tp": 17117,
+    "sample_rows": 4350180
+  },
+  "errors_by_group": {
+    "historique_court=0": {
+      "tn": 2732512,
+      "fp": 51052,
+      "fn": 286193,
+      "tp": 7806
+    },
+    "historique_court=1": {
+      "tn": 1042662,
+      "fp": 83024,
+      "fn": 137620,
+      "tp": 9311
+    },
+    "echec_courant=0": {
+      "tn": 1038550,
+      "fp": 63932,
+      "fn": 89939,
+      "tp": 4612
+    },
+    "echec_courant=1": {
+      "tn": 2736624,
+      "fp": 70144,
+      "fn": 333874,
+      "tp": 12505
+    },
+    "ip_inhabituelle=0": {
+      "tn": 3596826,
+      "fp": 59264,
+      "fn": 406010,
+      "tp": 7578
+    },
+    "ip_inhabituelle=1": {
+      "tn": 178348,
+      "fp": 74812,
+      "fn": 17803,
+      "tp": 9539
+    },
+    "compte_dominant=0": {
+      "tn": 1406753,
+      "fp": 130835,
+      "fn": 167352,
+      "tp": 17031
+    },
+    "compte_dominant=1": {
+      "tn": 2368421,
+      "fp": 3241,
+      "fn": 256461,
+      "tp": 86
+    }
+  },
+  "inference_seconds": 26.100627352006995,
+  "total_seconds": 293.34731671400004,
+  "peak_rss_mib": 679.6875,
+  "population": "D4 exhaustif",
+  "partition_sha256": "c1668ed25ac6884fc3d2fd9feb4fec4d851786087529e4456dac37770f24f7c0"
+}

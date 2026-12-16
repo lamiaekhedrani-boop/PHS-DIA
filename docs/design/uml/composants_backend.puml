@@ -1,0 +1,33 @@
+@startuml
+!include _style.iuml
+title Backend — modules Python internes
+left to right direction
+package "Un processus applicatif FastAPI" as Backend {
+ component "core.security\nJWT / session / RBAC" as C
+ component "auth + users" as U
+ component patients as P
+ component assignments as A
+ component records as R
+ component audit as J
+ component detection as E
+ component alerts as L
+ component ml as M
+ C --> U : Profil actif
+ A --> P : authorized_patient
+ A --> U : Médecins actifs
+ R --> A : Affectation active
+ R --> P : Identité clinique
+ P --> U : Audit
+ R --> U : Audit
+ J --> E : evaluate
+ E --> M : infer
+
+}
+database "PostgreSQL app" as D
+component Keycloak as K
+U --> K
+J --> K
+C --> K : JWKS / introspection
+Backend --> D : Repositories et SQL paramétrés
+note bottom of C : Routes et dépendances appliquent current_user / system_admin.\nLes modules ne sont pas des microservices.
+@enduml

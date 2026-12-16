@@ -1,0 +1,268 @@
+{
+  "version": "ueba-cohorts-v2",
+  "settings": {
+    "version": "ueba-cohorts-v2",
+    "warmup_days": 21,
+    "evaluation_days": 21,
+    "cohorts": {
+      "train": [
+        901,
+        100,
+        "2025-01-01",
+        0.1,
+        [
+          6,
+          2,
+          2
+        ]
+      ],
+      "validation": [
+        902,
+        55,
+        "2025-03-01",
+        0.1,
+        [
+          6,
+          2,
+          2
+        ]
+      ],
+      "final_a": [
+        903,
+        55,
+        "2025-05-01",
+        0.1,
+        [
+          6,
+          2,
+          2
+        ]
+      ],
+      "final_b": [
+        904,
+        55,
+        "2025-07-01",
+        0.05,
+        [
+          4,
+          3,
+          3
+        ]
+      ],
+      "final_c": [
+        905,
+        55,
+        "2025-09-01",
+        0.18,
+        [
+          3,
+          4,
+          3
+        ]
+      ],
+      "drift_train": [
+        906,
+        80,
+        "2025-11-01",
+        0.13,
+        [
+          2,
+          4,
+          4
+        ]
+      ],
+      "drift_validation": [
+        907,
+        45,
+        "2026-01-01",
+        0.13,
+        [
+          2,
+          4,
+          4
+        ]
+      ]
+    },
+    "fpr_budgets": [
+      0.01,
+      0.03,
+      0.05,
+      0.1
+    ],
+    "choose_budget": 0.05,
+    "incident_gap_minutes": 30,
+    "history_min_successes": 5
+  },
+  "selection": {
+    "group": "complet",
+    "parameters": {
+      "n_estimators": 100,
+      "max_samples": 128,
+      "contamination": 0.15,
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "columns": [
+      "failures",
+      "attempts",
+      "failure_rate",
+      "hour_sin",
+      "hour_cos",
+      "log_gap",
+      "failures_1h",
+      "failures_24h",
+      "attempts_24h",
+      "pace_ratio",
+      "hour_distance",
+      "history_log",
+      "cold",
+      "unusual_ip",
+      "ip_frequency"
+    ],
+    "threshold": 0.051932188920895794,
+    "seconds": 0.36625475399978313,
+    "accuracy": 0.8773141751865157,
+    "precision": 0.38910505836575876,
+    "recall": 0.25839793281653745,
+    "f1": 0.3105590062111801,
+    "balanced_accuracy": 0.604910600071635,
+    "fpr": 0.04857673267326733,
+    "fnr": 0.7416020671834626,
+    "pr_auc": 0.3149917483262878,
+    "average_precision": 0.315876807250712,
+    "roc_auc": 0.7216130043236882,
+    "tn": 3075,
+    "fp": 157,
+    "fn": 287,
+    "tp": 100,
+    "normal": 3232,
+    "anomaly": 387
+  },
+  "contracts": {
+    "M4": {
+      "0.01": 0.036675941360094,
+      "0.03": 0.017175219408353426,
+      "0.05": 0.0006915782168906981,
+      "0.1": -0.029174207429163657,
+      "F1": -0.0604566343940684,
+      "F2": -0.11196823175559206
+    },
+    "M5": {
+      "0.01": 0.10997116906097282,
+      "0.03": 0.07974977186233545,
+      "0.05": 0.06627928370788161,
+      "0.1": 0.022656805357777254,
+      "F1": 0.006262357635627436,
+      "F2": -0.04023754924489131
+    },
+    "M6": {
+      "0.01": 0.09753629566443145,
+      "0.03": 0.06793134584806271,
+      "0.05": 0.051932188920895794,
+      "0.1": 0.020459765572195532,
+      "F1": 0.011379239966613941,
+      "F2": -0.056281362234497534
+    }
+  },
+  "risk_cutoff": 0.9837561881188119,
+  "versions": {
+    "active": {
+      "features": [
+        "failures",
+        "attempts",
+        "failure_rate",
+        "hour_sin",
+        "hour_cos",
+        "log_gap",
+        "failures_1h",
+        "failures_24h",
+        "attempts_24h",
+        "pace_ratio",
+        "hour_distance",
+        "history_log",
+        "cold",
+        "unusual_ip",
+        "ip_frequency"
+      ],
+      "parameters": {
+        "n_estimators": 100,
+        "max_samples": 128,
+        "contamination": 0.15,
+        "random_state": 42,
+        "n_jobs": 1
+      },
+      "threshold": 0.051932188920895794
+    },
+    "candidate": {
+      "features": [
+        "failures",
+        "attempts",
+        "failure_rate",
+        "hour_sin",
+        "hour_cos",
+        "log_gap",
+        "failures_1h",
+        "failures_24h",
+        "attempts_24h",
+        "pace_ratio",
+        "hour_distance",
+        "history_log",
+        "cold",
+        "unusual_ip",
+        "ip_frequency"
+      ],
+      "parameters": {
+        "n_estimators": 100,
+        "max_samples": 128,
+        "contamination": 0.15,
+        "random_state": 42,
+        "n_jobs": 1
+      },
+      "threshold": 0.01807226242730542
+    }
+  },
+  "calibration": {
+    "train_sha256": "88a81f6f4e12ee9472c5cc43b7f6fc3d0b5fcf9cb66fe0a728bbccc3d4cc4ec7",
+    "validation_sha256": "f4e7cae9b922df5ad520d62ebd05af905eca3a47293ebfe7957d499f7e95b906",
+    "drift_train_sha256": "4bc1f759ef1faec600eddf6942efce96c529b123b3edeb68b881e86ac48f1e07",
+    "drift_validation_sha256": "5f4c03e96804e9be63e10b9b3fe05b963b07e80ac6ca9fea9522555becf49595"
+  },
+  "drift_validation": {
+    "active": {
+      "accuracy": 0.8619808306709266,
+      "precision": 0.49019607843137253,
+      "recall": 0.17482517482517482,
+      "f1": 0.25773195876288657,
+      "balanced_accuracy": 0.5729734907817099,
+      "fpr": 0.028878193261754906,
+      "fnr": 0.8251748251748252,
+      "pr_auc": 0.31041004357220603,
+      "average_precision": 0.3114885822116203,
+      "roc_auc": 0.650306931128849,
+      "tn": 2623,
+      "fp": 78,
+      "fn": 354,
+      "tp": 75,
+      "normal": 2701,
+      "anomaly": 429
+    },
+    "candidate": {
+      "accuracy": 0.8523961661341853,
+      "precision": 0.4297872340425532,
+      "recall": 0.23543123543123542,
+      "f1": 0.3042168674698795,
+      "balanced_accuracy": 0.5929099901702641,
+      "fpr": 0.04961125509070714,
+      "fnr": 0.7645687645687645,
+      "pr_auc": 0.3067759064212217,
+      "average_precision": 0.30772271492302117,
+      "roc_auc": 0.6326181531660984,
+      "tn": 2567,
+      "fp": 134,
+      "fn": 328,
+      "tp": 101,
+      "normal": 2701,
+      "anomaly": 429
+    }
+  }
+}

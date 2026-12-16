@@ -1,0 +1,48 @@
+{
+  "reference_audited": "7f507de",
+  "checks": {
+    "changed_paths_in_scope": 25,
+    "ignore_probes": 22,
+    "requirements": {
+      "EF": 53,
+      "ENF": 18,
+      "EI": 16,
+      "EA": 5
+    },
+    "inventory_groups": 26,
+    "migrations": {
+      "count": 9,
+      "heads": [
+        "0009_security_views"
+      ]
+    },
+    "links": {
+      "local": 1553,
+      "missing_archives": 18,
+      "bad_anchors": 0
+    },
+    "new_text_files_checked": 25,
+    "local_secret_values": 5,
+    "shell_blocks_syntax_checked": 6,
+    "history_proof_reused": {
+      "reachable_objects": 1328,
+      "unique_blobs": 807,
+      "bytes_scanned": 16247754,
+      "pdf_blobs_text_extracted": 6,
+      "known_local_values": 5,
+      "current_files": 609,
+      "current_bytes": 14955545,
+      "placeholder_occurrences": 4
+    },
+    "preserved_experimental_untracked": 35,
+    "preserved_experimental_refs": 6
+  },
+  "errors": [],
+  "not_executed": [
+    "tests applicatifs",
+    "Docker/application permanente",
+    "entraînement ML",
+    "push/merge/rebase/fetch",
+    "nouveaux scans de vulnérabilités"
+  ]
+}

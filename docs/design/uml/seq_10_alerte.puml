@@ -1,0 +1,29 @@
+@startuml
+!include _style.iuml
+title Création et acquittement d’une alerte
+actor "ADMIN_SYS" as U
+participant "React / Nginx" as R
+participant "FastAPI\nroute + dépendances" as API
+participant "Service métier" as S
+database "PostgreSQL app" as DB
+participant "detection.service" as E
+E -> DB : INSERT alerts(event_id,rule,severity)\nON CONFLICT DO NOTHING
+U -> R : Ouvrir le détail
+R -> API : GET /api/alerts/{alert_id}
+API -> API : ADMIN_SYS
+API -> DB : Détail + événement + déclencheurs liés
+alt ID absent
+ API --> R : 404
+else Existant
+ API --> R : 200, champs manquants conservés absents
+ R -> API : PUT /api/alerts/{alert_id}/acknowledge
+ API -> DB : UPDATE WHERE handled_at IS NULL RETURNING id
+ alt Premier acquittement
+  API -> DB : Audit unique, handled_by=acteur; COMMIT
+ else Déjà traité
+  API -> DB : Vérifier existence, pas de nouvelle trace
+ end
+ API --> R : 204
+end
+note over DB : UPDATE conditionnel atomique;\nacquittement ≠ confirmation d’attaque.
+@enduml

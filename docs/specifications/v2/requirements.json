@@ -1,0 +1,903 @@
+[
+  {
+    "id": "EF-01",
+    "title": "Connexion via Keycloak",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à un utilisateur de se connecter via Keycloak en flux OIDC.",
+      "Entrées": "Identifiants saisis sur la page Keycloak.",
+      "Traitement": "Redirection OIDC, authentification par Keycloak, retour avec code d'autorisation, échange contre JWT.",
+      "Sorties": "Session authentifiée, JWT stocké côté client, redirection vers le tableau de bord du rôle."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Code OIDC avec défi S256, retour vers le dashboard du seul rôle; aucune authentification React simulée en production.",
+    "implementation": "`auth / session`",
+    "evidence": "C7, requête code et défi S256"
+  },
+  {
+    "id": "EF-02",
+    "title": "Déconnexion",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à un utilisateur connecté de se déconnecter et d'invalider sa session.",
+      "Entrées": "Action de déconnexion.",
+      "Traitement": "Révocation de la session Keycloak, suppression du JWT côté client.",
+      "Sorties": "Session invalidée, redirection vers la page de connexion."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Logout IAM et nettoyage du client; ancienne session refusée dans deux onglets.",
+    "implementation": "`auth / session`",
+    "evidence": "C7, accès protégé dans deux onglets après logout"
+  },
+  {
+    "id": "EF-03",
+    "title": "Validation du JWT",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit valider la signature, l'expiration et l'audience du JWT à chaque requête API.",
+      "Entrées": "En-tête Authorization: Bearer <token>.",
+      "Traitement": "Vérification cryptographique via les clés publiques Keycloak.",
+      "Sorties": "Requête acceptée ou rejetée (401)."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Refuser sans jeton, expiré, mal signé, mauvais issuer/audience/client, rôle ambigu; accepter le jeton de session valide.",
+    "implementation": "`core/security`",
+    "evidence": "U7 et C7, JWT invalides refusés"
+  },
+  {
+    "id": "EF-04",
+    "title": "MFA pour Admin système et Admin hospitalier",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit exiger un code TOTP (MFA) lors de la connexion des comptes ayant le rôle ADMIN_SYS ou ADMIN_HOSP.",
+      "Entrées": "Identifiants + code TOTP.",
+      "Traitement": "Vérification du TOTP par Keycloak.",
+      "Sorties": "Connexion réussie (MFA validée) ou refusée."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Exiger enrôlement/saisie TOTP pour les deux administrateurs; mauvais code refusé, bon code accepté; pas de MFA imposé aux deux autres rôles.",
+    "implementation": "`realm Keycloak`",
+    "evidence": "C7 et recette session, enrôlement puis OTP"
+  },
+  {
+    "id": "EF-05",
+    "title": "Redirection des utilisateurs non authentifiés",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit rediriger tout utilisateur non authentifié vers la page de connexion Keycloak.",
+      "Entrées": "Requête vers une ressource protégée sans JWT valide.",
+      "Traitement": "Détection de l'absence de session valide.",
+      "Sorties": "Redirection vers Keycloak."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Navigation protégée sans session vers Keycloak; API anonyme 401, sans données sensibles.",
+    "implementation": "`ConnectedWorkspace`",
+    "evidence": "C7, redirection OIDC et accès anonyme 401"
+  },
+  {
+    "id": "EF-06",
+    "title": "Gestion des sessions expirées",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit invalider la session côté client lorsque le JWT a expiré et inviter l'utilisateur à se reconnecter.",
+      "Entrées": "Requête avec JWT expiré.",
+      "Traitement": "Détection de l'expiration.",
+      "Sorties": "Message d'expiration, redirection vers Keycloak."
+    },
+    "status": "Partiellement satisfaite",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Le JWT expiré est refusé côté API. Le frontend tente un renouvellement autorisé; la reconnexion est présentée si la session ne peut pas être renouvelée. Clarification de rédaction proposée P-02, pas suppression de l’exigence initiale.",
+    "acceptance": "Ancien access token expiré refusé; renouvellement valide contrôlé; échec/expiration SSO mène à reconnexion.",
+    "implementation": "`auth/session`",
+    "evidence": "Recettes session, expiration, renouvellement et inactivité"
+  },
+  {
+    "id": "EF-07",
+    "title": "Création de compte",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin système de créer un compte utilisateur (username, email, nom, prénom, rôle).",
+      "Entrées": "Formulaire de création.",
+      "Traitement": "Création dans Keycloak + enregistrement métier en base.",
+      "Sorties": "Compte créé, notification de succès."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "ADMIN_SYS obtient 201, compte IAM/app cohérent; doublon refusé, autres rôles 403.",
+    "implementation": "`users / Keycloak`",
+    "evidence": "C7, création 201 et première connexion"
+  },
+  {
+    "id": "EF-08",
+    "title": "Modification de compte",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin système de modifier les informations d'un compte.",
+      "Entrées": "Formulaire de modification.",
+      "Traitement": "Mise à jour Keycloak + base métier.",
+      "Sorties": "Compte mis à jour."
+    },
+    "status": "Partiellement satisfaite",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Les succès sont recettés; une panne entre IAM et PostgreSQL peut nécessiter une réconciliation opérateur. Aucune transaction distribuée ni file durable.",
+    "acceptance": "Profil modifié dans IAM/app; panne explicitement signalée et compte non synchronisé inaccessible lorsque l’état peut être écrit.",
+    "implementation": "`users/service`",
+    "evidence": "C7 profil et U7 panne de commit. Reprise durable ouverte"
+  },
+  {
+    "id": "EF-09",
+    "title": "Désactivation de compte",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin système de désactiver un compte.",
+      "Entrées": "Identifiant du compte.",
+      "Traitement": "Désactivation dans Keycloak.",
+      "Sorties": "Compte désactivé, connexion impossible."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Compte désactivé et session révoquée; prochaine requête avec ancien token refusée.",
+    "implementation": "`users/status`",
+    "evidence": "C7, ancien jeton 401"
+  },
+  {
+    "id": "EF-10",
+    "title": "Déblocage de compte",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin système de débloquer un compte précédemment désactivé ou verrouillé.",
+      "Entrées": "Identifiant du compte.",
+      "Traitement": "Réactivation dans Keycloak.",
+      "Sorties": "Compte actif."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Réactiver et lever le verrou anti-bruteforce; ne pas rendre valide un ancien token révoqué.",
+    "implementation": "`users/status`",
+    "evidence": "C7, compte réactivé et ancien jeton toujours rejeté"
+  },
+  {
+    "id": "EF-11",
+    "title": "Attribution de rôle",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin système d'attribuer ou de modifier le rôle d'un utilisateur (ADMIN_SYS, ADMIN_HOSP, ASSISTANT, MEDECIN).",
+      "Entrées": "Identifiant utilisateur, nouveau rôle.",
+      "Traitement": "Mise à jour du rôle dans Keycloak + base métier.",
+      "Sorties": "Rôle mis à jour, journalisation."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Une seule des quatre fonctions métier; rôle arbitraire refusé; ancienne session refusée après modification.",
+    "implementation": "`users / Keycloak`",
+    "evidence": "C7, changement de rôle et refus de la session précédente"
+  },
+  {
+    "id": "EF-12",
+    "title": "Consultation des rôles",
+    "priority": "S (Should)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin système de consulter la liste des rôles et de leurs permissions.",
+      "Entrées": "Aucune (ou filtre).",
+      "Traitement": "Lecture des rôles.",
+      "Sorties": "Liste des rôles avec permissions associées."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Afficher les quatre rôles et leurs périmètres dans l’écran Comptes; aucun éditeur de permission arbitraire.",
+    "implementation": "`UsersPage`",
+    "evidence": "Lot 5, rôles affichés et rapprochés du contrôle backend"
+  },
+  {
+    "id": "EF-13",
+    "title": "Création d'un dossier administratif patient",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin hospitalier et à l'Assistant de créer un dossier administratif patient (nom, prénom, date de naissance, sexe, informations administratives).",
+      "Entrées": "Formulaire de création.",
+      "Traitement": "Enregistrement du patient, association au créateur, journalisation.",
+      "Sorties": "Dossier créé, identifiant patient."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier le scénario nominal initial; ADMIN_HOSP sur tous les dossiers, ASSISTANT sur ses créations seulement; recherche/total filtrés avant pagination et contenu clinique absent.",
+    "implementation": "`patients`",
+    "evidence": "C7, formulaire assistant et API hospitalière"
+  },
+  {
+    "id": "EF-14",
+    "title": "Modification d'un dossier administratif",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin hospitalier de modifier tout dossier administratif, et à l'Assistant de modifier uniquement les dossiers qu'il a créés.",
+      "Entrées": "Formulaire de modification, identifiant patient.",
+      "Traitement": "Vérification des droits (Admin = tous ; Assistant = ses créations), mise à jour, journalisation.",
+      "Sorties": "Dossier mis à jour ou refus (403)."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier le scénario nominal initial; ADMIN_HOSP sur tous les dossiers, ASSISTANT sur ses créations seulement; recherche/total filtrés avant pagination et contenu clinique absent.",
+    "implementation": "`patients/service`",
+    "evidence": "C7, propriétaire autorisé, refus croisés"
+  },
+  {
+    "id": "EF-15",
+    "title": "Consultation des patients (Admin hospitalier)",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin hospitalier de consulter la liste de tous les patients et de rechercher un patient.",
+      "Entrées": "Critères de recherche (nom, prénom, identifiant).",
+      "Traitement": "Requête filtrée.",
+      "Sorties": "Liste des patients correspondants."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier le scénario nominal initial; ADMIN_HOSP sur tous les dossiers, ASSISTANT sur ses créations seulement; recherche/total filtrés avant pagination et contenu clinique absent.",
+    "implementation": "`patients/repository`",
+    "evidence": "C7, nom, prénom, UUID et neuf résultats paginés"
+  },
+  {
+    "id": "EF-16",
+    "title": "Consultation des dossiers créés (Assistant)",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Assistant de consulter la liste des dossiers administratifs qu'il a créés.",
+      "Entrées": "Aucune (filtre par créateur = utilisateur connecté).",
+      "Traitement": "Requête filtrée par createdBy = userId.",
+      "Sorties": "Liste de ses dossiers."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier le scénario nominal initial; ADMIN_HOSP sur tous les dossiers, ASSISTANT sur ses créations seulement; recherche/total filtrés avant pagination et contenu clinique absent.",
+    "implementation": "`patients/service`",
+    "evidence": "C7, deux assistants, périmètres distincts"
+  },
+  {
+    "id": "EF-17",
+    "title": "Consultation des informations administratives",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin hospitalier et à l'Assistant (sur ses créations) de consulter les informations administratives d'un patient.",
+      "Entrées": "Identifiant patient.",
+      "Traitement": "Vérification des droits, lecture.",
+      "Sorties": "Informations administratives (hors contenu médical)."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier le scénario nominal initial; ADMIN_HOSP sur tous les dossiers, ASSISTANT sur ses créations seulement; recherche/total filtrés avant pagination et contenu clinique absent.",
+    "implementation": "`patients/schemas`",
+    "evidence": "C7, lecture et vérification de projection administrative"
+  },
+  {
+    "id": "EF-18",
+    "title": "Consultation des affectations d'un patient",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin hospitalier et à l'Assistant (sur ses créations) de consulter les services et les médecins affectés à un patient.",
+      "Entrées": "Identifiant patient.",
+      "Traitement": "Lecture des affectations.",
+      "Sorties": "Liste des services et médecins affectés."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier le scénario nominal initial; ADMIN_HOSP sur tous les dossiers, ASSISTANT sur ses créations seulement; recherche/total filtrés avant pagination et contenu clinique absent.",
+    "implementation": "`assignments`",
+    "evidence": "C7, historique autorisé et refus hors périmètre"
+  },
+  {
+    "id": "EF-19",
+    "title": "Affectation d'un patient à un ou plusieurs services",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin hospitalier et à l'Assistant d'affecter un patient à un ou plusieurs services.",
+      "Entrées": "Identifiant patient, identifiants services.",
+      "Traitement": "Vérification des droits, création des liens patient–services, journalisation.",
+      "Sorties": "Affectations créées."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier liens multiples datés, cible existante, absence de doublon actif et retrait logique; ASSISTANT propriétaire seulement, MEDECIN ne s’auto-affecte pas.",
+    "implementation": "`assignments/service`",
+    "evidence": "C7, deux services et collision concurrente 201/409"
+  },
+  {
+    "id": "EF-20",
+    "title": "Affectation d'un patient à un ou plusieurs médecins",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin hospitalier et à l'Assistant d'affecter un patient à un ou plusieurs médecins.",
+      "Entrées": "Identifiant patient, identifiants médecins.",
+      "Traitement": "Vérification des droits, création des liens patient–médecins, journalisation.",
+      "Sorties": "Affectations créées."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier liens multiples datés, cible existante, absence de doublon actif et retrait logique; ASSISTANT propriétaire seulement, MEDECIN ne s’auto-affecte pas.",
+    "implementation": "`assignments/service`",
+    "evidence": "C7, deux médecins, auto-affectation refusée"
+  },
+  {
+    "id": "EF-21",
+    "title": "Modification des affectations",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin hospitalier et à l'Assistant (sur ses créations) de modifier les affectations existantes d'un patient.",
+      "Entrées": "Identifiant patient, nouvelles affectations.",
+      "Traitement": "Mise à jour des liens, journalisation.",
+      "Sorties": "Affectations mises à jour."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier liens multiples datés, cible existante, absence de doublon actif et retrait logique; ASSISTANT propriétaire seulement, MEDECIN ne s’auto-affecte pas.",
+    "implementation": "`assignments/service`",
+    "evidence": "C7, remplacement, rollback du doublon, type invalide"
+  },
+  {
+    "id": "EF-22",
+    "title": "Retrait d'une affectation",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin hospitalier et à l'Assistant de retirer une affectation patient–médecin ou patient–service.",
+      "Entrées": "Identifiant patient, identifiant cible (médecin ou service).",
+      "Traitement": "Suppression logique du lien, journalisation.",
+      "Sorties": "Affectation retirée."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier liens multiples datés, cible existante, absence de doublon actif et retrait logique; ASSISTANT propriétaire seulement, MEDECIN ne s’auto-affecte pas.",
+    "implementation": "`assignments/service`",
+    "evidence": "C7, retrait logique et perte d’accès"
+  },
+  {
+    "id": "EF-23",
+    "title": "Historique des affectations",
+    "priority": "S (Should)",
+    "initial": {
+      "Énoncé": "Le système doit conserver l'historique des affectations (date de début, date de fin) pour chaque patient.",
+      "Entrées": "— (traitement système).",
+      "Traitement": "Enregistrement horodaté des créations, modifications et retraits.",
+      "Sorties": "Historique consultable."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier liens multiples datés, cible existante, absence de doublon actif et retrait logique; ASSISTANT propriétaire seulement, MEDECIN ne s’auto-affecte pas.",
+    "implementation": "`assignments/repository`",
+    "evidence": "C7, début, fin et lien clos consultable"
+  },
+  {
+    "id": "EF-24",
+    "title": "Consultation de la liste des patients (Médecin)",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre au Médecin de consulter la liste des patients qui lui sont affectés, triés par date du plus récent au plus ancien.",
+      "Entrées": "Aucune (filtre = médecin connecté).",
+      "Traitement": "Requête filtrée par affectation au médecin, tri par date.",
+      "Sorties": "Liste des patients affectés."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier le scénario initial avec affectation active; lecture partagée, édition limitée à l’auteur et type immuable; refus après retrait même avec JWT valide.",
+    "implementation": "`records/patients`",
+    "evidence": "C7, tri et retrait immédiat à la requête suivante"
+  },
+  {
+    "id": "EF-25",
+    "title": "Consultation d'un dossier médical",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre au Médecin de consulter le dossier médical d'un patient qui lui est affecté.",
+      "Entrées": "Identifiant patient.",
+      "Traitement": "Vérification de l'affectation (patient – médecin connecté), lecture.",
+      "Sorties": "Dossier médical (diagnostics, prescriptions, observations) ou refus (403)."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier le scénario initial avec affectation active; lecture partagée, édition limitée à l’auteur et type immuable; refus après retrait même avec JWT valide.",
+    "implementation": "`records/service`",
+    "evidence": "C7, deux médecins autorisés et refus tiers"
+  },
+  {
+    "id": "EF-26",
+    "title": "Consultation de l'historique médical",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre au Médecin de consulter l'historique médical complet d'un patient affecté, y compris les informations saisies par d'autres médecins.",
+      "Entrées": "Identifiant patient.",
+      "Traitement": "Vérification de l'affectation, lecture de l'historique complet.",
+      "Sorties": "Historique médical."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier le scénario initial avec affectation active; lecture partagée, édition limitée à l’auteur et type immuable; refus après retrait même avec JWT valide.",
+    "implementation": "`records/repository`",
+    "evidence": "C7, historique partagé conservé après retrait"
+  },
+  {
+    "id": "EF-27",
+    "title": "Ajout d'un diagnostic",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre au Médecin d'ajouter un diagnostic à un patient affecté.",
+      "Entrées": "Identifiant patient, contenu du diagnostic.",
+      "Traitement": "Vérification de l'affectation, enregistrement, journalisation.",
+      "Sorties": "Diagnostic enregistré."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier le scénario initial avec affectation active; lecture partagée, édition limitée à l’auteur et type immuable; refus après retrait même avec JWT valide.",
+    "implementation": "`records/entries`",
+    "evidence": "C7, diagnostic et auteur authentifié"
+  },
+  {
+    "id": "EF-28",
+    "title": "Ajout d'une prescription",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre au Médecin d'ajouter une prescription à un patient affecté.",
+      "Entrées": "Identifiant patient, contenu de la prescription.",
+      "Traitement": "Vérification de l'affectation, enregistrement, journalisation.",
+      "Sorties": "Prescription enregistrée."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier le scénario initial avec affectation active; lecture partagée, édition limitée à l’auteur et type immuable; refus après retrait même avec JWT valide.",
+    "implementation": "`records/entries`",
+    "evidence": "C7, prescription"
+  },
+  {
+    "id": "EF-29",
+    "title": "Ajout d'une observation médicale",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre au Médecin d'ajouter une observation médicale à un patient affecté.",
+      "Entrées": "Identifiant patient, contenu de l'observation.",
+      "Traitement": "Vérification de l'affectation, enregistrement, journalisation.",
+      "Sorties": "Observation enregistrée."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier le scénario initial avec affectation active; lecture partagée, édition limitée à l’auteur et type immuable; refus après retrait même avec JWT valide.",
+    "implementation": "`records/entries`",
+    "evidence": "C7, observation ajoutée depuis le formulaire"
+  },
+  {
+    "id": "EF-30",
+    "title": "Modification des données médicales",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre au Médecin de modifier les données médicales qu'il a lui-même saisies.",
+      "Entrées": "Identifiant entrée médicale, nouvelles valeurs.",
+      "Traitement": "Vérification de la propriété de l'entrée, mise à jour, journalisation.",
+      "Sorties": "Entrée mise à jour."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier le scénario initial avec affectation active; lecture partagée, édition limitée à l’auteur et type immuable; refus après retrait même avec JWT valide.",
+    "implementation": "`records/service`",
+    "evidence": "C7, édition personnelle et refus de l’autre auteur"
+  },
+  {
+    "id": "EF-31",
+    "title": "Consultation des acteurs de la prise en charge",
+    "priority": "S (Should)",
+    "initial": {
+      "Énoncé": "Le système doit permettre au Médecin de consulter les services et les médecins ayant participé à la prise en charge d'un patient affecté.",
+      "Entrées": "Identifiant patient.",
+      "Traitement": "Lecture des affectations et des entrées médicales.",
+      "Sorties": "Liste des services et médecins ayant participé."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier le scénario initial avec affectation active; lecture partagée, édition limitée à l’auteur et type immuable; refus après retrait même avec JWT valide.",
+    "implementation": "`records/service`",
+    "evidence": "C7, participants et services historiques"
+  },
+  {
+    "id": "EF-32",
+    "title": "Collecte des événements Keycloak",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit collecter périodiquement les événements d'authentification issus de Keycloak (connexion, échec, déconnexion, expiration, événements de sécurité).",
+      "Entrées": "API Admin Keycloak.",
+      "Traitement": "Requête planifiée, déduplication, enregistrement en base.",
+      "Sorties": "Logs d'authentification stockés."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier événement ancien retrouvé par filtres serveur, rôle ADMIN_SYS et refus des trois autres; préserver minimisation, identifiants uniques et chaîne métier selon le cas.",
+    "implementation": "`audit/collector`",
+    "evidence": "U7 collecte réelle isolée, droits de recette. Permanent en attente"
+  },
+  {
+    "id": "EF-33",
+    "title": "Journalisation des actions métier sensibles",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit journaliser toute action métier sensible (création/modification patient, consultation dossier médical, modification diagnostic/prescription/observation, affectation, changement de rôle, accès refusé).",
+      "Entrées": "Action utilisateur.",
+      "Traitement": "Interception, enregistrement (utilisateur, action, ressource, résultat, horodatage, IP).",
+      "Sorties": "Log de traçabilité stocké."
+    },
+    "status": "Partiellement satisfaite",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Les actions sensibles et refus d’identités exploitables sont tracés. Les refus anonymes/JWT invalides et toutes erreurs de validation ne produisent pas systématiquement une trace métier.",
+    "acceptance": "Vérifier événement ancien retrouvé par filtres serveur, rôle ADMIN_SYS et refus des trois autres; préserver minimisation, identifiants uniques et chaîne métier selon le cas.",
+    "implementation": "`users / user_audit`",
+    "evidence": "C7, écritures, refus et traces retrouvées"
+  },
+  {
+    "id": "EF-34",
+    "title": "Consultation des logs d'authentification (Admin système)",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin système de consulter les logs d'authentification de tous les utilisateurs.",
+      "Entrées": "Filtres (utilisateur, date, résultat).",
+      "Traitement": "Requête filtrée.",
+      "Sorties": "Liste des logs."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier événement ancien retrouvé par filtres serveur, rôle ADMIN_SYS et refus des trois autres; préserver minimisation, identifiants uniques et chaîne métier selon le cas.",
+    "implementation": "`audit/authentication`",
+    "evidence": "C7, journal, période et pagination"
+  },
+  {
+    "id": "EF-35",
+    "title": "Consultation des logs d'un utilisateur particulier",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin système de consulter les événements d'authentification d'un utilisateur particulier.",
+      "Entrées": "Identifiant utilisateur.",
+      "Traitement": "Requête filtrée par utilisateur.",
+      "Sorties": "Liste des événements de cet utilisateur."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier événement ancien retrouvé par filtres serveur, rôle ADMIN_SYS et refus des trois autres; préserver minimisation, identifiants uniques et chaîne métier selon le cas.",
+    "implementation": "`audit/authentication`",
+    "evidence": "C7, filtre utilisateur avec événement ancien"
+  },
+  {
+    "id": "EF-36",
+    "title": "Consultation de la traçabilité métier",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin système de consulter la traçabilité détaillée des actions métier.",
+      "Entrées": "Filtres (utilisateur, action, ressource, date).",
+      "Traitement": "Requête filtrée.",
+      "Sorties": "Liste des actions tracées."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Vérifier événement ancien retrouvé par filtres serveur, rôle ADMIN_SYS et refus des trois autres; préserver minimisation, identifiants uniques et chaîne métier selon le cas.",
+    "implementation": "`audit/business`",
+    "evidence": "C7, action, cible et résultat"
+  },
+  {
+    "id": "EF-37",
+    "title": "Intégrité des logs d'audit",
+    "priority": "S (Should)",
+    "initial": {
+      "Énoncé": "Le système doit garantir l'intégrité des logs de traçabilité métier (protection contre la modification non autorisée).",
+      "Entrées": "— (traitement système).",
+      "Traitement": "Mécanisme d'intégrité (par exemple, chaînage de hash).",
+      "Sorties": "Logs inviolables."
+    },
+    "status": "Partiellement satisfaite",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Chaîne et triggers protègent les écritures ordinaires. Le terme initial « inviolables » ne vaut pas garantie face à un administrateur SQL; absence d’ancrage externe.",
+    "acceptance": "Vérifier événement ancien retrouvé par filtres serveur, rôle ADMIN_SYS et refus des trois autres; préserver minimisation, identifiants uniques et chaîne métier selon le cas.",
+    "implementation": "`migration 0005 / audit`",
+    "evidence": "C7 chaîne valide. Le propriétaire SQL garde les droits DDL"
+  },
+  {
+    "id": "EF-38",
+    "title": "Analyse par règles complémentaires",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit appliquer des règles complémentaires de détection sur les logs d'authentification : échecs répétés, horaires atypiques, multiplication des tentatives, IP inhabituelles.",
+      "Entrées": "Logs d'authentification.",
+      "Traitement": "Application des règles.",
+      "Sorties": "Anomalies détectées."
+    },
+    "status": "Écart accepté (SDD)",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Quatre signaux présents. Décision D-01 : seuil fixe ≥10/10 min au lieu du relatif du SDD; sévérité Haute au lieu de WARNING pour le volume. Les règles ne sont pas une vérité terrain.",
+    "acceptance": "Cinquième échec et dixième tentative sur bornes inclusives; LOGIN hors [08,18[ UTC; IP nouvelle selon succès antérieurs 30j; champs absents traités.",
+    "implementation": "`detection/service`",
+    "evidence": "U7, bornes. Le seuil fixe diffère de la règle relative du SDD"
+  },
+  {
+    "id": "EF-39",
+    "title": "Application du modèle ML",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit appliquer le modèle de Machine Learning entraîné sur les logs d'authentification pour identifier les comportements suspects.",
+      "Entrées": "Logs d'authentification.",
+      "Traitement": "Extraction des caractéristiques, inférence du modèle.",
+      "Sorties": "Score d'anomalie par événement."
+    },
+    "status": "Partiellement satisfaite",
+    "scope": "Recette isolée, capacité non activée sur le permanent",
+    "observed": "Capacité d’inférence éprouvée avec un modèle de test isolé; aucun modèle permanent actif. Pas de score fictif en l’absence d’actif.",
+    "acceptance": "Avec actif compatible, score=-decision_function, version et seuil 0 stockés; score>0 déclenche ML. Sans actif/incompatible, règles conservées et aucun score inventé.",
+    "implementation": "`ml/service`",
+    "evidence": "U7, v3 et score de référence, contrat quatre features"
+  },
+  {
+    "id": "EF-40",
+    "title": "Génération d'alertes",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit générer une alerte de sécurité lorsqu'une anomalie est détectée (par règle ou par modèle).",
+      "Entrées": "Anomalie détectée.",
+      "Traitement": "Création de l'alerte (type, sévérité, utilisateur, description, horodatage).",
+      "Sorties": "Alerte enregistrée et visible par l'Admin système."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Une anomalie peut créer une alerte unique par événement/règle; compte inchangé; les origines règle et ML restent explicables.",
+    "implementation": "`detection / alerts`",
+    "evidence": "U7, trois alertes annulées et 21 cas règle seule"
+  },
+  {
+    "id": "EF-41",
+    "title": "Absence de désactivation automatique",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système ne doit pas désactiver automatiquement un compte utilisateur sur la seule base d'une anomalie détectée.",
+      "Entrées": "Anomalie détectée.",
+      "Traitement": "Génération d'alerte uniquement, aucune action automatique sur le compte.",
+      "Sorties": "Compte inchangé."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Une anomalie peut créer une alerte unique par événement/règle; compte inchangé; les origines règle et ML restent explicables.",
+    "implementation": "`detection/service`",
+    "evidence": "Lot 2, vérification des comptes après détection"
+  },
+  {
+    "id": "EF-42",
+    "title": "Consultation des alertes (Admin système)",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin système de consulter la liste des alertes générées.",
+      "Entrées": "Filtres (date, sévérité, type).",
+      "Traitement": "Requête filtrée.",
+      "Sorties": "Liste des alertes."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "ADMIN_SYS seul; liste paginée et détail indépendant, données absentes non fabriquées; acquittement concurrent/idempotent sans double trace.",
+    "implementation": "`alerts/router`",
+    "evidence": "C7, liste paginée et tests de rôles"
+  },
+  {
+    "id": "EF-43",
+    "title": "Consultation du détail d'une alerte",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin système de consulter le détail d'une alerte (événement source, utilisateur, règle/modèle déclencheur).",
+      "Entrées": "Identifiant alerte.",
+      "Traitement": "Lecture du détail.",
+      "Sorties": "Détail de l'alerte."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "ADMIN_SYS seul; liste paginée et détail indépendant, données absentes non fabriquées; acquittement concurrent/idempotent sans double trace.",
+    "implementation": "`alerts/repository`",
+    "evidence": "C7, détail hors page avec origine, seuil et version"
+  },
+  {
+    "id": "EF-44",
+    "title": "Marquage d'une alerte comme traitée",
+    "priority": "S (Should)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin système de marquer une alerte comme traitée (acquittement).",
+      "Entrées": "Identifiant alerte, statut.",
+      "Traitement": "Mise à jour du statut, journalisation.",
+      "Sorties": "Alerte marquée traitée."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "ADMIN_SYS seul; liste paginée et détail indépendant, données absentes non fabriquées; acquittement concurrent/idempotent sans double trace.",
+    "implementation": "`alerts/acknowledge`",
+    "evidence": "C7, idempotence et audit. Concurrence initiale au Lot 3"
+  },
+  {
+    "id": "EF-45",
+    "title": "Tableau de bord Admin système",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit fournir à l'Admin système un tableau de bord présentant les statistiques de sécurité et les anomalies détectées.",
+      "Entrées": "— (données agrégées).",
+      "Traitement": "Agrégation des logs et alertes.",
+      "Sorties": "Indicateurs (connexions, échecs, alertes, utilisateurs actifs), graphiques."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Dashboard réel du rôle, états chargement/erreur/vide et périmètre autorisé. Les temps à 100000 logs restent une exigence ENF séparée.",
+    "implementation": "`audit/summary / frontend`",
+    "evidence": "C7, agrégats sur période et modèle actif"
+  },
+  {
+    "id": "EF-46",
+    "title": "Tableau de bord Admin hospitalier",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit fournir à l'Admin hospitalier un tableau de bord présentant la liste des patients et les affectations.",
+      "Entrées": "— (données agrégées).",
+      "Traitement": "Lecture des patients et affectations.",
+      "Sorties": "Liste des patients, affectations."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Dashboard réel du rôle, états chargement/erreur/vide et périmètre autorisé. Les temps à 100000 logs restent une exigence ENF séparée.",
+    "implementation": "`AdminDashboard`",
+    "evidence": "Lot 6B, dashboard réel et chargement"
+  },
+  {
+    "id": "EF-47",
+    "title": "Tableau de bord Assistant",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit fournir à l'Assistant un tableau de bord présentant la liste des dossiers qu'il a créés et les actions possibles (création, modification, affectation).",
+      "Entrées": "— (données filtrées par créateur).",
+      "Traitement": "Lecture filtrée.",
+      "Sorties": "Liste de ses dossiers."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Dashboard réel du rôle, états chargement/erreur/vide et périmètre autorisé. Les temps à 100000 logs restent une exigence ENF séparée.",
+    "implementation": "`AdminDashboard`",
+    "evidence": "Lot 6B et tests UI, périmètre personnel"
+  },
+  {
+    "id": "EF-48",
+    "title": "Tableau de bord Médecin",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit fournir au Médecin un tableau de bord présentant la liste de ses patients (tri par date du plus récent au plus ancien).",
+      "Entrées": "— (données filtrées par affectation).",
+      "Traitement": "Lecture filtrée, tri.",
+      "Sorties": "Liste de ses patients."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recettes locales isolées et/ou permanentes citées; pas de validation hospitalière",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Dashboard réel du rôle, états chargement/erreur/vide et périmètre autorisé. Les temps à 100000 logs restent une exigence ENF séparée.",
+    "implementation": "`DoctorDashboard`",
+    "evidence": "Lot 6B, dashboard et tests UI des affectations"
+  },
+  {
+    "id": "EF-49",
+    "title": "Import d'un dataset synthétique",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin système d'importer un dataset synthétique au format défini (CSV) pour le réentraînement du modèle.",
+      "Entrées": "Fichier CSV.",
+      "Traitement": "Validation du format, enregistrement des métadonnées (nom, taille, date, importateur).",
+      "Sorties": "Dataset enregistré, statut « importé »."
+    },
+    "status": "Partiellement satisfaite",
+    "scope": "Recette isolée, capacité non activée sur le permanent",
+    "observed": "Import et métadonnées persistés. L’état importé est représenté par l’existence du dataset; aucune colonne status ne stocke ce mot (proposition P-03).",
+    "acceptance": "Sur isolé seulement : CSV à cinq colonnes, labels exclus des features, fitting réel, métriques par partition/benchmark, décision explicite et au plus un Actif; conserver l’actif en cas d’échec.",
+    "implementation": "`ml/datasets`",
+    "evidence": "Lot 2 import valide. C7 et U7 rejettent les entrées invalides"
+  },
+  {
+    "id": "EF-50",
+    "title": "Déclenchement du réentraînement",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit permettre à l'Admin système de déclencher un réentraînement du modèle à partir d'un dataset importé.",
+      "Entrées": "Identifiant dataset.",
+      "Traitement": "Lancement du pipeline d'entraînement, journalisation.",
+      "Sorties": "Modèle entraîné, statut « entraîné »."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recette isolée, capacité non activée sur le permanent",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Sur isolé seulement : CSV à cinq colonnes, labels exclus des features, fitting réel, métriques par partition/benchmark, décision explicite et au plus un Actif; conserver l’actif en cas d’échec.",
+    "implementation": "`ml/train`",
+    "evidence": "Lot 2, entraînement et benchmark. U7 fit synthétique en mémoire"
+  },
+  {
+    "id": "EF-51",
+    "title": "Affichage des indicateurs de performance",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit afficher à l'Admin système les indicateurs de performance du modèle réentraîné (accuracy sur données d'entraînement et sur données de test).",
+      "Entrées": "Identifiant modèle.",
+      "Traitement": "Lecture des métriques calculées.",
+      "Sorties": "Accuracy train, accuracy test, autres métriques disponibles."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recette isolée, capacité non activée sur le permanent",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Sur isolé seulement : CSV à cinq colonnes, labels exclus des features, fitting réel, métriques par partition/benchmark, décision explicite et au plus un Actif; conserver l’actif en cas d’échec.",
+    "implementation": "`ModelComparison`",
+    "evidence": "Lot 6B, matrices et résultats backend affichés"
+  },
+  {
+    "id": "EF-52",
+    "title": "Validation du modèle par l'Admin système",
+    "priority": "M (Must)",
+    "initial": {
+      "Énoncé": "Le système doit exiger une validation explicite de l'Admin système avant de déployer un nouveau modèle en production.",
+      "Entrées": "Identifiant modèle, action de validation.",
+      "Traitement": "Mise à jour du statut du modèle, journalisation.",
+      "Sorties": "Modèle déployé ou rejeté."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recette isolée, capacité non activée sur le permanent",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Sur isolé seulement : CSV à cinq colonnes, labels exclus des features, fitting réel, métriques par partition/benchmark, décision explicite et au plus un Actif; conserver l’actif en cas d’échec.",
+    "implementation": "`ml/decision`",
+    "evidence": "Lot 2, approbation et rejet explicites, C7 refus non-admin"
+  },
+  {
+    "id": "EF-53",
+    "title": "Versioning des modèles",
+    "priority": "S (Should)",
+    "initial": {
+      "Énoncé": "Le système doit conserver l'historique des modèles entraînés (version, date, dataset source, métriques, statut).",
+      "Entrées": "— (traitement système).",
+      "Traitement": "Enregistrement des versions.",
+      "Sorties": "Historique consultable."
+    },
+    "status": "Satisfaite dans le périmètre recetté",
+    "scope": "Recette isolée, capacité non activée sur le permanent",
+    "observed": "Comportement initial conservé; les précisions de sécurité et le périmètre de recette bornent la satisfaction.",
+    "acceptance": "Sur isolé seulement : CSV à cinq colonnes, labels exclus des features, fitting réel, métriques par partition/benchmark, décision explicite et au plus un Actif; conserver l’actif en cas d’échec.",
+    "implementation": "`ml_models`",
+    "evidence": "Lot 2, historique, archivage, version v3 observée dans U7"
+  }
+]

@@ -1,0 +1,95 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Renseignez .env}
+      PHS_DB_PASSWORD: ${PHS_DB_PASSWORD:?Renseignez .env}
+      KEYCLOAK_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?Renseignez .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./infra/postgres/10-databases.sh:/docker-entrypoint-initdb.d/10-databases.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [data]
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.6.4
+    command: ["start-dev", "--import-realm"]
+    environment:
+      # Mitigation transitoire CVE-2026-114938, jusqu’au passage à un JDK corrigé.
+      JAVA_OPTS_APPEND: "-XX:-UseBASE64Intrinsics"
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/phs_iam
+      KC_DB_USERNAME: phs_iam
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?Renseignez .env}
+      KC_HTTP_RELATIVE_PATH: /iam
+      KC_HOSTNAME: ${PHS_PUBLIC_ORIGIN:-http://localhost:8080}/iam
+      KC_PROXY_HEADERS: xforwarded
+      KC_PROXY_TRUSTED_ADDRESSES: 172.30.248.10
+      PHS_PUBLIC_ORIGIN: ${PHS_PUBLIC_ORIGIN:-http://localhost:8080}
+      KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:?Renseignez .env}
+      PHS_ADMIN_USERNAME: ${PHS_ADMIN_USERNAME:?Renseignez .env}
+      PHS_ADMIN_EMAIL: ${PHS_ADMIN_EMAIL:?Renseignez .env}
+      PHS_ADMIN_PASSWORD: ${PHS_ADMIN_PASSWORD:?Renseignez .env}
+    volumes:
+      - ./infra/keycloak/phs-dia-realm.json:/opt/keycloak/data/import/phs-dia-realm.json:ro
+      - ./infra/keycloak/themes/phs-dia:/opt/keycloak/themes/phs-dia:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+        restart: true
+    networks: [data, edge]
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://phs_app:${PHS_DB_PASSWORD:?Renseignez .env}@postgres:5432/phs_app
+      KEYCLOAK_URL: http://keycloak:8080/iam
+      KEYCLOAK_ISSUER: ${PHS_PUBLIC_ORIGIN:-http://localhost:8080}/iam/realms/phs-dia
+      KEYCLOAK_CLIENT_ID: phs-web
+      KEYCLOAK_SERVICE_CLIENT: phs-api
+      KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:?Renseignez .env}
+      JWT_AUDIENCE: phs-api
+      PHS_ADMIN_USERNAME: ${PHS_ADMIN_USERNAME:?Renseignez .env}
+      PHS_ADMIN_EMAIL: ${PHS_ADMIN_EMAIL:?Renseignez .env}
+      FORWARDED_ALLOW_IPS: 172.30.248.10
+    depends_on:
+      postgres:
+        condition: service_healthy
+        restart: true
+      keycloak:
+        condition: service_started
+        restart: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 4s
+      start_period: 40s
+      retries: 25
+    networks: [data, edge]
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${PHS_BIND_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+        restart: true
+    networks:
+      edge:
+        ipv4_address: 172.30.248.10
+
+volumes:
+  postgres-data:
+
+networks:
+  data:
+    internal: true
+  edge:
+    ipam:
+      config:
+        - subnet: 172.30.248.0/24

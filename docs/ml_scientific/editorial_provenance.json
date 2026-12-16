@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-14",
+  "original_manifest": "evidence_manifest.json",
+  "revisions": [
+    {
+      "snapshot": "evidence/S1/experiments/ml/README.md",
+      "original_sha256": "f61d707cf3b7df5c0fc0036ddaabe7eb1224aebbd6d05cedfa2fcba12cb963ea",
+      "original_bytes": 2570,
+      "editorial_sha256": "aee50790e54e35d1408f33938f7979571d316fcb5dbd099cbdc0d2722e64a552",
+      "editorial_bytes": 2569,
+      "original_repository_revision": "fefd429",
+      "changes": "Titre, libellé ou liens documentaires uniquement; résultats, formules et code scientifique inchangés."
+    },
+    {
+      "snapshot": "evidence/S1/experiments/ml/reports/HANDOFF_CHATGPT.md",
+      "original_sha256": "0be77b5ae6d1dd109e7244e76cbfcf4491f88471d383113fa76fa19f22e59c32",
+      "original_bytes": 2380,
+      "editorial_sha256": "649b005c941ab3d8e88e870470d9ba603308a163237362ece0f9f13127162942",
+      "editorial_bytes": 2377,
+      "original_repository_revision": "fefd429",
+      "changes": "Titre, libellé ou liens documentaires uniquement; résultats, formules et code scientifique inchangés."
+    },
+    {
+      "snapshot": "evidence/S1/experiments/ml/reports/SCIENTIFIC_VALIDATION.md",
+      "original_sha256": "062fd7de0f28daf9a0d013b3a4d4745a3c87decd5f19e9a934ff2c4829cea7fe",
+      "original_bytes": 23039,
+      "editorial_sha256": "73ed1475ae84ee51e8013d51e96ade4e0d41fe2252f6472462d877bec47c0b8e",
+      "editorial_bytes": 23043,
+      "original_repository_revision": "fefd429",
+      "changes": "Titre, libellé ou liens documentaires uniquement; résultats, formules et code scientifique inchangés."
+    },
+    {
+      "snapshot": "evidence/S2/experiments/ml/performance/README.md",
+      "original_sha256": "c76f24b7396620c00e77b9fc64c8a4d9279a6bbbbe49f9bda22d8e0501d99ec5",
+      "original_bytes": 1484,
+      "editorial_sha256": "892741e42d8c1c307bb043c4c8935e2f9671cbc0035988b08ba7e72c8ef4448d",
+      "editorial_bytes": 1502,
+      "original_repository_revision": "fefd429",
+      "changes": "Titre, libellé ou liens documentaires uniquement; résultats, formules et code scientifique inchangés."
+    },
+    {
+      "snapshot": "evidence/S4/experiments/ml/supervised_boosting/README.md",
+      "original_sha256": "f9e89dbb66715e3c46c4aa1240bdb73b24f3cade81ce9a0b680ceae9e933af12",
+      "original_bytes": 1379,
+      "editorial_sha256": "eded6df1d6022d4873723fe567abc404aa7b7dcbfc137bb754f014f7da3edfef",
+      "editorial_bytes": 1406,
+      "original_repository_revision": "fefd429",
+      "changes": "Titre, libellé ou liens documentaires uniquement; résultats, formules et code scientifique inchangés."
+    },
+    {
+      "snapshot": "evidence/S5/experiments/ml/corrected_dataset/reports/CORRECTED_DATASET_STUDY.md",
+      "original_sha256": "077cb0f9631f4b1ba7253d0001856b5d81ddc1bb88829200c8d50a8579851786",
+      "original_bytes": 21488,
+      "editorial_sha256": "97803e56c35c3f565f4dfb9a76928d53c1f975ff0e9855704422c16c28bc03ea",
+      "editorial_bytes": 21542,
+      "original_repository_revision": "fefd429",
+      "changes": "Titre, libellé ou liens documentaires uniquement; résultats, formules et code scientifique inchangés."
+    },
+    {
+      "snapshot": "evidence/S6/experiments/ml/behavioral_features/reports/BEHAVIORAL_FEATURE_STUDY.md",
+      "original_sha256": "78c2a078b8d0d9054f3cedc3323bb19041fd619fc3344cd693eb56f02692ec69",
+      "original_bytes": 19146,
+      "editorial_sha256": "344a0597a24a65092a746b6bc34b81dfabc19b36224cb615fbc6771fc050f3c1",
+      "editorial_bytes": 19217,
+      "original_repository_revision": "fefd429",
+      "changes": "Titre, libellé ou liens documentaires uniquement; résultats, formules et code scientifique inchangés."
+    },
+    {
+      "snapshot": "evidence/S4/experiments/ml/supervised_boosting/reports/DATASET_ANALYSIS.md",
+      "original_sha256": "ca131997df69d3b5ee3ec6b9be05d015c38844d71428312ab286a7278961e836",
+      "original_bytes": 40132,
+      "editorial_sha256": "a5f0f2b6665ff69cb810e4b330c7e7c836828891bb5d3f7f4231717ee11a2115",
+      "editorial_bytes": 40741,
+      "original_repository_revision": "fefd429",
+      "changes": "Titre, libellé ou liens documentaires uniquement; résultats, formules et code scientifique inchangés."
+    }
+  ],
+  "supplements": [
+    {
+      "path": "supplements/test_performance.py",
+      "origin": "git",
+      "commit": "9b61c568756d5f64b210a4144b441e04a3e63e33",
+      "source": "experiments/ml/tests/test_performance.py",
+      "sha256": "03780d091e09a3843f052b90162517710ee47d091e1e3800cf66d8137e25c20c",
+      "executed": false
+    }
+  ]
+}

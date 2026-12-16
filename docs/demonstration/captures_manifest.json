@@ -1,0 +1,128 @@
+[
+  {
+    "path": "docs/captures/lot6b/ADMIN_HOSP-dark.png",
+    "bytes": 162727,
+    "sha256": "2eabc6dbc8435601e2cb2422877c2225e24c74cf70b4c0f0ed1d1e68ccf3272e",
+    "width": 1440,
+    "height": 1196,
+    "original_commit": "1a6f028",
+    "origin": "Recette isolée Lot6B; design validé, états et données historiques; aucun modèle de test transféré."
+  },
+  {
+    "path": "docs/captures/lot6b/ADMIN_HOSP-light.png",
+    "bytes": 163341,
+    "sha256": "91ba85ec1230adb3bc6d559671862c35f46e8666b022f21ed964b7b16e2f15a6",
+    "width": 1440,
+    "height": 1196,
+    "original_commit": "1a6f028",
+    "origin": "Recette isolée Lot6B; design validé, états et données historiques; aucun modèle de test transféré."
+  },
+  {
+    "path": "docs/captures/lot6b/ADMIN_SYS-dark.png",
+    "bytes": 245081,
+    "sha256": "367a24445611817c20efd52797afc3b1edeb9b9026adbd73c2807e288a81adbe",
+    "width": 1440,
+    "height": 1922,
+    "original_commit": "1a6f028",
+    "origin": "Recette isolée Lot6B; design validé, états et données historiques; aucun modèle de test transféré."
+  },
+  {
+    "path": "docs/captures/lot6b/ADMIN_SYS-light.png",
+    "bytes": 238194,
+    "sha256": "565c930ea7be524db117b61ea257ebc9d9ceea0eae1354bdbfd2f99c82fc84f1",
+    "width": 1440,
+    "height": 1922,
+    "original_commit": "1a6f028",
+    "origin": "Recette isolée Lot6B; design validé, états et données historiques; aucun modèle de test transféré."
+  },
+  {
+    "path": "docs/captures/lot6b/ASSISTANT-dark.png",
+    "bytes": 69291,
+    "sha256": "705d3a4feae9125d7523923ffc64e6afc8b8d362eaad680fcdadfd1dd940a511",
+    "width": 1440,
+    "height": 950,
+    "original_commit": "1a6f028",
+    "origin": "Recette isolée Lot6B; design validé, états et données historiques; aucun modèle de test transféré."
+  },
+  {
+    "path": "docs/captures/lot6b/ASSISTANT-light.png",
+    "bytes": 68825,
+    "sha256": "5d1109400a80465aba8ad9edfe0a5e17ed829b14dd83da71f4449be65e8ae968",
+    "width": 1440,
+    "height": 950,
+    "original_commit": "1a6f028",
+    "origin": "Recette isolée Lot6B; design validé, états et données historiques; aucun modèle de test transféré."
+  },
+  {
+    "path": "docs/captures/lot6b/MEDECIN-dark.png",
+    "bytes": 77971,
+    "sha256": "705af15a2beab89ac42250aa486e614af3dc9c0613703b30e60cf4c6b60725e1",
+    "width": 1440,
+    "height": 950,
+    "original_commit": "1a6f028",
+    "origin": "Recette isolée Lot6B; design validé, états et données historiques; aucun modèle de test transféré."
+  },
+  {
+    "path": "docs/captures/lot6b/MEDECIN-light.png",
+    "bytes": 77662,
+    "sha256": "32b805b6a98ecfc07c7d1e7bd7b6151ea271a08e03bed20a795bad64c696aa4c",
+    "width": 1440,
+    "height": 950,
+    "original_commit": "1a6f028",
+    "origin": "Recette isolée Lot6B; design validé, états et données historiques; aucun modèle de test transféré."
+  },
+  {
+    "path": "docs/captures/lot6b/administration.png",
+    "bytes": 79021,
+    "sha256": "9cbbb0ce0e6709d7359b33158bcc19cf5c7905c50c6ad1b5cfa5232304317d2d",
+    "width": 1280,
+    "height": 900,
+    "original_commit": "1a6f028",
+    "origin": "Recette isolée Lot6B; design validé, états et données historiques; aucun modèle de test transféré."
+  },
+  {
+    "path": "docs/captures/lot6b/clinique.png",
+    "bytes": 115419,
+    "sha256": "bf18a09022f67334189175fa98df9ce64cdfc34525e31887eabe6399b018b135",
+    "width": 1280,
+    "height": 1175,
+    "original_commit": "1a6f028",
+    "origin": "Recette isolée Lot6B; design validé, états et données historiques; aucun modèle de test transféré."
+  },
+  {
+    "path": "docs/captures/lot6b/keycloak-dark.png",
+    "bytes": 42712,
+    "sha256": "87aca040e570f891ae8d6fe8c5cf38f6d698c688e0021b7118f249a6af5c0d65",
+    "width": 1440,
+    "height": 950,
+    "original_commit": "1a6f028",
+    "origin": "Recette isolée Lot6B; design validé, états et données historiques; aucun modèle de test transféré."
+  },
+  {
+    "path": "docs/captures/lot6b/keycloak-light.png",
+    "bytes": 43982,
+    "sha256": "73ea10fa747e49d345066e938247ad07871435f8029bad1494da834343c148b0",
+    "width": 1440,
+    "height": 950,
+    "original_commit": "1a6f028",
+    "origin": "Recette isolée Lot6B; design validé, états et données historiques; aucun modèle de test transféré."
+  },
+  {
+    "path": "docs/captures/lot6b/models-dark.png",
+    "bytes": 288635,
+    "sha256": "e9ff13a1db30b5c8fe1e4b15351563747493e5892838eb54fdfa9719ba845d01",
+    "width": 1440,
+    "height": 1991,
+    "original_commit": "1a6f028",
+    "origin": "Recette isolée Lot6B; design validé, états et données historiques; aucun modèle de test transféré."
+  },
+  {
+    "path": "docs/captures/lot6b/models-light.png",
+    "bytes": 283902,
+    "sha256": "bf5c4078766337c7bf8ba3db77678caf0efe20b5502965403248e037c83fa889",
+    "width": 1440,
+    "height": 1991,
+    "original_commit": "1a6f028",
+    "origin": "Recette isolée Lot6B; design validé, états et données historiques; aucun modèle de test transféré."
+  }
+]
