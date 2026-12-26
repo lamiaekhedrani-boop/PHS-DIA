@@ -1,8 +1,7 @@
 # PHS-DIA
 
 ### Plateforme Hospitalière Sécurisée avec Détection Intelligente des Anomalies
-
-\<p align="center">   \*\*Sécurisation des systèmes d'information hospitaliers grâce au contrôle des accès, à la traçabilité et à la détection intelligente des anomalies.\*\* \</p>
+Sécurisation des systèmes d'information hospitaliers grâce au contrôle des accès, à la traçabilité et à la détection intelligente des anomalies.
 
 ---
 
