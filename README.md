@@ -269,18 +269,6 @@ Plusieurs aspects nécessitent des travaux complémentaires avant toute utilisat
 - Qualification et activation éventuelle d'un modèle ML dans un environnement contrôlé.
 - Validation approfondie avec des données représentatives et des scénarios de sécurité réalistes.
 
-**PHS-DIA n'est ni un dispositif médical, ni un système certifié, ni une solution qualifiée pour une exploitation hospitalière réelle.**
-
-Toutes les données patients utilisées dans l'application sont fictives.
-
-## Confidentialité et sécurité
-
-Ce dépôt ne doit contenir aucune donnée médicale réelle, aucun identifiant personnel sensible et aucun secret d'authentification.
-
-Les utilisateurs doivent configurer leurs propres secrets localement et ne jamais publier leurs fichiers `.env`.
-
-Pour signaler une vulnérabilité, privilégier un canal de signalement privé plutôt que de publier des détails exploitables dans une issue publique.
-
 ## À propos du projet
 
 PHS-DIA a été réalisé individuellement dans le cadre d'un stage professionnel au sein du département Système d'Information de la Fondation Cheikh Zaïd, à Rabat.
